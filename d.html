@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>토브 D안 메인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;color:#1c1c1a;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size:12px;line-height:1.9;letter-spacing:.01em}
+a{color:#1c1c1a;text-decoration:none}a:hover{color:#6f6d66}
+button{font:inherit;color:inherit;cursor:pointer}
+.sf{font-family:'Noto Serif KR',serif;font-weight:300}
+.mu{color:#6f6d66}
+.sc{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none}
+.sc::-webkit-scrollbar{display:none}
+.sc>*{flex:0 0 clamp(150px,calc((100% - 112px)/5),300px);min-width:0}
+.im{display:block;overflow:hidden}
+.im img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(.97);transition:transform 1.6s cubic-bezier(.2,.6,.2,1),filter 1s}
+.im:hover img{transform:scale(1.03);filter:none}
+.ln{border-bottom:1px solid #1c1c1a;padding-bottom:3px}
+.ar{min-width:44px;height:44px;border:0;background:none;font-size:13px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.3s cubic-bezier(.2,.6,.2,1),transform 1.5s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(22,22,22,.82); color: #f2f2f0; font: 300 11px/1 'Noto Sans KR', system-ui, sans-serif; letter-spacing: .04em; text-decoration: none">← 시안 목록</a>
+<script type="text/x-template" id="tpl">
+<div class="pg" ref="{{ setRoot }}" style="width: 100%; overflow-x: clip; background: {{ bg }}">
+
+<header style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 10px 4%; background: {{ bg }}">
+<a href="#top" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3.4vw, 48px); font-size: 11px; letter-spacing: 0.14em">
+<a href="shop.html" style="padding: 14px 0">shop</a>
+<a href="#stories" style="padding: 14px 0">stories</a>
+<a href="#about" style="padding: 14px 0">about</a>
+<a href="#workshop" style="padding: 14px 0">project</a>
+</nav>
+<div style="display: flex; gap: 18px; font-size: 11px; letter-spacing: 0.08em">
+<a href="#top" style="padding: 14px 0">search</a>
+<a href="#top" style="padding: 14px 0">login</a>
+<a href="cart.html" style="padding: 14px 0">cart ({{ cart }})</a>
+</div>
+</header>
+
+<section id="top" onPointerDown="{{ hDown }}" onPointerUp="{{ hUp }}" style="position: relative; height: clamp(520px, calc(40vw + 380px), 760px); overflow: hidden; touch-action: pan-y; background: #e9e6df">
+<sc-for list="{{ slides }}" as="s" hint-placeholder-count="4">
+<img src="{{ s.src }}" alt="{{ s.alt }}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ s.pos }}; opacity: {{ s.op }}; transform: scale({{ s.sc }}); transition: opacity 2s cubic-bezier(.4,0,.2,1), transform 10s cubic-bezier(.2,.6,.2,1)">
+</sc-for>
+<sc-for list="{{ slides }}" as="s" hint-placeholder-count="4">
+<div aria-hidden="{{ s.hid }}" style="position: absolute; left: {{ s.l }}; right: {{ s.r }}; top: {{ s.t }}; max-width: 340px; text-align: {{ s.al }}; color: {{ s.fg }}; opacity: {{ s.op }}; transform: translateY({{ s.ty }}); pointer-events: {{ s.pe }}; transition: opacity 1.4s ease .3s, transform 1.6s cubic-bezier(.2,.6,.2,1) .3s">
+<div style="font-size: 10.5px; letter-spacing: 0.16em">{{ s.kick }}</div>
+<h1 class="sf" style="margin: 6px 0 0; font-size: 22px; font-weight: 300; line-height: 1.7; letter-spacing: 0.06em">{{ s.title }}</h1>
+<p style="margin: 10px 0 0; font-size: 11px">{{ s.cap }}</p>
+<a href="{{ s.href }}" style="display: inline-block; margin-top: 16px; padding-bottom: 3px; border-bottom: 1px solid {{ s.fg }}; font-size: 11px; color: {{ s.fg }}">{{ s.link }}</a>
+</div>
+</sc-for>
+<div style="position: absolute; left: 4%; bottom: 14px; display: flex; align-items: center; gap: 2px; margin-left: -14px; color: {{ cur.fg }}; transition: color 1.2s ease">
+<button class="ar" onClick="{{ heroPrev }}" aria-label="이전 사진">←</button>
+<span style="font-size: 11px; letter-spacing: 0.08em">{{ cur.no }} / 04</span>
+<button class="ar" onClick="{{ heroNext }}" aria-label="다음 사진">→</button>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.28)"><div style="height: 100%; background: #ffffff; width: {{ barW }}; transition: {{ barT }}"></div></div>
+</section>
+
+<section id="arrivals" style="padding: 150px 4% 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px">
+<h2 class="sf" style="margin: 0; font-size: 14px; font-weight: 300; letter-spacing: 0.06em">새로 들어온 것 <span class="mu" style="font-size: 11px; margin-left: 8px">new arrivals</span></h2>
+<div style="margin-right: -14px"><button class="ar" onClick="{{ newPrev }}" aria-label="이전 제품">←</button><button class="ar" onClick="{{ newNext }}" aria-label="다음 제품">→</button></div>
+</div>
+<div class="sc" ref="{{ refNew }}">
+<sc-for list="{{ goods }}" as="g" hint-placeholder-count="6">
+<a href="d-product.html" style="padding-top: {{ g.drop }}">
+<span class="im" style="aspect-ratio: 3 / 4"><img src="{{ g.src }}" alt="{{ g.alt }}"></span>
+<span style="display: block; margin-top: 12px; font-size: 11px">{{ g.name }}</span>
+<span class="mu" style="display: block; font-size: 11px">[가격]</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="stories" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 3%; padding: 170px 4% 0">
+<a href="d-story.html" style="flex: 1 1 240px; min-width: 0">
+<span class="im" style="aspect-ratio: 4 / 5"><img src="img/band.jpg" alt="잔에 붓으로 검은 띠를 두르는 모습"></span>
+<span class="mu" style="display: block; margin-top: 16px; font-size: 10.5px; letter-spacing: 0.14em">stories — 만드는 이야기</span>
+<span class="sf" style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.8">잔에 띠를 두르기까지</span>
+<span class="mu" style="display: block; margin-top: 8px; max-width: 300px">[이야기 첫 문단 2~3줄 — 관리자 화면에서 입력]</span>
+<span class="ln" style="display: inline-block; margin-top: 14px; font-size: 11px">읽기</span>
+</a>
+<a href="#workshop" style="flex: 1 1 240px; min-width: 0">
+<span class="im" style="aspect-ratio: 4 / 5"><img src="img/poster.jpg" alt="전시 네 개의 파동 포스터"></span>
+<span class="mu" style="display: block; margin-top: 16px; font-size: 10.5px; letter-spacing: 0.14em">project — 전시</span>
+<span class="sf" style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.8">네 개의 파동</span>
+<span class="mu" style="display: block">두 개의 공간, 네 개의 울림 · 봉원탕 / 토브아카이브</span>
+</a>
+<a id="about" href="#store" style="flex: 1 1 240px; min-width: 0">
+<span class="im" style="aspect-ratio: 4 / 5"><img src="img/window.jpg" alt="창밖으로 나무가 보이는 토브아카이브 내부"></span>
+<span class="mu" style="display: block; margin-top: 16px; font-size: 10.5px; letter-spacing: 0.14em">archive — 공간</span>
+<span class="sf" style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.8">카페·전시·워크숍을 직접 경험하는 장소</span>
+</a>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 5%; padding: 190px 4% 0">
+<span class="im" style="flex: 2.4 1 420px; min-width: 0; height: 560px"><img src="img/orchid.jpg" alt="선반 위의 난초 그림 화병들"></span>
+<div style="flex: 1 1 200px; min-width: 0; padding-bottom: 4px">
+<div class="mu" style="font-size: 10.5px; letter-spacing: 0.14em">tov object</div>
+<p class="sf" style="margin: 6px 0 14px; font-size: 14px; line-height: 2">꽃 한 줄기를 꽂아 두는 일.<br>생활 속에서 사용하는 물건.</p>
+<a href="#objects" class="ln" style="font-size: 11px">화병과 항아리 보기</a>
+</div>
+</section>
+<section id="objects" style="padding: 64px 4% 0">
+<div style="display: flex; justify-content: flex-end; margin: 0 -14px 6px 0"><button class="ar" onClick="{{ objPrev }}" aria-label="이전 제품">←</button><button class="ar" onClick="{{ objNext }}" aria-label="다음 제품">→</button></div>
+<div class="sc" ref="{{ refObj }}">
+<sc-for list="{{ vases }}" as="g" hint-placeholder-count="5">
+<a href="d-product.html" style="padding-top: {{ g.drop }}">
+<span class="im" style="aspect-ratio: 3 / 4"><img src="{{ g.src }}" alt="{{ g.alt }}"></span>
+<span style="display: block; margin-top: 12px; font-size: 11px">{{ g.name }}</span>
+<span class="mu" style="display: block; font-size: 11px">[가격]</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="workshop" style="display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 24px 5%; padding: 190px 4% 0">
+<div style="flex: 1 1 220px; min-width: 0; padding-bottom: 4px">
+<div class="mu" style="font-size: 10.5px; letter-spacing: 0.14em">tov project — workshop</div>
+<p class="sf" style="margin: 6px 0 18px; font-size: 14px; line-height: 2">한 탁자에 둘러앉아<br>함께 만드는 시간.</p>
+<sc-for list="{{ shops }}" as="w" hint-placeholder-count="3">
+<a href="#workshop" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #c9c7c0; font-size: 11px"><span>{{ w.name }}</span><span style="color: {{ w.color }}">{{ w.state }}</span></a>
+</sc-for>
+<div style="border-top: 1px solid #c9c7c0"></div>
+</div>
+<span class="im" style="flex: 2.4 1 420px; min-width: 0; height: 520px"><img src="img/workshop.jpg" alt="긴 탁자에 둘러앉아 진행 중인 워크숍"></span>
+</section>
+
+<section id="store" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 5%; padding: 190px 4% 150px">
+<span class="im" style="flex: 0 1 360px; min-width: 0; aspect-ratio: 3 / 4"><img src="img/table.jpg" alt="햇빛이 드는 공간의 나무 탁자와 작은 화병"></span>
+<div style="flex: 1 1 220px; min-width: 0">
+<div class="mu" style="font-size: 10.5px; letter-spacing: 0.14em">store</div>
+<p class="sf" style="margin: 6px 0 0; font-size: 14px; line-height: 2">토브아카이브</p>
+<p class="mu" style="margin: 2px 0 0">경상남도 진주시 진양호로 443<br>[운영 요일 · 시간]</p>
+<a href="#store" class="ln" style="display: inline-block; margin-top: 14px; font-size: 11px">오시는 길</a>
+</div>
+</section>
+
+<footer class="mu" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 6%; padding: 28px 4% 44px; border-top: 1px solid #c9c7c0; font-size: 10.5px; line-height: 2">
+<div><span class="sf" style="font-size: 13px; letter-spacing: 0.22em; color: #1c1c1a">tov</span><br>[상호] · [대표] · [사업자등록번호] · [통신판매업신고]</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 20px"><a href="#top" class="mu" style="padding: 12px 0">instagram</a><a href="#top" class="mu" style="padding: 12px 0">이용약관</a><a href="#top" class="mu" style="padding: 12px 0">개인정보처리방침</a></nav>
+</footer>
+
+</div>
+</script>
+<script src="tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, hi = st.hi || 0;
+if (!this._f) {
+const el = {};
+this._f = {
+setRoot: (e) => { if (e) this.root = e; }, refNew: (e) => { if (e) el.n = e; }, refObj: (e) => { if (e) el.o = e; },
+goHero: (j) => { const k = ((j % 4) + 4) % 4; this._t = performance.now(); this.setState({ hi: k, bar: false }); requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ bar: true }))); },
+hDown: (e) => { this._hx = e.clientX; }, hUp: (e) => { const dx = e.clientX - (this._hx == null ? e.clientX : this._hx); this._hx = null; if (dx < -40) this._f.goHero(((this.state || {}).hi || 0) + 1); else if (dx > 40) this._f.goHero(((this.state || {}).hi || 0) - 1); },
+newPrev: () => this.glide(el.n, -1), newNext: () => this.glide(el.n, 1), objPrev: () => this.glide(el.o, -1), objNext: () => this.glide(el.o, 1)
+};
+}
+const f = this._f;
+const slides = [
+{ src: 'img/hero1.jpg', alt: '밝은 벽 앞에 놓인 검은 띠 항아리와 잔', pos: '70% 50%', l: '6%', r: 'auto', t: '22%', al: 'left', fg: '#1c1c1a', kick: 'tov object', title: '생활 속에서 쓰이는 것들', cap: '검은 띠 잔 · 검은 띠 항아리', link: '이야기와 함께 보기', href: '#stories' },
+{ src: 'img/hero4.jpg', alt: '나무 탁자 위에 나란히 놓인 잔, 항아리, 화병, 조명', pos: '50% 60%', l: '6%', r: 'auto', t: '14%', al: 'left', fg: '#1c1c1a', kick: 'shop', title: '잔, 항아리, 화병, 조명', cap: '토브오브젝트의 물건들', link: '물건 보기', href: '#arrivals' },
+{ src: 'img/hero3.jpg', alt: '회색 벽 앞, 흰 들꽃이 꽂힌 검은 화병', pos: '25% 50%', l: 'auto', r: '6%', t: '16%', al: 'right', fg: '#1c1c1a', kick: 'stories', title: '꽃 한 줄기를 꽂아 두는 일', cap: '검은 화병', link: '이야기와 함께 보기', href: '#stories' },
+{ src: 'img/hero2.jpg', alt: '어두운 방에서 불을 밝힌 도자 조명', pos: '40% 50%', l: 'auto', r: '6%', t: '30%', al: 'right', fg: '#f3f4f6', kick: 'stories', title: '저녁에 켜 두는 빛', cap: '도자 조명', link: '이야기와 함께 보기', href: '#stories' }
+].map((x, i) => ({ ...x, no: '0' + (i + 1), op: i === hi ? '1' : '0', sc: i === hi ? '1' : '1.07', ty: i === hi ? '0px' : '10px', pe: i === hi ? 'auto' : 'none', hid: i === hi ? 'false' : 'true' }));
+const drops = ['0px', '0px', '0px', '0px', '0px', '0px'];
+const goods = [
+{ name: '검은 띠 잔', src: 'img/cup.jpg', alt: '검은 띠가 둘린 흰 잔' },
+{ name: '검은 띠 항아리', src: 'img/jar.jpg', alt: '검은 띠 항아리와 잔' },
+{ name: '도자 조명', src: 'img/lamp.jpg', alt: '좌대 위의 도자 조명' },
+{ name: '오브제', src: 'img/objet.jpg', alt: '구멍이 뚫린 회색 조형물' },
+{ name: '조명 한 쌍', src: 'img/lamps.jpg', alt: '흰 좌대 위의 도자 조명 두 점' }
+].map((g, i) => ({ ...g, drop: drops[i % 6] }));
+const vases = [
+{ name: '검은 화병', src: 'img/vase.jpg', alt: '흰 꽃이 꽂힌 검은 화병' },
+{ name: '검은 화병 · 큰 것', src: 'img/flowers.jpg', alt: '들꽃이 꽂힌 검은 화병' },
+{ name: '난초 화병', src: 'img/orchid.jpg', alt: '선반 위의 난초 그림 화병들' },
+{ name: '작은 화병', src: 'img/table.jpg', alt: '나무 탁자 위의 작은 화병' },
+{ name: '검은 띠 항아리', src: 'img/jar.jpg', alt: '검은 띠 항아리와 잔' }
+].map((g, i) => ({ ...g, drop: drops[(i + 3) % 6] }));
+const shops = [
+{ name: '[워크숍 제목 — 물레로 잔 만들기]', state: '모집 중', color: '#1c1c1a' },
+{ name: '[워크숍 제목 — 핸드드립]', state: '모집 중', color: '#1c1c1a' },
+{ name: '[워크숍 제목 — 띠 그리기]', state: '마감', color: '#6f6d66' }
+];
+return { bg: this.props.bg ?? '#f2f1ed', cart: 0, slides, cur: slides[hi], goods, vases, shops, barW: st.bar ? '100%' : '0%', barT: st.bar ? 'width 7s linear' : 'none',
+setRoot: f.setRoot, refNew: f.refNew, refObj: f.refObj, hDown: f.hDown, hUp: f.hUp, heroPrev: () => f.goHero(hi - 1), heroNext: () => f.goHero(hi + 1),
+newPrev: f.newPrev, newNext: f.newNext, objPrev: f.objPrev, objNext: f.objNext };
+}
+componentDidMount() {
+this.enhance();
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+this._t = performance.now(); this.setState({ bar: true });
+this._iv = setInterval(() => { if (performance.now() - this._t > 7000 && this._f) this._f.goHero(((this.state || {}).hi || 0) + 1); }, 500);
+}
+componentWillUnmount() { clearInterval(this._iv); if (this._enhOff) this._enhOff(); }
+enhance() {
+const root = this.root || document.body, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, offs = [];
+if (!still && 'IntersectionObserver' in window) {
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+root.querySelectorAll('section:not(#top) > *:not(.cl):not(.dg):not(.sc), .sc > *').forEach((el) => { el.classList.add('rv'); if (el.parentElement.classList.contains('sc')) el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentElement.children, el) % 7) * 80 + 'ms'; io.observe(el); });
+offs.push(() => io.disconnect());
+}
+root.querySelectorAll('.sc').forEach((el) => {
+let on = false, sx = 0, sl = 0, lx = 0, v = 0, mv = 0, raf = 0;
+const dn = (e) => { if (e.pointerType !== 'mouse') return; on = true; sx = lx = e.clientX; sl = el.scrollLeft; v = 0; mv = 0; cancelAnimationFrame(raf); cancelAnimationFrame(el._g); };
+const mo = (e) => { if (!on) return; const dx = e.clientX - sx; mv = Math.max(mv, Math.abs(dx)); el.scrollLeft = sl - dx; v = e.clientX - lx; lx = e.clientX; };
+const up = () => { if (!on) return; on = false; const st = () => { v *= 0.95; el.scrollLeft -= v; if (Math.abs(v) > 0.3) raf = requestAnimationFrame(st); }; raf = requestAnimationFrame(st); };
+const ck = (e) => { if (mv > 6) { e.preventDefault(); e.stopPropagation(); mv = 0; } };
+const ds = (e) => e.preventDefault();
+el.addEventListener('pointerdown', dn); window.addEventListener('pointermove', mo); window.addEventListener('pointerup', up); el.addEventListener('click', ck, true); el.addEventListener('dragstart', ds);
+offs.push(() => { window.removeEventListener('pointermove', mo); window.removeEventListener('pointerup', up); cancelAnimationFrame(raf); });
+});
+this._enhOff = () => offs.forEach((f) => f());
+}
+glide(el, dir) {
+if (!el) return; const c = el.firstElementChild, gap = parseFloat(getComputedStyle(el).columnGap) || 24, step = (c ? c.getBoundingClientRect().width + gap : el.clientWidth) * 2 * dir;
+const from = el.scrollLeft, to = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, from + step)), t0 = performance.now();
+cancelAnimationFrame(el._g);
+const st = (n) => { const k = Math.min(1, (n - t0) / 1100), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; el.scrollLeft = from + (to - from) * e; if (k < 1) el._g = requestAnimationFrame(st); };
+el._g = requestAnimationFrame(st);
+}
+}
+tovBoot(Component, {"bg": "#f2f1ed"});
+</script>
+</body>
+</html>

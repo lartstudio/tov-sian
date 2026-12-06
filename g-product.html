@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>토브 G안 — 제품 상세</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+body{margin:0;color:#161616;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size:12px;line-height:1.85;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+.p{position:relative;display:flex;background:#f2f2f0;min-height:440px}
+.c{position:relative;flex:1 1 0;min-width:0;box-sizing:border-box;padding:26px 28px;border-left:1px solid #161616}.c:first-child{border-left:0}
+.ph{display:block;position:relative;flex:0 0 24%;overflow:hidden;background:#161616}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity 2.4s ease .25s,transform 1.8s cubic-bezier(.2,.6,.2,1)}
+.ph .pt{position:absolute;inset:0;filter:url(#tvpr) grayscale(1) brightness(1.4) contrast(1.15)}
+.ph:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.16;transition:opacity 2.4s ease .25s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 -3 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph.on .pt,.ph:hover .pt,a:hover .ph .pt{opacity:0}.ph.on:after,.ph:hover:after,a:hover .ph:after{opacity:0}.ph:hover img,a:hover .ph img{transform:scale(1.03)}
+.mk{position:absolute;right:28px;top:26px;width:17px;height:22px;background:#161616}
+.h1{display:block;margin:0;font-size:26px;font-weight:400;line-height:1.35;letter-spacing:-.01em}
+.h2{display:block;margin:0;font-size:17px;font-weight:500;letter-spacing:-.01em}
+.h3{display:block;font-size:13px;font-weight:500}
+.sm{display:block;font-size:11px;color:#55554f}.no{display:block;font-size:10.5px;letter-spacing:.06em}
+.ix{display:flex;justify-content:space-between;gap:20px;min-height:44px;align-items:center;border-bottom:1px solid #c8c8c2;font-size:12px;transition:padding .6s cubic-bezier(.2,.6,.2,1)}.ix:hover{padding-left:10px}
+.ln{border-bottom:1px solid currentColor;padding-bottom:3px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s cubic-bezier(.2,.6,.2,1),transform 1.4s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
+html{scroll-behavior:smooth}
+@media (max-width:720px){.p{flex-direction:column;min-height:0}.c{flex:none;border-left:0;border-top:1px solid #161616}.c:first-child{border-top:0}.ph{flex:none;height:240px}.c .ph{height:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(22,22,22,.82); color: #f2f2f0; font: 300 11px/1 'Noto Sans KR', system-ui, sans-serif; letter-spacing: .04em; text-decoration: none">← 시안 목록</a>
+<script type="text/x-template" id="tpl">
+<div ref="{{ setRoot }}" style="width: 100%; overflow-x: clip; background: {{ bg }}; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><filter id="tvpr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="w"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="w" scale="5"></feDisplacementMap></filter></svg>
+
+<header class="p" style="min-height: 0; align-items: center; justify-content: space-between; flex-direction: row; flex-wrap: wrap; gap: 0 24px; padding: 6px 28px">
+<a href="g.html" aria-label="토브 처음으로" style="display: block; width: 24px; height: 30px; margin: 6px 0; background: #161616; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 44px); font-size: 11px">
+<a href="shop.html" style="padding: 13px 0">샵</a><a href="g.html" style="padding: 13px 0">이야기</a><a href="g.html" style="padding: 13px 0">아카이브</a><a href="g.html" style="padding: 13px 0">프로젝트</a><a href="cart.html" style="padding: 13px 0">장바구니 ({{ cart }})</a>
+</nav>
+</header>
+
+<section id="top" class="p" style="min-height: 560px">
+<div class="ph" style="flex: 0 0 40%"><img src="img/cup.jpg" alt="검은 띠가 둘린 흰 잔"></div>
+<div class="c" style="border-left: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<div><span class="sm">토브오브젝트</span><h1 class="h1" style="margin-top: 8px">검은 띠 잔</h1><span style="display: block; margin-top: 8px; font-size: 13px">[가격]</span></div>
+<div>
+<p style="margin: 0 0 22px; max-width: 320px">[제품 소개 3~5줄 — 관리자 화면에서 입력]</p>
+<div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #161616; border-bottom: 1px solid #c8c8c2"><span>수량</span><div style="display: flex; align-items: center; margin-right: -14px"><button onClick="{{ minus }}" aria-label="수량 줄이기" style="width: 44px; height: 44px; border: 0; background: none; font: inherit; cursor: pointer">−</button><span aria-live="polite" style="min-width: 22px; text-align: center">{{ qty }}</span><button onClick="{{ plus }}" aria-label="수량 늘리기" style="width: 44px; height: 44px; border: 0; background: none; font: inherit; cursor: pointer">+</button></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
+<button onClick="{{ addCart }}" style="flex: 1 1 130px; min-height: 48px; border: 1px solid #161616; background: none; font: inherit; font-size: 11px; cursor: pointer">{{ cartLabel }}</button>
+<a href="checkout.html" style="flex: 1 1 130px; display: flex; align-items: center; justify-content: center; min-height: 48px; background: #161616; color: #f2f2f0; font-size: 11px">바로 구매하기</a>
+</div>
+</div>
+</div>
+<div class="c" style="display: flex; flex-direction: column; justify-content: flex-end">
+<span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span>
+<div style="border-top: 1px solid #c8c8c2"><div class="ix" style="align-items: baseline; padding: 10px 0"><span>크기</span><span class="sm" style="text-align: right">[지름 × 높이 · 용량]</span></div><div class="ix" style="align-items: baseline; padding: 10px 0"><span>관리</span><span class="sm" style="text-align: right">[전자레인지 · 식기세척기 사용 여부]</span></div><div class="ix" style="align-items: baseline; padding: 10px 0"><span>배송</span><span class="sm" style="text-align: right">[배송비 · 출고 기간]</span></div><div class="ix" style="align-items: baseline; padding: 10px 0"><span>교환 · 반품</span><span class="sm" style="text-align: right">[안내 — 띠 굵기 차이는 불량이 아님]</span></div></div>
+</div>
+</section>
+
+<section class="p" style="flex-direction: column">
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; padding: 26px 70px 50px 28px"><span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span><div><h2 class="h2">이 물건의 이야기</h2><span class="sm">[이야기 제목 — 잔에 띠를 두르기까지]</span></div><a href="g-story.html" class="ln" style="font-size: 11px">이야기 읽기</a></div>
+<div class="p" style="min-height: 0; border-top: 1px solid #161616"><a href="g-story.html" class="c" style="display: flex; flex-direction: column"><span class="no">01</span><span class="h3" style="margin-top: 26px">물레 성형</span><span class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: 40px"><img src="img/potter.jpg" alt="물레 성형"><img class="pt" src="img/potter.jpg" alt="" aria-hidden="true"></span></a><a href="g-story.html" class="c" style="display: flex; flex-direction: column"><span class="no">02</span><span class="h3" style="margin-top: 26px">건조</span><span class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: 40px"><img src="img/rack.jpg" alt="건조"><img class="pt" src="img/rack.jpg" alt="" aria-hidden="true"></span></a><a href="g-story.html" class="c" style="display: flex; flex-direction: column"><span class="no">03</span><span class="h3" style="margin-top: 26px">띠 그리기</span><span class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: 40px"><img src="img/band.jpg" alt="띠 그리기"><img class="pt" src="img/band.jpg" alt="" aria-hidden="true"></span></a>
+<div class="c" style="display: flex; flex-direction: column; justify-content: space-between; gap: 30px; background: #161616; color: #f2f2f0"><span class="no">만드는 사람</span><p style="margin: 0">[만드는 사람 소개 3~4줄 — 어떤 흙으로, 어떤 마음으로 만드는지]</p></div>
+</div>
+</section>
+
+<section class="p" style="flex-direction: column">
+<div style="position: relative; padding: 26px 28px 40px"><span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span><h2 class="h2">함께 보면 좋은 것</h2></div>
+<div class="p" style="min-height: 0; border-top: 1px solid #161616"><a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px"><span class="no">01</span><span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/jar.jpg" alt="검은 띠 항아리"><img class="pt" src="img/jar.jpg" alt="" aria-hidden="true"></span><span class="h3" style="margin-top: 14px">검은 띠 항아리</span><span class="sm">[가격]</span></a><a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px"><span class="no">02</span><span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/lamp.jpg" alt="도자 조명"><img class="pt" src="img/lamp.jpg" alt="" aria-hidden="true"></span><span class="h3" style="margin-top: 14px">도자 조명</span><span class="sm">[가격]</span></a><a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px"><span class="no">03</span><span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/vase.jpg" alt="검은 화병"><img class="pt" src="img/vase.jpg" alt="" aria-hidden="true"></span><span class="h3" style="margin-top: 14px">검은 화병</span><span class="sm">[가격]</span></a><a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px"><span class="no">04</span><span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/orchid.jpg" alt="난초 화병"><img class="pt" src="img/orchid.jpg" alt="" aria-hidden="true"></span><span class="h3" style="margin-top: 14px">난초 화병</span><span class="sm">[가격]</span></a></div>
+</section>
+
+</div>
+</script>
+<script src="tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, qty = st.qty || 1;
+if (!this._sr) this._sr = (e) => { if (e) this.root = e; };
+return { setRoot: this._sr, bg: this.props.bg ?? '#b7beb6', qty, cart: st.cart || 0, cartLabel: st.added ? '장바구니에 담겼어요' : '장바구니 담기',
+minus: () => this.setState({ qty: Math.max(1, qty - 1) }), plus: () => this.setState({ qty: qty + 1 }), addCart: () => this.setState({ added: true, cart: (st.cart || 0) + qty }) };
+}
+componentDidMount() {
+const root = this.root; if (!root) return;
+const phs = root.querySelectorAll('.ph');
+if (!('IntersectionObserver' in window)) { phs.forEach((el) => el.classList.add('on')); return; }
+const co = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.intersectionRatio >= 0.45)), { threshold: [0, 0.45, 1] });
+phs.forEach((el) => co.observe(el));
+this._co = co;
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+root.querySelectorAll('section').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+this._io = io;
+}
+componentWillUnmount() { if (this._io) this._io.disconnect(); if (this._co) this._co.disconnect(); }
+}
+tovBoot(Component, {"bg": "#b7beb6"});
+</script>
+</body>
+</html>

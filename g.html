@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>토브 G안 — 선 그리드형</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+body{margin:0;color:#161616;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size:12px;line-height:1.85;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+.p{position:relative;display:flex;background:#f2f2f0;min-height:440px}
+.c{position:relative;flex:1 1 0;min-width:0;box-sizing:border-box;padding:26px 28px;border-left:1px solid #161616}.c:first-child{border-left:0}
+.ph{display:block;position:relative;flex:0 0 24%;overflow:hidden;background:#161616}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity 2.4s ease .25s,transform 1.8s cubic-bezier(.2,.6,.2,1)}
+.ph .pt{position:absolute;inset:0;filter:url(#tvpr) grayscale(1) brightness(1.4) contrast(1.15)}
+.ph:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.16;transition:opacity 2.4s ease .25s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 -3 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph.on .pt,.ph:hover .pt,a:hover .ph .pt{opacity:0}.ph.on:after,.ph:hover:after,a:hover .ph:after{opacity:0}.ph:hover img,a:hover .ph img{transform:scale(1.03)}
+.mk{position:absolute;right:28px;top:26px;width:17px;height:22px;background:#161616}
+.h1{display:block;margin:0;font-size:26px;font-weight:400;line-height:1.35;letter-spacing:-.01em}
+.h2{display:block;margin:0;font-size:17px;font-weight:500;letter-spacing:-.01em}
+.h3{display:block;font-size:13px;font-weight:500}
+.sm{display:block;font-size:11px;color:#55554f}.no{display:block;font-size:10.5px;letter-spacing:.06em}
+.ix{display:flex;justify-content:space-between;gap:20px;min-height:44px;align-items:center;border-bottom:1px solid #c8c8c2;font-size:12px;transition:padding .6s cubic-bezier(.2,.6,.2,1)}.ix:hover{padding-left:10px}
+.ln{border-bottom:1px solid currentColor;padding-bottom:3px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s cubic-bezier(.2,.6,.2,1),transform 1.4s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
+html{scroll-behavior:smooth}
+@media (max-width:720px){.p{flex-direction:column;min-height:0}.c{flex:none;border-left:0;border-top:1px solid #161616}.c:first-child{border-top:0}.ph{flex:none;height:240px}.c .ph{height:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(22,22,22,.82); color: #f2f2f0; font: 300 11px/1 'Noto Sans KR', system-ui, sans-serif; letter-spacing: .04em; text-decoration: none">← 시안 목록</a>
+<script type="text/x-template" id="tpl">
+<div ref="{{ setRoot }}" style="width: 100%; overflow-x: clip; background: {{ bg }}; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><filter id="tvpr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="w"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="w" scale="5"></feDisplacementMap></filter></svg>
+
+<header class="p" style="min-height: 0; align-items: center; justify-content: space-between; flex-direction: row; flex-wrap: wrap; gap: 0 24px; padding: 6px 28px">
+<a href="#top" aria-label="토브 처음으로" style="display: block; width: 24px; height: 30px; margin: 6px 0; background: #161616; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 44px); font-size: 11px">
+<a href="shop.html" style="padding: 13px 0">샵</a><a href="#story" style="padding: 13px 0">이야기</a><a href="#about" style="padding: 13px 0">아카이브</a><a href="#project" style="padding: 13px 0">프로젝트</a><a href="cart.html" style="padding: 13px 0">장바구니 (0)</a>
+</nav>
+</header>
+
+<section id="top" class="p">
+<div class="c" style="flex: 1.3 1 0; display: flex; flex-direction: column; justify-content: space-between; gap: 60px">
+<h1 class="h1">생활 속에서<br>쓰이는 물건,<br>토브</h1>
+<div class="sm">토브아카이브 · 토브오브젝트 · 토브프로젝트<br>경상남도 진주시 진양호로 443<br>[운영 요일 · 시간]</div>
+</div>
+<div class="ph" style="flex: 0 0 30%"><img src="img/vase.jpg" alt="흰 꽃이 꽂힌 검은 화병"><img class="pt" src="img/vase.jpg" alt="" aria-hidden="true"></div>
+<div class="c" style="flex: 1.1 1 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px">
+<span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span>
+<div style="padding-right: 8px"><a href="#about" class="ix"><span>토브아카이브</span><span>01</span></a><a href="#story" class="ix"><span>만드는 이야기</span><span>02</span></a><a href="#object" class="ix"><span>물건</span><span>03</span></a><a href="#project" class="ix"><span>전시 · 교육 · 기획</span><span>04</span></a><a href="#store" class="ix"><span>오시는 길</span><span>05</span></a></div>
+</div>
+</section>
+
+<section id="about" class="p">
+<div class="c" style="flex: 1.2 1 0"><h2 class="h2">토브아카이브</h2><p class="sm" style="margin: 120px 0 0; max-width: 300px; font-size: 12px; color: #161616">토브는 모든 활동을 아우르는 이름입니다. 공간에서는 카페·전시·워크숍을 직접 경험하고, 생활 속에서는 토브의 물건을 사용합니다.</p></div>
+<div class="c" style="display: flex; flex-direction: column; justify-content: flex-end; gap: 30px">
+<div><span class="h3">토브아카이브</span><span class="sm">모든 활동을 아우르는 브랜드, 그리고 공간</span></div>
+<div><span class="h3">토브오브젝트</span><span class="sm">생활 속에서 사용하는 제품 라인</span></div>
+<div><span class="h3">토브프로젝트</span><span class="sm">워크숍 / 기록과 기획, 온라인과 외부에서도 이어지는 활동</span></div>
+</div>
+<div class="ph" style="flex: 0 0 26%"><img src="img/window.jpg" alt="창밖으로 나무가 보이는 토브아카이브 내부"><img class="pt" src="img/window.jpg" alt="" aria-hidden="true"></div>
+</section>
+
+<section id="story" class="p" style="flex-direction: column">
+<div style="position: relative; padding: 26px 28px 70px"><span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span><h2 class="h2">만드는 이야기</h2><span class="sm">[이야기 제목 — 잔에 띠를 두르기까지]</span></div>
+<div class="p" style="min-height: 0; border-top: 1px solid #161616">
+<a href="g-story.html" class="c" style="display: flex; flex-direction: column">
+<span class="no">01</span>
+<span class="h3" style="margin-top: 26px">물레 성형</span>
+<span class="sm" style="max-width: 200px">물레 위에서 잔의 벽을 올립니다.</span>
+<span class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: auto"><img src="img/potter.jpg" alt="물레 성형"><img class="pt" src="img/potter.jpg" alt="" aria-hidden="true"></span>
+</a><a href="g-story.html" class="c" style="display: flex; flex-direction: column">
+<span class="no">02</span>
+<span class="h3" style="margin-top: 26px">건조</span>
+<span class="sm" style="max-width: 200px">선반에 올려 천천히 말립니다.</span>
+<span class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: auto"><img src="img/rack.jpg" alt="건조"><img class="pt" src="img/rack.jpg" alt="" aria-hidden="true"></span>
+</a><a href="g-story.html" class="c" style="display: flex; flex-direction: column">
+<span class="no">03</span>
+<span class="h3" style="margin-top: 26px">띠 그리기</span>
+<span class="sm" style="max-width: 200px">잔을 돌리며 붓으로 띠를 두릅니다.</span>
+<span class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: auto"><img src="img/band.jpg" alt="띠 그리기"><img class="pt" src="img/band.jpg" alt="" aria-hidden="true"></span>
+</a>
+<div class="c" style="display: flex; flex-direction: column; background: #161616; color: #f2f2f0">
+<span class="no">04</span>
+<span class="h3" style="margin-top: 26px">그렇게 만든 물건</span>
+<span class="sm" style="color: #b9b9b2">[제품명] · [가격]</span>
+<a href="g-product.html" class="ln" style="align-self: flex-start; margin: 14px 0 22px; font-size: 11px">구매하기</a>
+<a href="g-product.html" class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: auto"><img src="img/cup.jpg" alt="검은 띠가 둘린 흰 잔" style="filter: none"></a>
+</div>
+</div>
+</section>
+
+<section id="interview" class="p">
+<a href="g-story.html" class="ph" style="flex: 0 0 26%"><img src="img/room.jpg" alt="저녁 햇빛이 드는 토브아카이브 공간"><img class="pt" src="img/room.jpg" alt="" aria-hidden="true"></a>
+<div class="c" style="border-left: 0; flex: 1.5 1 0; display: flex; flex-direction: column; justify-content: space-between; gap: 50px">
+<div><h2 class="h2">쓰는 사람 이야기</h2><span class="sm">인터뷰 — [인터뷰이 · 소개]</span></div>
+<div><p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 2">“[인터뷰에서 고른 한 문장]”</p><a href="g-story.html" class="ln" style="display: inline-block; margin-top: 18px; font-size: 11px">인터뷰 읽기</a></div>
+</div>
+<div class="c" style="display: flex; flex-direction: column; background: #161616; color: #f2f2f0">
+<span aria-hidden="true" class="mk"  style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat; background: #f2f2f0"></span>
+<span class="no">이 이야기의 물건</span>
+<span class="h3" style="margin-top: 26px">도자 조명</span>
+<span class="sm" style="color: #b9b9b2">[가격]</span>
+<a href="g-product.html" class="ln" style="align-self: flex-start; margin: 14px 0 22px; font-size: 11px">구매하기</a>
+<a href="g-product.html" class="ph" style="flex: none; width: 100%; aspect-ratio: 1; margin-top: auto"><img src="img/lamp.jpg" alt="좌대 위의 도자 조명"></a>
+</div>
+</section>
+
+<section id="object" class="p" style="flex-direction: column">
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; padding: 26px 70px 40px 28px"><span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span><div><h2 class="h2">물건</h2><span class="sm">이야기가 있는 물건들</span></div><a href="shop.html" class="ln" style="font-size: 11px">전체 보기</a></div>
+<div class="p" style="min-height: 0; border-top: 1px solid #161616">
+<a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px">
+<span class="no">01</span>
+<span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/cup.jpg" alt="검은 띠 잔"><img class="pt" src="img/cup.jpg" alt="" aria-hidden="true"></span>
+<span class="sm" style="margin-top: 14px">제작 이야기</span>
+<span class="h3">검은 띠 잔</span>
+<span class="sm">[가격]</span>
+</a><a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px">
+<span class="no">02</span>
+<span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/jar.jpg" alt="검은 띠 항아리"><img class="pt" src="img/jar.jpg" alt="" aria-hidden="true"></span>
+<span class="sm" style="margin-top: 14px">제작 이야기</span>
+<span class="h3">검은 띠 항아리</span>
+<span class="sm">[가격]</span>
+</a><a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px">
+<span class="no">03</span>
+<span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/lamp.jpg" alt="도자 조명"><img class="pt" src="img/lamp.jpg" alt="" aria-hidden="true"></span>
+<span class="sm" style="margin-top: 14px">인터뷰</span>
+<span class="h3">도자 조명</span>
+<span class="sm">[가격]</span>
+</a><a href="g-product.html" class="c" style="display: flex; flex-direction: column; padding-bottom: 20px">
+<span class="no">04</span>
+<span class="ph" style="flex: none; width: 100%; aspect-ratio: 4 / 5; margin-top: 14px"><img src="img/vase.jpg" alt="검은 화병"><img class="pt" src="img/vase.jpg" alt="" aria-hidden="true"></span>
+<span class="sm" style="margin-top: 14px">인터뷰</span>
+<span class="h3">검은 화병</span>
+<span class="sm">[가격]</span>
+</a>
+</div>
+</section>
+
+<section id="project" class="p">
+<div class="c" style="flex: 1.3 1 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<h2 class="h2">전시 · 교육 · 기획</h2>
+<div><div style="font-size: 64px; font-weight: 300; line-height: 1; letter-spacing: -.03em">01</div><div class="h3" style="margin-top: 14px">네 개의 파동</div><span class="sm">두 개의 공간, 네 개의 울림 · 봉원탕 / 토브아카이브</span></div>
+</div>
+<div class="c" style="flex: 1.4 1 0; display: flex; flex-direction: column; justify-content: flex-end"><span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span><div style="border-top: 1px solid #c8c8c2"><a href="#project" class="ix"><span><span class="sm" style="display: inline-block; width: 44px">전시</span>네 개의 파동</span><span class="sm">[기간]</span></a><a href="#project" class="ix"><span><span class="sm" style="display: inline-block; width: 44px">전시</span>[전시 제목]</span><span class="sm">[기간]</span></a><a href="#project" class="ix"><span><span class="sm" style="display: inline-block; width: 44px">교육</span>[워크숍 제목]</span><span class="sm">[일자]</span></a><a href="#project" class="ix"><span><span class="sm" style="display: inline-block; width: 44px">기획</span>[기획 제목]</span><span class="sm">[일자]</span></a></div></div>
+<div class="ph" style="flex: 0 0 24%"><img src="img/poster.jpg" alt="전시 네 개의 파동 포스터"><img class="pt" src="img/poster.jpg" alt="" aria-hidden="true"></div>
+</section>
+
+<section id="store" class="p">
+<div class="ph" style="flex: 0 0 34%"><img src="img/table.jpg" alt="햇빛이 드는 공간의 나무 탁자와 작은 화병"><img class="pt" src="img/table.jpg" alt="" aria-hidden="true"></div>
+<div class="c" style="border-left: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 50px">
+<span aria-hidden="true" class="mk" style="-webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></span>
+<h2 class="h2">오시는 길</h2>
+<div><span class="h3">토브아카이브</span><span class="sm">경상남도 진주시 진양호로 443<br>[운영 요일 · 시간] · [전화]</span><a href="#store" class="ln" style="display: inline-block; margin-top: 16px; font-size: 11px">지도 보기</a></div>
+</div>
+<div class="c" style="display: flex; flex-direction: column; justify-content: flex-end"><span class="sm">[상호] · [대표] · [사업자등록번호]<br>[통신판매업신고]</span><span class="sm" style="margin-top: 14px"><a href="#top">instagram</a> · <a href="#top">이용약관</a> · <a href="#top">개인정보처리방침</a></span></div>
+</section>
+
+</div>
+</script>
+<script src="tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+if (!this._sr) this._sr = (e) => { if (e) this.root = e; };
+return { setRoot: this._sr, bg: this.props.bg ?? '#b7beb6' };
+}
+componentDidMount() {
+const root = this.root; if (!root) return;
+const phs = root.querySelectorAll('.ph');
+if (!('IntersectionObserver' in window)) { phs.forEach((el) => el.classList.add('on')); return; }
+const co = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('on', e.intersectionRatio >= 0.45)), { threshold: [0, 0.45, 1] });
+phs.forEach((el) => co.observe(el));
+this._co = co;
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+root.querySelectorAll('section').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+this._io = io;
+}
+componentWillUnmount() { if (this._io) this._io.disconnect(); if (this._co) this._co.disconnect(); }
+}
+tovBoot(Component, {"bg": "#b7beb6"});
+</script>
+</body>
+</html>

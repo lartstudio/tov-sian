@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>토브 홈페이지 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;background:#f2f1ed;color:#1c1c1a;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size:13px;line-height:1.9}
+a{color:inherit;text-decoration:none}
+main{max-width:1180px;margin:0 auto;padding:56px 5% 90px}
+.logo{display:block;width:34px;height:43px;background:#1c1c1a;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
+h1{margin:26px 0 6px;font:300 22px/1.6 'Noto Serif KR',serif;letter-spacing:.06em}
+.mu{color:#6f6d66}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:48px 28px;margin-top:48px}
+.im{display:block;aspect-ratio:4/3;overflow:hidden;background:#1c1c1a}
+.im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.6,.2,1)}
+a:hover .im img{transform:scale(1.04)}
+.no{display:block;margin-top:16px;font-size:11px;letter-spacing:.14em;color:#6f6d66}
+h2{margin:2px 0 6px;font:400 16px/1.6 'Noto Serif KR',serif}
+.sub{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px;font-size:12px}
+.sub a{display:inline-flex;align-items:center;min-height:44px}
+.sub span{border-bottom:1px solid #1c1c1a;padding-bottom:2px}
+.sub a:hover{color:#6f6d66}
+.foot{margin-top:70px;padding-top:22px;border-top:1px solid #c9c7c0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<span class="logo" role="img" aria-label="토브"></span>
+<h1>토브 홈페이지 시안</h1>
+<p class="mu" style="margin:0;max-width:520px">세 가지 방향입니다. 사진을 누르면 첫 화면이 열리고, 그 안에서 이야기와 물건 화면으로 이어집니다. 글과 가격은 아직 임시로 넣은 자리입니다.</p>
+
+<div class="grid">
+<section>
+<a href="d.html"><span class="im"><img src="img/hero1.jpg" alt="밝은 벽 앞에 놓인 검은 띠 항아리와 잔"></span><span class="no">1안</span><h2>큰 사진으로 여는 샵</h2></a>
+<p class="mu" style="margin:0">화면 가득한 사진 위에 글을 얹고, 바로 아래에서 물건을 고릅니다.</p>
+<div class="sub"><a href="d.html"><span>첫 화면</span></a><a href="d-story.html"><span>이야기</span></a><a href="d-product.html"><span>물건</span></a></div>
+</section>
+<section>
+<a href="f3.html"><span class="im"><img src="img/rings.jpg" alt="검은 바탕에 흰 가루로 된 두 개의 고리"></span><span class="no">2안</span><h2>가루가 모여 물건이 되는 화면</h2></a>
+<p class="mu" style="margin:0">검은 바탕에서 가루가 잔, 항아리, 조명, 토브 로고로 모입니다.</p>
+<div class="sub"><a href="f3.html"><span>첫 화면</span></a><a href="f3-story.html"><span>이야기</span></a><a href="f3-product.html"><span>물건</span></a></div>
+</section>
+<section>
+<a href="g.html"><span class="im"><img src="img/vase.jpg" alt="흰 꽃이 꽂힌 검은 화병"></span><span class="no">3안</span><h2>선으로 나눈 판</h2></a>
+<p class="mu" style="margin:0">가는 선으로 칸을 나누고, 흑백 사진이 스크롤에 따라 색으로 바뀝니다.</p>
+<div class="sub"><a href="g.html"><span>첫 화면</span></a><a href="g-story.html"><span>이야기</span></a><a href="g-product.html"><span>물건</span></a></div>
+</section>
+</div>
+
+<div class="foot">
+<div class="mu" style="font-size:11px;letter-spacing:.14em">세 방향이 함께 쓰는 화면</div>
+<div class="sub"><a href="shop.html"><span>물건 목록</span></a><a href="cart.html"><span>장바구니</span></a><a href="checkout.html"><span>주문 · 결제</span></a></div>
+</div>
+</main>
+</body>
+</html>

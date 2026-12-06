@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>토브 쇼핑 — 물건 목록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;color:#1c1c1a;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size:12px;line-height:1.9;letter-spacing:.01em}
+a{color:#1c1c1a;text-decoration:none}a:hover{color:#6f6d66}
+button{font:inherit;color:inherit;cursor:pointer}
+.sf{font-family:'Noto Serif KR',serif;font-weight:300}
+.mu{color:#6f6d66}
+.ln{border-bottom:1px solid #1c1c1a;padding-bottom:3px}
+.im{display:block;overflow:hidden}
+.im img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(.97);transition:transform 1.6s cubic-bezier(.2,.6,.2,1),filter 1s}
+a:hover .im img{transform:scale(1.03);filter:none}
+.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid #1c1c1a;background:#1c1c1a;color:#f2f1ed;font-size:11px;letter-spacing:.14em;transition:background .5s,color .5s}
+.bt:hover{background:none;color:#1c1c1a}
+.tb{min-width:44px;min-height:44px;border:0;background:none;font-size:11px}
+
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(22,22,22,.82); color: #f2f2f0; font: 300 11px/1 'Noto Sans KR', system-ui, sans-serif; letter-spacing: .04em; text-decoration: none">← 시안 목록</a>
+<script type="text/x-template" id="tpl">
+<div class="pg" style="width: 100%; overflow-x: clip; background: {{ bg }}">
+
+<header style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px 4%; background: {{ bg }}">
+<a href="d.html" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 4vw, 64px); font-size: 11px; letter-spacing: 0.14em">
+<a href="shop.html" style="padding: 12px 0">shop</a>
+<a href="d.html" style="padding: 12px 0">stories</a>
+<a href="d.html" style="padding: 12px 0">about</a>
+<a href="d.html" style="padding: 12px 0">project</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px; font-size: 11px; letter-spacing: 0.08em">
+<a href="shop.html" style="padding: 12px 0">search</a>
+<a href="checkout.html" style="padding: 12px 0">login</a>
+<a href="cart.html" style="padding: 12px 0">cart ({{ cart }})</a>
+</div>
+</header>
+
+<section id="top" style="padding: 56px 4% 0">
+<div class="mu" style="font-size: 10.5px; letter-spacing: 0.14em">shop — 토브오브젝트</div>
+<h1 class="sf" style="margin: 6px 0 0; font-size: 20px; font-weight: 300; letter-spacing: 0.06em">생활 속에서 쓰이는 물건</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; margin-top: 36px; border-top: 1px solid #c9c7c0; border-bottom: 1px solid #c9c7c0">
+<div style="display: flex; flex-wrap: wrap; gap: 0 22px; margin-left: -10px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+<button class="tb" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="padding: 0 10px; color: {{ c.fg }}; transition: color .5s"><span style="padding-bottom: 3px; border-bottom: 1px solid {{ c.line }}">{{ c.name }}</span></button>
+</sc-for>
+</div>
+<div class="mu" style="font-size: 11px; padding: 12px 0">{{ count }}개 · 새로 들어온 순</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 22%, 300px), 1fr)); gap: 56px 24px; padding: 40px 4% 110px">
+<sc-for list="{{ items }}" as="g" hint-placeholder-count="9">
+<a href="d-product.html" style="display: block; min-width: 0">
+<span class="im" style="position: relative; aspect-ratio: 4 / 5"><img src="{{ g.src }}" alt="{{ g.name }}" style="opacity: {{ g.dim }}"><span style="position: absolute; left: 10px; top: 8px; font-size: 10.5px; letter-spacing: 0.1em; color: #ffffff; display: {{ g.soldShow }}">품절</span></span>
+<span class="mu" style="display: block; margin-top: 12px; font-size: 10.5px">{{ g.tale }}</span>
+<span style="display: block; font-size: 12px">{{ g.name }}</span>
+<span class="mu" style="display: block; font-size: 11px">{{ g.price }}</span>
+</a>
+</sc-for>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 28px 6%; padding: 48px 4% 64px; border-top: 1px solid #c9c7c0; font-size: 10.5px; line-height: 2; color: #6f6d66">
+<div style="flex: 2 1 320px"><div style="font-size: 12px; margin-bottom: 8px">TOV</div>상호: [상호] I 대표: [대표] I 사업자등록번호: [번호] I 통신판매업신고: [번호]<br>경상남도 진주시 진양호로 443</div>
+<div style="flex: 1 1 160px"><div style="font-size: 12px; margin-bottom: 8px">CONTACT</div>[전화]<br>[운영 시간]</div>
+<div style="flex: 1 1 160px"><div style="font-size: 12px; margin-bottom: 8px">GUIDE</div><a href="#top">이용약관</a><br><a href="#top">개인정보처리방침</a></div>
+</footer>
+
+</div>
+</script>
+<script src="tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, cat = st.cat || 0;
+const names = ['전체', '잔 · 그릇', '항아리 · 화병', '조명', '오브제'];
+const raw = [
+['검은 띠 잔', 'af72be49433c1836f801737023e43ccb', 1, '제작 이야기'], ['검은 띠 항아리', 'fe8b4ffeb4257d1f1ebb21c2a9f85384', 2, '제작 이야기'], ['도자 조명', '1a65ea3f6eaa834371d6d2478d833fdf', 3, '인터뷰'],
+['검은 화병', '9cb1e1997ec30971b9f177181ce0535a', 2, '인터뷰'], ['조명 한 쌍', '87651ca279c5d9f21479af1a06df9698', 3, '제작 이야기'], ['난초 화병', '08c5445e1628cc9501db666ba7010c7e', 2, '제작 이야기'],
+['검은 화병 · 큰 것', '490bf77cf64ee60d3191225672428269', 2, '인터뷰'], ['작은 화병', '9c32903af77b1c63e5de88c79164146f', 2, '제작 이야기'], ['오브제', 'aa86e0f11c22a02a154aa345de7be196', 4, '작가 노트', true]
+];
+const items = raw.filter((g) => !cat || g[2] === cat).map((g) => ({ name: g[0], src: '/_blob/' + g[1], tale: g[3], price: g[4] ? '품절' : '[가격]', dim: g[4] ? '0.55' : '1', soldShow: g[4] ? 'block' : 'none' }));
+const cats = names.map((n, i) => ({ name: n, on: i === cat ? 'true' : 'false', fg: i === cat ? '#1c1c1a' : '#6f6d66', line: i === cat ? '#1c1c1a' : 'transparent', pick: () => this.setState({ cat: i }) }));
+return { bg: this.props.bg ?? '#f2f1ed', cart: 2, cats, items, count: items.length };
+}
+}
+tovBoot(Component, {"bg": "#f2f1ed"});
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>토브 쇼핑 — 장바구니</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;color:#1c1c1a;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size:12px;line-height:1.9;letter-spacing:.01em}
+a{color:#1c1c1a;text-decoration:none}a:hover{color:#6f6d66}
+button{font:inherit;color:inherit;cursor:pointer}
+.sf{font-family:'Noto Serif KR',serif;font-weight:300}
+.mu{color:#6f6d66}
+.ln{border-bottom:1px solid #1c1c1a;padding-bottom:3px}
+.im{display:block;overflow:hidden}
+.im img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(.97);transition:transform 1.6s cubic-bezier(.2,.6,.2,1),filter 1s}
+a:hover .im img{transform:scale(1.03);filter:none}
+.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid #1c1c1a;background:#1c1c1a;color:#f2f1ed;font-size:11px;letter-spacing:.14em;transition:background .5s,color .5s}
+.bt:hover{background:none;color:#1c1c1a}
+.tb{min-width:44px;min-height:44px;border:0;background:none;font-size:11px}
+
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a href="index.html" style="position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(22,22,22,.82); color: #f2f2f0; font: 300 11px/1 'Noto Sans KR', system-ui, sans-serif; letter-spacing: .04em; text-decoration: none">← 시안 목록</a>
+<script type="text/x-template" id="tpl">
+<div class="pg" style="width: 100%; overflow-x: clip; background: {{ bg }}">
+
+<header style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px 4%; background: {{ bg }}">
+<a href="d.html" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 4vw, 64px); font-size: 11px; letter-spacing: 0.14em">
+<a href="shop.html" style="padding: 12px 0">shop</a>
+<a href="d.html" style="padding: 12px 0">stories</a>
+<a href="d.html" style="padding: 12px 0">about</a>
+<a href="d.html" style="padding: 12px 0">project</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px; font-size: 11px; letter-spacing: 0.08em">
+<a href="shop.html" style="padding: 12px 0">search</a>
+<a href="checkout.html" style="padding: 12px 0">login</a>
+<a href="cart.html" style="padding: 12px 0">cart ({{ cart }})</a>
+</div>
+</header>
+
+<section id="top" style="padding: 56px 4% 0">
+<div class="mu" style="font-size: 10.5px; letter-spacing: 0.14em">cart</div>
+<h1 class="sf" style="margin: 6px 0 0; font-size: 20px; font-weight: 300; letter-spacing: 0.06em">장바구니</h1>
+<ol aria-label="주문 단계" style="display: flex; flex-wrap: wrap; gap: 0 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 10.5px; letter-spacing: 0.1em"><li style="color: #1c1c1a">01 장바구니</li><li style="color: #a3a199">02 주문 · 결제</li><li style="color: #a3a199">03 완료</li></ol>
+</section>
+
+<section style="display: {{ fullShow }}; flex-wrap: wrap; align-items: flex-start; gap: 48px 6%; padding: 36px 4% 110px">
+<div style="flex: 1.7 1 420px; min-width: 0; border-top: 1px solid #1c1c1a">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+<div style="display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid #c9c7c0">
+<a href="d-product.html" class="im" style="flex: 0 0 clamp(84px, 16%, 132px); aspect-ratio: 4 / 5"><img src="{{ r.src }}" alt="{{ r.name }}"></a>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 16px"><a href="d-product.html" style="font-size: 13px">{{ r.name }}</a><span>[가격]</span></div>
+<div class="mu" style="font-size: 11px">{{ r.opt }}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px">
+<div style="display: flex; align-items: center; margin-left: -16px"><button class="tb" onClick="{{ r.minus }}" aria-label="수량 줄이기">−</button><span aria-live="polite" style="min-width: 22px; text-align: center">{{ r.qty }}</span><button class="tb" onClick="{{ r.plus }}" aria-label="수량 늘리기">+</button></div>
+<button class="tb mu" onClick="{{ r.drop }}" style="margin-right: -8px"><span class="ln" style="border-color: #6f6d66">삭제</span></button>
+</div>
+</div>
+</div>
+</sc-for>
+<a href="shop.html" class="ln" style="display: inline-block; margin-top: 26px; font-size: 11px">물건 더 보기</a>
+</div>
+<aside style="flex: 1 1 280px; min-width: 0; position: sticky; top: 84px">
+<div style="border-top: 1px solid #1c1c1a; padding-top: 18px">
+<div style="display: flex; justify-content: space-between; padding: 4px 0"><span class="mu">상품 {{ total }}점</span><span>[상품 금액]</span></div>
+<div style="display: flex; justify-content: space-between; padding: 4px 0"><span class="mu">배송비</span><span>[배송비]</span></div>
+<button onClick="{{ toggleGift }}" aria-pressed="{{ giftOn }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; text-align: left"><span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 1px solid #1c1c1a; background: #ffffff; font-size: 11px">{{ giftMark }}</span>선물 포장 <span class="mu">[포장비]</span></button>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 16px; border-top: 1px solid #c9c7c0"><span>합계</span><span class="sf" style="font-size: 16px">[합계]</span></div>
+</div>
+<a href="checkout.html" class="bt" style="margin-top: 26px">주문하기</a>
+<p class="mu" style="margin: 14px 0 0; font-size: 10.5px">손으로 만든 물건이라 띠의 굵기와 색이 하나씩 조금 다릅니다. [배송 · 교환 안내 한 줄]</p>
+</aside>
+</section>
+
+<section style="display: {{ emptyShow }}; padding: 80px 4% 160px; text-align: center">
+<p class="sf" style="margin: 0; font-size: 15px">장바구니가 비어 있습니다</p>
+<a href="shop.html" class="ln" style="display: inline-block; margin-top: 18px; font-size: 11px">물건 보러 가기</a>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 28px 6%; padding: 48px 4% 64px; border-top: 1px solid #c9c7c0; font-size: 10.5px; line-height: 2; color: #6f6d66">
+<div style="flex: 2 1 320px"><div style="font-size: 12px; margin-bottom: 8px">TOV</div>상호: [상호] I 대표: [대표] I 사업자등록번호: [번호] I 통신판매업신고: [번호]<br>경상남도 진주시 진양호로 443</div>
+<div style="flex: 1 1 160px"><div style="font-size: 12px; margin-bottom: 8px">CONTACT</div>[전화]<br>[운영 시간]</div>
+<div style="flex: 1 1 160px"><div style="font-size: 12px; margin-bottom: 8px">GUIDE</div><a href="#top">이용약관</a><br><a href="#top">개인정보처리방침</a></div>
+</footer>
+
+</div>
+</script>
+<script src="tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, q = st.q || [1, 1], gone = st.gone || [false, false], gift = !!st.gift;
+const raw = [['검은 띠 잔', 'af72be49433c1836f801737023e43ccb', '[옵션 — 크기 · 색]'], ['도자 조명', '1a65ea3f6eaa834371d6d2478d833fdf', '[옵션 — 전구 포함]']];
+const set = (i, v) => { const n = q.slice(); n[i] = Math.max(1, v); this.setState({ q: n }); };
+const rows = raw.map((r, i) => ({ i, name: r[0], src: '/_blob/' + r[1], opt: r[2], qty: q[i], minus: () => set(i, q[i] - 1), plus: () => set(i, q[i] + 1), drop: () => { const g = gone.slice(); g[i] = true; this.setState({ gone: g }); } })).filter((r) => !gone[r.i]);
+const total = rows.reduce((a, r) => a + r.qty, 0);
+return { bg: this.props.bg ?? '#f2f1ed', cart: total, rows, total, fullShow: rows.length ? 'flex' : 'none', emptyShow: rows.length ? 'none' : 'block',
+giftOn: gift ? 'true' : 'false', giftMark: gift ? '✓' : '', toggleGift: () => this.setState({ gift: !gift }) };
+}
+}
+tovBoot(Component, {"bg": "#f2f1ed"});
+</script>
+</body>
+</html>
