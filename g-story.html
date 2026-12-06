@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script src="nav.js"></script>
 <title>토브 G안 — 이야기 상세</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap">
@@ -26,13 +27,13 @@ a{color:inherit;text-decoration:none}
 .ln{border-bottom:1px solid currentColor;padding-bottom:3px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s cubic-bezier(.2,.6,.2,1),transform 1.4s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
 html{scroll-behavior:smooth}
-@media (max-width:720px){.p{flex-direction:column;min-height:0}.c{flex:none;border-left:0;border-top:1px solid #161616}.c:first-child{border-top:0}.ph{flex:none;height:240px}.c .ph{height:auto}}
+@media (max-width:720px){.p{flex-direction:column;min-height:0}.c{flex:none;border-left:0;border-top:1px solid #161616}.c:first-child{border-top:0}.ph{flex:none;height:240px}.c .ph{height:auto}.mk{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<a href="index.html" style="position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(22,22,22,.82); color: #f2f2f0; font: 300 11px/1 'Noto Sans KR', system-ui, sans-serif; letter-spacing: .04em; text-decoration: none">← 시안 목록</a>
+
 <script type="text/x-template" id="tpl">
 <div ref="{{ setRoot }}" style="width: 100%; overflow-x: clip; background: {{ bg }}; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 
