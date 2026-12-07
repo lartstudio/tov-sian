@@ -381,6 +381,6 @@
     }
   }
 
-  function go() { if (calm) return; if (fine) ink(); brush(); } // 먹 배경은 마우스 쓰는 화면에서만
+  function go() { if (calm) return; brush(); } // 먹 배경(ink)은 2026-12-08 훈님 요청으로 끔 — 다시 쓰려면 여기서 ink() 호출
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
