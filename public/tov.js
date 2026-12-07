@@ -336,7 +336,7 @@
     var dpr = Math.min(devicePixelRatio || 1, 2), W = 0, H = 0, dust = [], run = false, lx = 0, ly = 0, lt = 0;
     function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener('resize', size);
-    var LIFE = 1400, BR = [[-1.6, .45], [-.7, .8], [0, 1], [.8, .7], [1.7, .4]]; // 붓털 5가닥 (옆 간격, 진하기)
+    var LIFE = 650, BR = [[-1.6, .45], [-.7, .8], [0, 1], [.8, .7], [1.7, .4]]; // 붓털 5가닥 (옆 간격, 진하기)
     function wake() { if (!run) { run = true; requestAnimationFrame(draw); } }
     function grain(x, y, k) {
       for (var i = 0; i < k; i++) dust.push({ x: x + (Math.random() - .5) * 6, y: y + (Math.random() - .5) * 6, vx: (Math.random() - .5) * .6, vy: Math.random() * .4, r: .5 + Math.random() * .9, t: performance.now(), l: 900 + Math.random() * 900 });
