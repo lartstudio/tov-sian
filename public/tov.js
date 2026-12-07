@@ -251,3 +251,132 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* 토브 — 먹 번짐 배경 + 붓 커서
+   배경: 아주 옅은 먹빛이 천천히 흐르고, 마우스가 지나간 자리는 살짝 번지며, 스크롤하면 종이가 밀리듯 느리게 따라온다.
+   커서: 마우스로 움직이면 마른 붓 획이 남았다 사라지고, 빠르게 그으면 가늘어지며 가루가 떨어진다. 손가락은 누른 자리에 가루만 조금. */
+(function () {
+  if (window.__tovInk) return; window.__tovInk = true;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+  var INK = 0.055;          // 배경 먹 진하기 (0~1). 글 읽기에 방해되지 않게 5% 안팎
+  var css = document.createElement('style');
+  css.textContent = [
+    'html,body{background:#101112}',
+    '.pg{background:transparent!important;position:relative;z-index:1}',
+    'header[style*="sticky"]{background:rgba(16,17,18,.78)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
+    '.tv-ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}',
+    '.tv-brush{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  // 마우스 자취 (배경 번짐과 붓이 함께 씀)
+  var trail = [], mx = -1, my = -1;
+
+  /* ---------- 1) 먹 번짐 배경 (WebGL) ---------- */
+  function ink() {
+    var cv = document.createElement('canvas'); cv.className = 'tv-ink'; cv.setAttribute('aria-hidden', 'true');
+    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    document.body.insertBefore(cv, document.body.firstChild);
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs = [
+      'precision mediump float;',
+      'uniform vec2 R;uniform float T,S,A;uniform vec3 M[6];',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}',
+      'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+      'void main(){',
+      ' vec2 uv=gl_FragCoord.xy/R.y; vec2 q=uv*1.35+vec2(0.,S*.00035);',
+      ' float t=T*.018;',
+      ' vec2 w=vec2(fb(q+vec2(t,-t*.6)),fb(q+vec2(5.2-t*.4,1.3+t)));',
+      ' float v=fb(q+1.8*w+vec2(0.,t*.3));',
+      ' float m=0.;',
+      ' for(int i=0;i<6;i++){vec3 k=M[i];if(k.z>0.){vec2 d=(gl_FragCoord.xy-k.xy)/R.y;m+=k.z*exp(-dot(d,d)*38.);}}',
+      ' v=v+m*.55*(0.6+0.4*fb(q*3.+t));',
+      ' float a=smoothstep(.48,.92,v);',
+      ' float g=h(gl_FragCoord.xy+T)*.06;',
+      ' gl_FragColor=vec4(vec3(.86,.85,.82),clamp(a*A+g*A,0.,1.));',
+      '}'
+    ].join('\n');
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+    var a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs);
+    if (!a || !b) { cv.remove(); return; }
+    var pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr); gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uS = gl.getUniformLocation(pr, 'S'), uA = gl.getUniformLocation(pr, 'A'), uM = gl.getUniformLocation(pr, 'M');
+    var SC = 0.33, W = 0, H = 0, t0 = performance.now(), last = 0, sy = scrollY, blot = [];
+    function size() { W = Math.max(1, Math.round(innerWidth * SC)); H = Math.max(1, Math.round(innerHeight * SC)); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var now = performance.now(), l = blot[blot.length - 1];
+      if (!l || Math.hypot(e.clientX - l.x, e.clientY - l.y) > 40) { blot.push({ x: e.clientX, y: e.clientY, t: now }); if (blot.length > 6) blot.shift(); }
+    }, { passive: true });
+    function frame(now) {
+      if (!document.hidden && now - last > 33) {
+        last = now; sy += (scrollY - sy) * 0.08;
+        var m = new Float32Array(18);
+        for (var i = 0; i < blot.length; i++) { var k = blot[i], age = (now - k.t) / 2600; m[i * 3] = k.x * SC; m[i * 3 + 1] = (innerHeight - k.y) * SC; m[i * 3 + 2] = age < 1 ? Math.sin(Math.min(age * 6, 1) * 1.5708) * (1 - age) : 0; }
+        gl.uniform2f(uR, W, H); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform1f(uS, sy); gl.uniform1f(uA, INK); gl.uniform3fv(uM, m);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      if (!calm) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- 2) 붓 커서 + 가루 (2D) ---------- */
+  function brush() {
+    var cv = document.createElement('canvas'); cv.className = 'tv-brush'; cv.setAttribute('aria-hidden', 'true');
+    var c = cv.getContext('2d'); if (!c) return;
+    document.body.appendChild(cv);
+    var dpr = Math.min(devicePixelRatio || 1, 2), W = 0, H = 0, dust = [], run = false, lx = 0, ly = 0, lt = 0;
+    function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    var LIFE = 1100, BR = [[-1.6, .45], [-.7, .8], [0, 1], [.8, .7], [1.7, .4]]; // 붓털 5가닥 (옆 간격, 진하기)
+    function wake() { if (!run) { run = true; requestAnimationFrame(draw); } }
+    function grain(x, y, k) {
+      for (var i = 0; i < k; i++) dust.push({ x: x + (Math.random() - .5) * 6, y: y + (Math.random() - .5) * 6, vx: (Math.random() - .5) * .6, vy: Math.random() * .4, r: .5 + Math.random() * .9, t: performance.now(), l: 900 + Math.random() * 900 });
+      if (dust.length > 260) dust.splice(0, dust.length - 260);
+    }
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var now = performance.now(), x = e.clientX, y = e.clientY;
+      if (lt && now - lt < 80) {
+        var d = Math.hypot(x - lx, y - ly), sp = d / Math.max(1, now - lt);
+        if (d > 1.5) { trail.push({ x: x, y: y, t: now, w: Math.max(.6, Math.min(3.2, 3.4 - sp * 1.6)) }); if (sp > .9 && Math.random() < .5) grain(x, y, 1 + (sp > 2 ? 2 : 0)); }
+      } else trail.push({ x: x, y: y, t: now, w: 2.4, s: 1 });
+      lx = x; ly = y; lt = now; wake();
+    }, { passive: true });
+    addEventListener('pointerdown', function (e) { grain(e.clientX, e.clientY, e.pointerType === 'mouse' ? 6 : 12); wake(); }, { passive: true });
+    function draw(now) {
+      c.clearRect(0, 0, W, H);
+      while (trail.length && now - trail[0].t > LIFE) trail.shift();
+      c.lineCap = 'round';
+      for (var i = 1; i < trail.length; i++) {
+        var a = trail[i - 1], b = trail[i]; if (b.s) continue;
+        var f = 1 - (now - b.t) / LIFE, nx = -(b.y - a.y), ny = b.x - a.x, nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+        for (var k = 0; k < BR.length; k++) {
+          var off = BR[k][0] * b.w * .55, dry = (k === 0 || k === 4) && f < .6 ? 0 : 1; // 끝 붓털은 먼저 마른다
+          c.strokeStyle = 'rgba(214,212,206,' + (f * f * .32 * BR[k][1] * dry).toFixed(3) + ')';
+          c.lineWidth = Math.max(.35, b.w * .42 * (.5 + .5 * f));
+          c.beginPath(); c.moveTo(a.x + nx * off, a.y + ny * off); c.lineTo(b.x + nx * off, b.y + ny * off); c.stroke();
+        }
+      }
+      for (var j = dust.length - 1; j >= 0; j--) {
+        var p = dust[j], age = (now - p.t) / p.l;
+        if (age >= 1) { dust.splice(j, 1); continue; }
+        p.vy += .018; p.vx *= .985; p.x += p.vx; p.y += p.vy;
+        c.fillStyle = 'rgba(228,230,234,' + ((1 - age) * .7).toFixed(3) + ')';
+        c.fillRect(p.x, p.y, p.r, p.r);
+      }
+      if (trail.length || dust.length) requestAnimationFrame(draw); else { run = false; c.clearRect(0, 0, W, H); }
+    }
+  }
+
+  function go() { if (calm) return; ink(); brush(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
