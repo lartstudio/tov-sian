@@ -292,7 +292,7 @@
       ' vec2 w=vec2(fb(q+vec2(t,-t*.6)),fb(q+vec2(5.2-t*.4,1.3+t)));',
       ' float v=fb(q+1.8*w+vec2(0.,t*.3));',
       ' float m=0.;',
-      ' for(int i=0;i<6;i++){vec3 k=M[i];if(k.z>0.){vec2 d=(gl_FragCoord.xy-k.xy)/R.y;m+=k.z*exp(-dot(d,d)*38.);}}',
+      ' for(int i=0;i<6;i++){vec3 k=M[i];if(k.z>0.){vec2 d=(gl_FragCoord.xy-k.xy)/R.y;m+=k.z*exp(-dot(d,d)*152.);}}',
       ' v=v+m*.9*(0.6+0.4*fb(q*3.+t));',
       ' vec3 base=vec3(.0627,.0667,.0706);',
       ' float ink=smoothstep(.5,.92,v);',
