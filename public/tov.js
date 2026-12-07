@@ -259,7 +259,7 @@
   if (window.__tovInk) return; window.__tovInk = true;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
-  var INK = 0.11; // 먹 진하기: 바탕보다 어둡게 가라앉는 정도          // 배경 먹 진하기 (0~1). 글 읽기에 방해되지 않게 5% 안팎
+  var INK = fine ? 0.11 : 0.15; // 먹 진하기: 바탕보다 어둡게 가라앉는 정도. 폰은 화면이 작아 조금 더 진하게
   var css = document.createElement('style');
   css.textContent = [
     'html,body{background:#16171a}',
@@ -310,13 +310,18 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uS = gl.getUniformLocation(pr, 'S'), uA = gl.getUniformLocation(pr, 'A'), uM = gl.getUniformLocation(pr, 'M');
-    var SC = 0.33, W = 0, H = 0, t0 = performance.now(), last = 0, sy = scrollY, blot = [];
+    var SC = fine ? 0.33 : 0.22, W = 0,  // 폰은 더 낮은 해상도로 그려 가볍게
+      H = 0, t0 = performance.now(), last = 0, sy = scrollY, blot = [];
     function size() { W = Math.max(1, Math.round(innerWidth * SC)); H = Math.max(1, Math.round(innerHeight * SC)); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
     size(); addEventListener('resize', size);
     addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       var now = performance.now(), l = blot[blot.length - 1];
       if (!l || Math.hypot(e.clientX - l.x, e.clientY - l.y) > 40) { blot.push({ x: e.clientX, y: e.clientY, t: now }); if (blot.length > 6) blot.shift(); }
+    }, { passive: true });
+    addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      blot.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (blot.length > 6) blot.shift();
     }, { passive: true });
     function frame(now) {
       if (!document.hidden && now - last > 33) {
@@ -381,6 +386,6 @@
     }
   }
 
-  function go() { if (calm) return; if (fine) ink(); brush(); } // 먹 배경은 마우스 쓰는 화면에서만
+  function go() { if (calm) return; ink(); brush(); } // 먹 배경은 PC·폰 모두 (폰은 낮은 해상도)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
