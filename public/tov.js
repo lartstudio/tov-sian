@@ -259,7 +259,7 @@
   if (window.__tovInk) return; window.__tovInk = true;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
-  var INK = 0.055;          // 배경 먹 진하기 (0~1). 글 읽기에 방해되지 않게 5% 안팎
+  var INK = 0.11;           // 배경 먹 진하기 (0~1). 글 읽기에 방해되지 않게 5% 안팎
   var css = document.createElement('style');
   css.textContent = [
     'html,body{background:#101112}',
@@ -293,8 +293,8 @@
       ' float v=fb(q+1.8*w+vec2(0.,t*.3));',
       ' float m=0.;',
       ' for(int i=0;i<6;i++){vec3 k=M[i];if(k.z>0.){vec2 d=(gl_FragCoord.xy-k.xy)/R.y;m+=k.z*exp(-dot(d,d)*38.);}}',
-      ' v=v+m*.55*(0.6+0.4*fb(q*3.+t));',
-      ' float a=smoothstep(.48,.92,v);',
+      ' v=v+m*.9*(0.6+0.4*fb(q*3.+t));',
+      ' float a=smoothstep(.42,.9,v);',
       ' float g=h(gl_FragCoord.xy+T)*.06;',
       ' gl_FragColor=vec4(vec3(.86,.85,.82),clamp(a*A+g*A,0.,1.));',
       '}'
