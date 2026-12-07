@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이야기 — 토브 tov</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;color:#e4e6ea;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size: calc(12px * var(--fs, 1));line-height:1.9;letter-spacing:.01em}
+a{color:#e4e6ea;text-decoration:none}a:hover{color:#8d919b}
+button{font:inherit;color:inherit;cursor:pointer}
+.rw{font-family:'Noto Serif KR',serif;font-weight:300}
+img{filter:grayscale(.45) contrast(.96) brightness(.86);transition:filter 1.2s}img:hover{filter:none}
+.acc{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:44px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.2);background:none;font-size: calc(11px * var(--fs, 1));letter-spacing:.08em;text-align:left}
+.ck{width:16px;height:16px;border:1px solid #e4e6ea;display:inline-flex;align-items:center;justify-content:center;font-size: calc(11px * var(--fs, 1));background:#101112}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.3s cubic-bezier(.2,.6,.2,1),transform 1.5s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (min-width:1000px){:root{--fs:1.2}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="tpl">
+<div class="pg" ref="{{ setRoot }}" style="width: 100%; overflow-x: clip; background: {{ bg }}">
+
+<header style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px 4%; background: {{ bg }}">
+<a href="/" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(/logo.png) center / contain no-repeat; mask: url(/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 4vw, 64px); font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">
+<a href="/objects" style="padding: 12px 0">shop</a>
+<a href="/#object" style="padding: 12px 0">stories</a>
+<a href="/#about" style="padding: 12px 0">about</a>
+<a href="/project" style="padding: 12px 0">project</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px; font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.08em">
+<a href="/#store" style="padding: 12px 0">visit</a>
+</div>
+</header>
+
+<section id="top" style="padding: 56px 4% 0">
+<div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">stories — {{ t.kind }}</div>
+<h1 class="rw" style="margin: 8px 0 0; font-size: calc(22px * var(--fs, 1)); font-weight: 300; line-height: 1.7; letter-spacing: 0.06em">{{ t.title }}</h1>
+<div style="margin-top: 6px; font-size: calc(11px * var(--fs, 1)); color: #8d919b">{{ t.byline }}</div>
+<img src="{{ t.cover.src }}" alt="{{ t.cover.alt }}" style="display: {{ t.coverShow }}; width: 100%; height: clamp(300px, 46vw, 620px); margin-top: 36px; object-fit: cover; background: #16181c">
+<p class="rw" style="margin: 56px 0 0; max-width: 520px; font-size: calc(14px * var(--fs, 1)); line-height: 2.3; white-space: pre-line">{{ t.intro }}</p>
+<p class="rw" style="display: {{ t.quoteShow }}; margin: 70px 0 0; max-width: 560px; font-size: calc(18px * var(--fs, 1)); line-height: 2">“{{ t.quote }}”</p>
+<sc-for list="{{ t.steps }}" as="x" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; flex-direction: {{ x.dir }}; align-items: flex-end; gap: 28px 8%; margin-top: 110px">
+<img src="{{ x.src }}" alt="{{ x.alt }}" style="display: {{ x.imgShow }}; flex: 1.3 1 320px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover">
+<div style="flex: 1 1 240px; min-width: 0; padding-bottom: 6px"><div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">{{ x.no }}</div><h2 class="rw" style="margin: 6px 0 12px; font-size: calc(16px * var(--fs, 1)); font-weight: 300">{{ x.title }}</h2><p style="margin: 0; max-width: 340px; white-space: pre-line">{{ x.text }}</p></div>
+</div>
+</sc-for>
+</section>
+
+<section id="buy" style="display: {{ p.show }}; margin-top: 140px; padding: 0 4%">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 6%; padding: 40px 0; border-top: 1px solid #e4e6ea; border-bottom: 1px solid rgba(255,255,255,.2)">
+<a href="{{ p.href }}" style="flex: 1 1 300px; min-width: 0; max-width: 460px"><img src="{{ p.src }}" alt="{{ p.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></a>
+<div style="flex: 1 1 280px; min-width: 0">
+<div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">이 이야기의 물건</div>
+<h2 class="rw" style="margin: 6px 0 2px; font-size: calc(16px * var(--fs, 1)); font-weight: 300">{{ p.name }}</h2>
+<div style="color: #8d919b">{{ p.price }}</div>
+<p style="margin: 18px 0 0; max-width: 340px; white-space: pre-line">{{ p.summary }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; max-width: 420px">
+<a href="{{ p.href }}" style="flex: 1 1 150px; display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #e4e6ea; background: #e4e6ea; color: #101112">구매하기</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: {{ moreShow }}; padding: 90px 4% 140px">
+<h2 class="rw" style="margin: 0 0 24px; font-size: calc(12px * var(--fs, 1)); font-weight: 300; letter-spacing: 0.06em">다른 이야기</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 40px 3%">
+<sc-for list="{{ more }}" as="m" hint-placeholder-count="3">
+<a href="{{ m.href }}"><img src="{{ m.src }}" alt="{{ m.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><div style="margin-top: 12px; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">{{ m.label }}</div><div class="rw" style="font-size: calc(14px * var(--fs, 1))">{{ m.title }}</div></a>
+</sc-for>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 28px 6%; padding: 48px 4% 64px; border-top: 1px solid rgba(255,255,255,.2); font-size: calc(10.5px * var(--fs, 1)); line-height: 2; color: #8d919b">
+<div style="flex: 2 1 320px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">{{ s.brand }}</div>{{ s.bizLine }}<br>{{ s.address }}</div>
+<div style="flex: 1 1 160px; white-space: pre-line"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">CONTACT</div>{{ s.phone }}
+{{ s.hours }}</div>
+<div style="flex: 1 1 160px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">GUIDE</div><a href="/terms">이용약관</a><br><a href="/terms#privacy">개인정보처리방침</a><br><a href="{{ s.instagram_url }}" target="_blank" rel="noopener" style="display: {{ s.igShow }}">instagram</a></div>
+</footer>
+
+</div>
+</script>
+<script src="/tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, d = st.d || tovEmpty, S = tovSettings(d.settings), id = Number(tovQ('id'));
+const sto = d.stories.find((x) => x.id === id) || d.stories[0] || null;
+const cv = (sto && sto.cover) || {};
+const t = sto ? { kind: sto.kind, title: sto.title, byline: [sto.date, sto.author && '글 ' + sto.author, sto.photographer && '사진 ' + sto.photographer].filter(Boolean).join(' · '),
+  cover: { src: tovImg(cv), alt: cv.alt || '' }, coverShow: cv.key ? 'block' : 'none', intro: sto.intro, quote: sto.quote, quoteShow: sto.quote ? 'block' : 'none',
+  steps: (sto.steps || []).map((x, i) => ({ no: String(i + 1).padStart(2, '0'), title: x.title, text: x.text, src: tovImg(x), alt: x.alt || x.title, imgShow: x.key ? 'block' : 'none', dir: i % 2 ? 'row-reverse' : 'row' })) }
+  : { title: st.d ? '이야기가 없습니다' : '', steps: [], cover: {}, coverShow: 'none', quoteShow: 'none' };
+const pr = sto && d.products.find((x) => x.id === sto.product_id);
+const pm = (pr && (pr.images || [])[0]) || {};
+const p = pr ? { show: 'block', name: pr.name, price: tovPrice(pr), summary: pr.summary, href: '/object?id=' + pr.id, src: tovImg(pm), alt: pm.alt || pr.name } : { show: 'none' };
+const name = {}; d.products.forEach((x) => { name[x.id] = x.name; });
+const more = d.stories.filter((x) => !sto || x.id !== sto.id).slice(0, 3).map((x) => ({ href: '/story?id=' + x.id, title: x.title, label: x.kind + (name[x.product_id] ? ' → ' + name[x.product_id] : ''), src: tovImg(x.cover), alt: (x.cover && x.cover.alt) || '' }));
+if (sto && document.title.indexOf(sto.title) < 0) document.title = sto.title + ' — ' + (S.brand || '') + ' tov';
+if (!this._sr) this._sr = (e) => { if (e) this.root = e; };
+return { setRoot: this._sr, bg: this.props.bg ?? '#101112', s: S, t, p, more, moreShow: more.length ? 'block' : 'none' };
+}
+componentDidMount() {
+tovLoad().then((d) => this.setState({ d })).catch(() => this.setState({ d: tovEmpty }));
+const root = this.root; if (!root || !('IntersectionObserver' in window)) return;
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+root.querySelectorAll('section > *').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+this._io = io;
+}
+componentWillUnmount() { if (this._io) this._io.disconnect(); }
+}
+tovBoot(Component, {"bg": "#101112"});
+</script>
+</body>
+</html>

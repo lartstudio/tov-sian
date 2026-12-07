@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리 — 토브</title>
+<link rel="icon" href="/logo.png">
+<style>
+:root{--bg:#101112;--card:#17191d;--line:rgba(255,255,255,.14);--fg:#e4e6ea;--mu:#8d919b;--ok:#9fd3a8;--bad:#f0a08f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 14px/1.7 'Noto Sans KR',system-ui,sans-serif}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 120px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px 16px;overflow-x:auto}
+.logo{width:22px;height:28px;flex:0 0 22px;margin-right:8px;background:var(--fg);-webkit-mask:url(/logo.png) center/contain no-repeat;mask:url(/logo.png) center/contain no-repeat}
+.tab{flex:0 0 auto;min-height:44px;padding:0 12px;border:0;background:none;color:var(--mu);white-space:nowrap}
+.tab[aria-pressed=true]{color:var(--fg);box-shadow:inset 0 -1px 0 var(--fg)}
+.sp{flex:1}
+h1{font-size:18px;font-weight:400;margin:18px 0 6px}
+.hint{color:var(--mu);font-size:12px;margin:0 0 16px}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.row img,.row .ph{width:48px;height:48px;object-fit:cover;flex:0 0 48px;background:var(--card)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t span{color:var(--mu);font-size:12px}
+.pill{font-size:11px;padding:2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--mu);white-space:nowrap}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--fg);background:var(--fg);color:var(--bg)}
+.btn.ghost{background:none;color:var(--fg)}
+.btn.warn{background:none;border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.f{display:block;margin:0 0 16px}
+.f>span{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+.f input[type=text],.f input[type=number],.f input[type=password],.f select,.f textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--card);border-radius:0}
+.f textarea{min-height:110px;resize:vertical}
+.f small{display:block;color:var(--mu);font-size:11px;margin-top:4px}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 16px}
+.ck input{width:20px;height:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);padding:14px 14px 2px;margin:0 0 18px}
+legend{padding:0 6px;color:var(--mu);font-size:12px}
+.imgs{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}
+.im{position:relative;width:104px}
+.im img{display:block;width:104px;height:104px;object-fit:cover;background:var(--card)}
+.im input{width:100%;min-height:32px;margin-top:4px;padding:4px 6px;border:1px solid var(--line);background:var(--card);font-size:11px}
+.im .x{position:absolute;top:2px;right:2px;width:28px;height:28px;border:0;background:rgba(0,0,0,.7);color:#fff}
+.im .mv{display:flex;gap:2px}
+.im .mv button{flex:1;min-height:28px;border:1px solid var(--line);background:none;font-size:11px}
+.add{width:104px;height:104px;border:1px dashed var(--line);background:none;color:var(--mu);font-size:12px}
+.step{border:1px solid var(--line);padding:12px;margin:0 0 10px}
+.actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;background:var(--bg);border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:10px 16px;background:var(--fg);color:var(--bg);font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}.toast.bad{background:var(--bad)}
+.login{max-width:340px;margin:18vh auto 0;padding:0 16px}
+.empty{color:var(--mu);padding:24px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status"></div>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var D = null, tab = 'products', editing = null, busy = false;
+  var TABS = [['products', '물건'], ['stories', '이야기'], ['projects', '프로젝트'], ['categories', '종류'], ['settings', '기본정보']];
+  var PTYPE = { exhibit: '전시', edu: '교육', plan: '기획' };
+  var STATUS = { on: '판매 중', soldout: '품절', hidden: '숨김' };
+
+  // ---------- 공용 ----------
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else if (k === 'text') el.textContent = v;
+      else if (k === 'value') el.value = v;
+      else if (k === 'checked') el.checked = !!v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(function (c) { if (c != null) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function toast(msg, bad) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast on' + (bad ? ' bad' : '');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.className = 'toast'; }, bad ? 5000 : 2200);
+  }
+  function api(path, body, isForm) {
+    var opt = { method: body ? 'POST' : 'GET', headers: { 'x-tov': '1' }, credentials: 'same-origin' };
+    if (body) { if (isForm) opt.body = body; else { opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(body); } }
+    return fetch('/api/admin/' + path, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401 && path !== 'login') { D = null; render(); }
+        if (!r.ok) throw new Error(j.error || '처리하지 못했습니다');
+        return j;
+      });
+    });
+  }
+  function src(o) { if (!o || !o.key) return ''; return o.key.indexOf('seed/') === 0 ? '/' + o.key : '/img/' + o.key; }
+  function won(n) { return n == null || n === '' ? '가격 미정' : Number(n).toLocaleString('ko-KR') + '원'; }
+  function J(v, d) { try { return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  // 사진을 긴 변 1600px JPEG로 줄여서 올린다 (폰 사진 그대로 올리면 무겁다)
+  function upload(file) {
+    return new Promise(function (ok, no) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var max = 1600, w = img.naturalWidth, hh = img.naturalHeight, k = Math.min(1, max / Math.max(w, hh));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(hh * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) {
+          if (!b) return no(new Error('사진을 줄이지 못했습니다'));
+          var fd = new FormData(); fd.append('file', b, 'photo.jpg');
+          api('upload', fd, true).then(function (j) { ok(j.key); }, no);
+        }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); no(new Error('사진 파일을 열 수 없습니다')); };
+      img.src = url;
+    });
+  }
+  function pickFiles(multiple, cb) {
+    var inp = h('input', { type: 'file', accept: 'image/*', multiple: multiple || null, style: 'display:none' });
+    inp.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(inp.files); inp.remove();
+      if (!files.length) return;
+      toast('사진 올리는 중… (' + files.length + '장)');
+      files.reduce(function (p, f) { return p.then(function (keys) { return upload(f).then(function (k) { keys.push(k); return keys; }); }); }, Promise.resolve([]))
+        .then(function (keys) { toast('사진을 올렸습니다'); cb(keys); }, function (e) { toast(e.message, true); });
+    });
+    document.body.appendChild(inp); inp.click();
+  }
+
+  // ---------- 입력칸 ----------
+  function text(label, obj, key, opts) {
+    opts = opts || {};
+    var input = opts.long ? h('textarea', { rows: opts.rows || 5 }) : h('input', { type: opts.type || 'text', inputmode: opts.inputmode || null, placeholder: opts.ph || null });
+    input.value = obj[key] == null ? '' : obj[key];
+    var note = opts.note ? h('small', { text: opts.note }) : null;
+    input.addEventListener('input', function () {
+      var v = input.value;
+      if (opts.type === 'number') v = v === '' ? null : Number(v);
+      obj[key] = v;
+      if (opts.onInput) opts.onInput(v, note);
+    });
+    if (opts.onInput) opts.onInput(obj[key], note);
+    return h('label', { class: 'f' }, [h('span', { text: label }), input, note]);
+  }
+  function select(label, obj, key, options, asNumber) {
+    var s = h('select');
+    options.forEach(function (o) { s.appendChild(h('option', { value: o[0], text: o[1] })); });
+    s.value = obj[key] == null ? '' : String(obj[key]);
+    s.addEventListener('change', function () { obj[key] = s.value === '' ? null : (asNumber ? Number(s.value) : s.value); });
+    return h('label', { class: 'f' }, [h('span', { text: label }), s]);
+  }
+  function check(label, obj, key) {
+    var c = h('input', { type: 'checkbox', checked: !!obj[key] });
+    c.addEventListener('change', function () { obj[key] = c.checked ? 1 : 0; });
+    return h('label', { class: 'ck' }, [c, label]);
+  }
+  // 사진 여러 장 (순서·설명 포함)
+  function images(label, list, rerender) {
+    var box = h('div', { class: 'imgs' });
+    list.forEach(function (m, i) {
+      var alt = h('input', { type: 'text', value: m.alt || '', placeholder: '사진 설명' });
+      alt.addEventListener('input', function () { m.alt = alt.value; });
+      box.appendChild(h('div', { class: 'im' }, [
+        h('img', { src: src(m), alt: '' }),
+        h('button', { type: 'button', class: 'x', 'aria-label': '사진 빼기', text: '×', onclick: function () { list.splice(i, 1); rerender(); } }),
+        alt,
+        h('div', { class: 'mv' }, [
+          h('button', { type: 'button', text: '←', 'aria-label': '앞으로', onclick: function () { if (i) { list.splice(i - 1, 0, list.splice(i, 1)[0]); rerender(); } } }),
+          h('button', { type: 'button', text: '→', 'aria-label': '뒤로', onclick: function () { if (i < list.length - 1) { list.splice(i + 1, 0, list.splice(i, 1)[0]); rerender(); } } })
+        ])
+      ]));
+    });
+    box.appendChild(h('button', { type: 'button', class: 'add', text: '+ 사진', onclick: function () { pickFiles(true, function (keys) { keys.forEach(function (k) { list.push({ key: k, alt: '' }); }); rerender(); }); } }));
+    return h('div', { class: 'f' }, [h('span', { text: label }), box, h('small', { text: '첫 사진이 대표 사진입니다. 설명은 화면을 못 보는 분을 위한 글입니다.' })]);
+  }
+  // 사진 한 장 (obj[key]는 {key, alt})
+  function oneImage(label, obj, key, rerender) {
+    var m = obj[key] && obj[key].key ? obj[key] : null;
+    var kids = [];
+    if (m) {
+      var alt = h('input', { type: 'text', value: m.alt || '', placeholder: '사진 설명' });
+      alt.addEventListener('input', function () { m.alt = alt.value; });
+      kids.push(h('div', { class: 'im' }, [h('img', { src: src(m), alt: '' }), h('button', { type: 'button', class: 'x', 'aria-label': '사진 빼기', text: '×', onclick: function () { obj[key] = {}; rerender(); } }), alt]));
+    }
+    kids.push(h('button', { type: 'button', class: 'add', text: m ? '바꾸기' : '+ 사진', onclick: function () { pickFiles(false, function (keys) { obj[key] = { key: keys[0], alt: m ? m.alt : '' }; rerender(); }); } }));
+    return h('div', { class: 'f' }, [h('span', { text: label }), h('div', { class: 'imgs' }, kids)]);
+  }
+
+  // ---------- 화면 ----------
+  function render() {
+    app.innerHTML = '';
+    if (!D) return renderLogin();
+    var bar = h('div', { class: 'bar' }, [h('a', { href: '/', class: 'logo', 'aria-label': '사이트 보기', target: '_blank' })]);
+    TABS.forEach(function (t) { bar.appendChild(h('button', { class: 'tab', 'aria-pressed': String(tab === t[0]), text: t[1], onclick: function () { if (editing && !confirm('저장하지 않은 내용은 사라집니다. 이동할까요?')) return; tab = t[0]; editing = null; render(); scrollTo(0, 0); } })); });
+    bar.appendChild(h('span', { class: 'sp' }));
+    bar.appendChild(h('button', { class: 'tab', text: '로그아웃', onclick: function () { api('logout', {}).finally(function () { D = null; render(); }); } }));
+    app.appendChild(h('header', null, [bar]));
+    var wrap = h('div', { class: 'wrap' });
+    app.appendChild(wrap);
+    if (tab === 'settings') return renderSettings(wrap);
+    if (editing) return renderForm(wrap);
+    renderList(wrap);
+  }
+
+  function renderLogin() {
+    var obj = { password: '' };
+    var err = h('p', { class: 'hint', role: 'alert' });
+    var form = h('form', { class: 'login', onsubmit: function (e) {
+      e.preventDefault();
+      if (busy) return; busy = true; err.textContent = '';
+      api('login', { password: obj.password }).then(load).catch(function (x) { err.textContent = x.message; }).finally(function () { busy = false; });
+    } }, [
+      h('div', { class: 'logo', style: 'width:34px;height:43px;margin:0 0 20px' }),
+      h('h1', { text: '토브 관리' }),
+      text('비밀번호', obj, 'password', { type: 'password' }),
+      h('button', { class: 'btn', type: 'submit', style: 'width:100%', text: '들어가기' }),
+      err
+    ]);
+    app.appendChild(form);
+    setTimeout(function () { var i = form.querySelector('input'); if (i) i.focus(); }, 30);
+  }
+
+  function rowsOf(t) { return D[t] || []; }
+  function catName(id) { var c = D.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : '종류 없음'; }
+
+  function renderList(wrap) {
+    var titles = { products: ['물건', '사이트에 보이는 순서는 "순서" 숫자가 작은 것부터입니다.'], stories: ['이야기', '제작 과정·인터뷰 글. 물건과 연결하면 물건 화면에 함께 나옵니다.'], projects: ['프로젝트', '전시 · 교육 · 기획 기록'], categories: ['종류', '오브젝트를 나누는 이름 (예: 잔 · 그릇)'] };
+    wrap.appendChild(h('h1', { text: titles[tab][0] }));
+    wrap.appendChild(h('p', { class: 'hint', text: titles[tab][1] }));
+    wrap.appendChild(h('button', { class: 'btn', text: '+ 새로 만들기', style: 'margin-bottom:16px', onclick: function () { editing = blank(tab); render(); } }));
+    var list = h('div', { class: 'list' });
+    var rows = rowsOf(tab);
+    if (!rows.length) list.appendChild(h('div', { class: 'empty', text: '아직 없습니다.' }));
+    rows.forEach(function (r) {
+      var pic = tab === 'products' ? (r.images || [])[0] : tab === 'stories' ? r.cover : tab === 'projects' ? r.image : null;
+      var sub = tab === 'products' ? catName(r.category_id) + ' · ' + won(r.price) : tab === 'stories' ? r.kind + (r.product_id ? ' · 연결: ' + ((D.products.filter(function (p) { return p.id === r.product_id; })[0] || {}).name || '') : '') : tab === 'projects' ? PTYPE[r.type] + ' · ' + (r.period || '') : '순서 ' + r.sort;
+      var tag = tab === 'products' ? STATUS[r.status] : (tab === 'stories' || tab === 'projects') ? (r.published ? '공개' : '비공개') : null;
+      list.appendChild(h('button', { class: 'row', onclick: function () { editing = clone(r); render(); scrollTo(0, 0); } }, [
+        tab === 'categories' ? null : (pic && pic.key ? h('img', { src: src(pic), alt: '' }) : h('span', { class: 'ph' })),
+        h('span', { class: 't' }, [h('b', { text: r.name || r.title }), h('span', { text: sub })]),
+        tag ? h('span', { class: 'pill', text: tag }) : null
+      ]));
+    });
+    wrap.appendChild(list);
+  }
+
+  function blank(t) {
+    if (t === 'products') return { name: '', category_id: (D.categories[0] || {}).id || null, price: null, status: 'on', stock: null, summary: '', description: '', size: '', care: '', shipping: '', exchange: '', images: [], story_id: null, sort: 0 };
+    if (t === 'stories') return { kind: '제작 이야기', title: '', date: '', author: '', photographer: '', cover: {}, intro: '', quote: '', steps: [], product_id: null, featured: 0, published: 1, sort: 0 };
+    if (t === 'projects') return { type: 'exhibit', title: '', period: '', place: '', image: {}, body: '', published: 1, sort: 0 };
+    return { name: '', sort: 0 };
+  }
+
+  function renderForm(wrap) {
+    var e = editing, re = function () { var y = scrollY; render(); scrollTo(0, y); };
+    wrap.appendChild(h('h1', { text: (e.id ? '고치기 · ' : '새로 만들기 · ') + TABS.filter(function (t) { return t[0] === tab; })[0][1] }));
+    var f = h('div');
+    if (tab === 'products') {
+      f.appendChild(text('이름', e, 'name'));
+      f.appendChild(h('div', { class: 'grid2' }, [
+        select('종류', e, 'category_id', D.categories.map(function (c) { return [c.id, c.name]; }), true),
+        select('판매 상태', e, 'status', [['on', '판매 중'], ['soldout', '품절'], ['hidden', '숨김 (사이트에 안 보임)']]),
+        text('가격 (원, 숫자만)', e, 'price', { type: 'number', inputmode: 'numeric', note: ' ', onInput: function (v, n) { if (n) n.textContent = v == null || v === '' ? '비워 두면 "가격 문의"로 보입니다' : won(v); } }),
+        text('재고 수량', e, 'stock', { type: 'number', inputmode: 'numeric', note: '비워 두면 세지 않습니다' })
+      ]));
+      f.appendChild(images('사진', e.images, re));
+      f.appendChild(text('짧은 소개 (목록·이야기 화면용, 1~2줄)', e, 'summary', { long: true, rows: 2 }));
+      f.appendChild(text('자세한 소개', e, 'description', { long: true }));
+      f.appendChild(h('fieldset', null, [h('legend', { text: '접어 두는 안내 (비우면 안 보임)' }),
+        text('크기', e, 'size', { long: true, rows: 2 }), text('관리', e, 'care', { long: true, rows: 2 }),
+        text('배송', e, 'shipping', { long: true, rows: 2 }), text('교환 · 반품', e, 'exchange', { long: true, rows: 2 })]));
+      f.appendChild(select('연결할 이야기', e, 'story_id', [['', '연결 안 함']].concat(D.stories.map(function (s) { return [s.id, s.kind + ' · ' + s.title]; })), true));
+      f.appendChild(text('순서 (작을수록 앞)', e, 'sort', { type: 'number', inputmode: 'numeric' }));
+    } else if (tab === 'stories') {
+      f.appendChild(select('종류', e, 'kind', [['제작 이야기', '제작 이야기'], ['인터뷰', '인터뷰'], ['작가 노트', '작가 노트']]));
+      f.appendChild(text('제목', e, 'title'));
+      f.appendChild(h('div', { class: 'grid2' }, [text('날짜', e, 'date', { ph: '2026. 12.' }), text('글쓴이', e, 'author'), text('사진 찍은 이', e, 'photographer')]));
+      f.appendChild(oneImage('큰 사진', e, 'cover', re));
+      f.appendChild(text('첫 문단', e, 'intro', { long: true }));
+      f.appendChild(text('인용 한 문장 (인터뷰일 때)', e, 'quote', { long: true, rows: 2 }));
+      var steps = h('fieldset', null, [h('legend', { text: '단계 (제작 과정을 순서대로)' })]);
+      e.steps.forEach(function (st, i) {
+        steps.appendChild(h('div', { class: 'step' }, [
+          text(String(i + 1).padStart(2, '0') + ' 제목', st, 'title'),
+          text('내용', st, 'text', { long: true, rows: 3 }),
+          oneImage('사진', { v: st.key ? st : {} }, 'v', re),
+          h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, [
+            h('button', { type: 'button', class: 'btn ghost', text: '위로', onclick: function () { if (i) { e.steps.splice(i - 1, 0, e.steps.splice(i, 1)[0]); re(); } } }),
+            h('button', { type: 'button', class: 'btn warn', text: '이 단계 빼기', onclick: function () { e.steps.splice(i, 1); re(); } })
+          ])
+        ]));
+      });
+      // 단계 사진은 단계 객체에 직접 넣는다
+      steps.querySelectorAll('.step').forEach(function (el, i) {
+        var addBtn = el.querySelector('.add'), x = el.querySelector('.x'), alt = el.querySelector('.im input');
+        addBtn.onclick = function () { pickFiles(false, function (keys) { e.steps[i].key = keys[0]; re(); }); };
+        if (x) x.onclick = function () { delete e.steps[i].key; re(); };
+        if (alt) alt.oninput = function () { e.steps[i].alt = alt.value; };
+      });
+      steps.appendChild(h('button', { type: 'button', class: 'btn ghost', text: '+ 단계 더하기', style: 'margin-bottom:12px', onclick: function () { e.steps.push({ title: '', text: '' }); re(); } }));
+      f.appendChild(steps);
+      f.appendChild(select('이 이야기의 물건', e, 'product_id', [['', '연결 안 함']].concat(D.products.map(function (p) { return [p.id, p.name]; })), true));
+      f.appendChild(check('첫 화면 "만드는 시간"에 대표로 보이기', e, 'featured'));
+      f.appendChild(check('공개', e, 'published'));
+      f.appendChild(text('순서 (작을수록 앞)', e, 'sort', { type: 'number', inputmode: 'numeric' }));
+    } else if (tab === 'projects') {
+      f.appendChild(select('종류', e, 'type', [['exhibit', '전시'], ['edu', '교육'], ['plan', '기획']]));
+      f.appendChild(text('제목', e, 'title'));
+      f.appendChild(h('div', { class: 'grid2' }, [text('기간 · 일자', e, 'period'), text('장소 · 모집 상태', e, 'place')]));
+      f.appendChild(oneImage('사진', e, 'image', re));
+      f.appendChild(text('설명', e, 'body', { long: true }));
+      f.appendChild(check('공개', e, 'published'));
+      f.appendChild(text('순서 (작을수록 앞)', e, 'sort', { type: 'number', inputmode: 'numeric' }));
+    } else {
+      f.appendChild(text('이름', e, 'name'));
+      f.appendChild(text('순서 (작을수록 앞)', e, 'sort', { type: 'number', inputmode: 'numeric' }));
+    }
+    wrap.appendChild(f);
+    var acts = h('div', { class: 'actions' }, [
+      h('button', { class: 'btn', text: '저장', onclick: save }),
+      h('button', { class: 'btn ghost', text: '취소', onclick: function () { editing = null; render(); } }),
+      e.id ? h('button', { class: 'btn warn', text: '삭제', style: 'margin-left:auto', onclick: del }) : null
+    ]);
+    wrap.appendChild(acts);
+  }
+
+  function save() {
+    if (busy) return; busy = true;
+    var row = clone(editing);
+    api('save', { table: tab, row: row }).then(function () { toast('저장했습니다'); editing = null; return load(); })
+      .catch(function (x) { toast(x.message, true); }).finally(function () { busy = false; });
+  }
+  function del() {
+    var name = editing.name || editing.title;
+    if (!confirm('"' + name + '"을(를) 지웁니다. 되돌릴 수 없습니다. 지울까요?')) return;
+    busy = true;
+    api('delete', { table: tab, id: editing.id }).then(function () { toast('지웠습니다'); editing = null; return load(); })
+      .catch(function (x) { toast(x.message, true); }).finally(function () { busy = false; });
+  }
+
+  // ---------- 기본정보 ----------
+  var GROUPS = [
+    ['기본', [['brand', '브랜드 이름'], ['place_name', '공간 이름'], ['address', '주소'], ['hours', '운영 요일 · 시간', 1], ['phone', '전화'], ['instagram_url', '인스타그램 주소'], ['contact_url', '문의 링크 (카카오톡 채널 등)'], ['map_url', '지도 링크']]],
+    ['첫 화면', [['hero_image', '배경 그림', 'img'], ['hero_captions', '가루가 모일 때 문구', 'caps']]],
+    ['소개', [['about_text', '소개 글', 1], ['line_archive', '아카이브 한 줄'], ['img_archive', '아카이브 사진', 'img'], ['line_object', '오브젝트 한 줄'], ['img_object', '오브젝트 사진', 'img'], ['line_project', '프로젝트 한 줄'], ['img_project', '프로젝트 사진', 'img'], ['img_store', '오시는 길 사진', 'img'], ['maker_text', '만드는 사람 소개', 1], ['maker_image', '만드는 사람 사진', 'img']]],
+    ['화면 문구', [['objects_title', '오브젝트 목록 제목'], ['project_intro', '프로젝트 화면 설명', 1], ['note_exhibit', '전시 설명'], ['note_edu', '교육 설명'], ['note_plan', '기획 설명']]],
+    ['구매', [['naverpay_ready', '네이버페이 연결됨', 'bool'], ['naverpay_note', '준비 중일 때 안내 문구', 1]]],
+    ['사업자 정보 · 약관', [['biz_name', '상호'], ['biz_owner', '대표'], ['biz_no', '사업자등록번호'], ['biz_mailorder', '통신판매업신고번호'], ['privacy_officer', '개인정보관리책임자'], ['terms_text', '이용약관', 1], ['privacy_text', '개인정보처리방침', 1]]]
+  ];
+  var CAP_LABEL = ['잔', '항아리', '조명', '토브 로고'];
+  function renderSettings(wrap) {
+    var v = editing || (editing = clone(D.settings));
+    var re = function () { var y = scrollY; render(); scrollTo(0, y); };
+    wrap.appendChild(h('h1', { text: '기본정보' }));
+    wrap.appendChild(h('p', { class: 'hint', text: '사이트 곳곳에 들어가는 글과 사진입니다.' }));
+    GROUPS.forEach(function (g) {
+      var fs = h('fieldset', null, [h('legend', { text: g[0] })]);
+      g[1].forEach(function (it) {
+        var key = it[0], kind = it[2];
+        if (!(key in v)) return;
+        if (kind === 'img') {
+          var holder = { o: J(v[key], {}) };
+          var box = oneImage(it[1], holder, 'o', re);
+          // 사진 칸은 고칠 때마다 문자열로 되돌려 둔다
+          box.addEventListener('input', function () { v[key] = JSON.stringify(holder.o); });
+          box.querySelectorAll('.add').forEach(function (b) { b.onclick = function () { pickFiles(false, function (keys) { holder.o = { key: keys[0], alt: holder.o.alt || '' }; v[key] = JSON.stringify(holder.o); re(); }); }; });
+          box.querySelectorAll('.x').forEach(function (b) { b.onclick = function () { v[key] = '{}'; re(); }; });
+          fs.appendChild(box);
+        } else if (kind === 'caps') {
+          var caps = J(v[key], []);
+          for (var i = 0; i < 4; i++) caps[i] = caps[i] || ['', ''];
+          var sync = function () { v[key] = JSON.stringify(caps); };
+          fs.appendChild(h('div', { class: 'f' }, [h('span', { text: it[1] + ' — "가루가 모여, ___" / 아래 작은 글' })]));
+          caps.forEach(function (c, i) {
+            var o = { a: c[0], b: c[1] };
+            fs.appendChild(h('div', { class: 'grid2' }, [
+              text(CAP_LABEL[i] + ' — 큰 글', o, 'a', { onInput: function (x) { caps[i][0] = x; sync(); } }),
+              text(CAP_LABEL[i] + ' — 작은 글', o, 'b', { onInput: function (x) { caps[i][1] = x; sync(); } })
+            ]));
+          });
+        } else if (kind === 'bool') {
+          var o2 = { x: v[key] === '1' ? 1 : 0 };
+          var c2 = check(it[1] + ' (심사 통과 후 켜기)', o2, 'x');
+          c2.querySelector('input').addEventListener('change', function (e2) { v[key] = e2.target.checked ? '1' : '0'; });
+          fs.appendChild(c2);
+        } else fs.appendChild(text(it[1], v, key, { long: kind === 1 }));
+      });
+      wrap.appendChild(fs);
+    });
+    wrap.appendChild(h('div', { class: 'actions' }, [
+      h('button', { class: 'btn', text: '저장', onclick: function () {
+        if (busy) return; busy = true;
+        api('settings', { values: v }).then(function () { toast('저장했습니다'); editing = null; return load(); })
+          .catch(function (x) { toast(x.message, true); }).finally(function () { busy = false; });
+      } }),
+      h('button', { class: 'btn ghost', text: '되돌리기', onclick: function () { editing = null; render(); } })
+    ]));
+  }
+
+  function load() {
+    return api('all').then(function (j) { D = j; render(); });
+  }
+  window.addEventListener('beforeunload', function (e) { if (editing && D) { e.preventDefault(); e.returnValue = ''; } });
+  api('me').then(load).catch(function () { D = null; render(); });
+})();
+</script>
+</body>
+</html>

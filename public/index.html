@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토브 tov</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;background:#101112;color:#e4e6ea;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size: calc(12px * var(--fs, 1));line-height:1.9;letter-spacing:.01em}
+a{color:inherit;text-decoration:none;transition:color .5s}a:hover{color:#ffffff}
+button{font:inherit;color:inherit;cursor:pointer}
+.sf{font-family:'Noto Serif KR',serif;font-weight:300}
+.mu{color:#8d919b}.bl{color:#b9bdc8;font-size: calc(10.5px * var(--fs, 1));letter-spacing:.14em}.bl:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border:1px solid currentColor;border-radius:50%}
+.row{position:relative;display:flex;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.2)}
+.col{position:relative;flex:1 1 360px;min-width:0;box-sizing:border-box;padding:64px 4%}
+.cl{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.2);pointer-events:none;z-index:2}
+.dg{position:absolute;left:0;top:0;width:50%;height:100%;pointer-events:none;z-index:2}
+@media (max-width:760px){.cl,.dg{display:none}}
+.im{display:block;position:relative;overflow:hidden}
+.im:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.im img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.45) contrast(.96) brightness(.86);transition:transform 1.6s cubic-bezier(.2,.6,.2,1),filter 1s,opacity 1.2s}
+.im:hover img{transform:scale(1.03);filter:none}
+.ln{border-bottom:1px solid currentColor;padding-bottom:3px}
+.sc{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none}
+.sc::-webkit-scrollbar{display:none}
+.sc>*{flex:0 0 clamp(140px,calc((100% - 120px)/6),240px);min-width:0}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.3s cubic-bezier(.2,.6,.2,1),transform 1.5s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
+.hero{position:relative;height:clamp(520px,calc(40vw + 380px),760px);overflow:hidden;border-bottom:0;touch-action:pan-y}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.09);transition:transform 9s cubic-bezier(.2,.6,.2,1)}.hero.in>img{transform:scale(1)}
+.hero .t{opacity:0;transform:translateY(14px);transition:opacity 1.6s ease .5s,transform 1.8s cubic-bezier(.2,.6,.2,1) .5s}.hero.in .t{opacity:1;transform:none}
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hero>img{transform:none}.hero .t{opacity:1;transform:none}}
+@media (min-width:1000px){:root{--fs:1.2}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="tpl">
+<div class="pg" ref="{{ setRoot }}" style="width: 100%; overflow-x: clip">
+
+<section id="top" class="hero">
+<img src="{{ im.hero.src }}" alt="{{ im.hero.alt }}">
+<canvas data-grain="1" ref="{{ setCv }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(rgba(16,17,18,0), #101112); pointer-events: none"></div>
+<header style="position: absolute; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 10px 4%">
+<a href="#top" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(/logo.png) center / contain no-repeat; mask: url(/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 40px); font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">
+<a href="#about" style="padding: 14px 0">archive</a>
+<a href="#objects" style="padding: 14px 0">object</a>
+<a href="#project" style="padding: 14px 0">project</a>
+<a href="#store" style="padding: 14px 0">오시는 길</a>
+</nav>
+</header>
+<p class="t" style="position: absolute; left: 4%; top: 84px; margin: 0; pointer-events: none">{{ s.brand }}아카이브<br>{{ s.brand }}오브젝트<br>{{ s.brand }}프로젝트</p>
+<div class="t" style="position: absolute; right: 4%; top: 50%; padding-bottom: 10px; transform: translateY(-100%); text-align: right; pointer-events: none">
+<h1 class="sf" style="margin: 0; font-size: calc(22px * var(--fs, 1)); font-weight: 300; letter-spacing: 0.08em">가루가 모여, {{ shapeName }}</h1>
+</div>
+<p class="t" style="position: absolute; right: 4%; top: 50%; margin: 0; padding-top: 12px; text-align: right; font-size: calc(11px * var(--fs, 1)); color: #c9ccd4">{{ shapeSub }}<br><a href="#object" class="ln" style="display: inline-block; margin-top: 14px; color: #ffffff">이야기와 함께 보기</a></p>
+<p class="t" style="position: absolute; left: 4%; bottom: 26px; margin: 0; font-size: calc(11px * var(--fs, 1)); color: #c9ccd4; pointer-events: none">{{ s.hours }}<br>{{ s.place_name }} {{ s.address }}</p>
+<p class="t" style="position: absolute; right: 4%; bottom: 26px; margin: 0; font-size: calc(10.5px * var(--fs, 1)); color: #c9ccd4; pointer-events: none">누르면 가루가 모입니다</p>
+</section>
+
+<section id="about" class="row">
+<div class="cl"></div>
+<div class="col">
+<div class="bl">about</div>
+<p class="sf" style="margin: 14px 0 0; max-width: 420px; font-size: calc(15px * var(--fs, 1)); line-height: 2.2; white-space: pre-line">{{ s.about_text }}</p>
+</div>
+<div class="col" style="display: flex; flex-direction: column">
+<a href="#store" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="{{ im.archive.src }}" alt="{{ im.archive.alt }}"></span><span><span class="sf" style="display: block; font-size: calc(14px * var(--fs, 1))">{{ s.brand }}아카이브</span><span class="mu">{{ s.line_archive }}</span></span></a>
+<a href="#object" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="{{ im.object.src }}" alt="{{ im.object.alt }}"></span><span><span class="sf" style="display: block; font-size: calc(14px * var(--fs, 1))">{{ s.brand }}오브젝트</span><span class="mu">{{ s.line_object }}</span></span></a>
+<a href="#project" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="{{ im.project.src }}" alt="{{ im.project.alt }}"></span><span><span class="sf" style="display: block; font-size: calc(14px * var(--fs, 1))">{{ s.brand }}프로젝트</span><span class="mu">{{ s.line_project }}</span></span></a>
+</div>
+</section>
+
+<section id="object" class="row" style="display: {{ fs.show }}">
+<div class="cl"></div>
+<div class="col">
+<div class="bl">making — 만드는 시간</div>
+<h2 class="sf" style="margin: 10px 0 28px; font-size: calc(17px * var(--fs, 1)); font-weight: 300; line-height: 1.9">{{ fs.title }}</h2>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<sc-for list="{{ fs.steps }}" as="st" hint-placeholder-count="3">
+<a href="{{ fs.href }}" style="display: flex; flex-direction: {{ st.dir }}; gap: 18px; align-items: flex-end; text-align: {{ st.ta }}"><span class="im" style="flex: 0 1 {{ st.w }}; aspect-ratio: {{ st.ar }}"><img src="{{ st.src }}" alt="{{ st.alt }}"></span><span><span class="mu">{{ st.no }}</span><br>{{ st.title }}</span></a>
+</sc-for>
+</div>
+<a href="{{ fs.href }}" class="ln" style="display: inline-block; margin-top: 26px; font-size: calc(11px * var(--fs, 1))">이야기 전체 읽기</a>
+</div>
+<div class="col" style="display: flex; flex-direction: column; justify-content: flex-end">
+<div class="bl">object — 그렇게 만든 물건</div>
+<span class="im" style="margin-top: 14px; aspect-ratio: 4 / 5"><img src="{{ fp.src }}" alt="{{ fp.alt }}"></span>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-top: 16px">
+<div><span class="sf" style="font-size: calc(15px * var(--fs, 1))">{{ fp.name }}</span> <span class="mu" style="margin-left: 8px">{{ fp.price }}</span></div>
+<a href="{{ fp.href }}" class="ln" style="font-size: calc(11px * var(--fs, 1)); padding-top: 14px">구매하기</a>
+</div>
+</div>
+</section>
+
+<section id="objects" class="row" style="display: block; padding: 56px 4% 64px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px"><div class="bl">object — 토브오브젝트</div><a href="/objects" class="ln" style="font-size: calc(11px * var(--fs, 1))">전체 보기</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; margin: 14px 0 12px; border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16)">
+<div role="group" aria-label="오브젝트 종류" style="display: flex; flex-wrap: wrap; gap: 0 20px; margin-left: -10px">
+<sc-for list="{{ ocats }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 10px; border: 0; background: none; font-size: calc(11px * var(--fs, 1)); color: {{ c.fg }}; transition: color .5s"><span style="padding-bottom: 3px; border-bottom: 1px solid {{ c.line }}">{{ c.name }}</span></button>
+</sc-for>
+</div>
+<div style="margin-right: -14px"><button onClick="{{ gPrev }}" aria-label="이전 물건" style="min-width: 44px; height: 44px; border: 0; background: none">←</button><button onClick="{{ gNext }}" aria-label="다음 물건" style="min-width: 44px; height: 44px; border: 0; background: none">→</button></div>
+</div>
+<div class="sc" ref="{{ setSc }}">
+<sc-for list="{{ goods }}" as="g" hint-placeholder-count="7">
+<a href="{{ g.href }}"><span class="im" style="aspect-ratio: 3 / 4"><img src="{{ g.src }}" alt="{{ g.alt }}"></span><span class="mu" style="display: block; margin-top: 10px; font-size: calc(10.5px * var(--fs, 1))">{{ g.catName }}</span><span style="display: block; font-size: calc(11px * var(--fs, 1))">{{ g.name }}</span><span class="mu" style="display: block; font-size: calc(11px * var(--fs, 1))">{{ g.price }}</span></a>
+</sc-for>
+</div>
+</section>
+
+<section id="project" class="row" style="display: block; padding: 56px 4% 64px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px"><div class="bl">project — 토브프로젝트</div><a href="/project" class="ln" style="font-size: calc(11px * var(--fs, 1))">전체 보기</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 44px 4%; margin-top: 22px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div style="flex: 1 1 250px; min-width: 0">
+<a href="{{ g.href }}" style="display: block"><span class="im" style="aspect-ratio: 4 / 3"><img src="{{ g.src }}" alt="{{ g.alt }}"></span></a>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px"><h3 class="sf" style="margin: 0; font-size: calc(17px * var(--fs, 1)); font-weight: 300">{{ g.name }}</h3><span class="mu" style="font-size: calc(10.5px * var(--fs, 1))">{{ g.count }}</span></div>
+<div class="mu" style="font-size: calc(11px * var(--fs, 1))">{{ g.note }}</div>
+<div style="margin-top: 12px">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+<a href="{{ g.href }}" style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-height: 44px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="sf" style="font-size: calc(14px * var(--fs, 1))">{{ it.title }}</span><span class="mu" style="font-size: calc(10.5px * var(--fs, 1))">{{ it.meta }}</span></a>
+</sc-for>
+<div style="border-top: 1px solid rgba(255,255,255,.16)"></div>
+</div>
+<a href="{{ g.href }}" class="ln" style="display: inline-block; margin-top: 14px; font-size: calc(11px * var(--fs, 1))">{{ g.more }}</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="store" class="row">
+<div class="cl"></div>
+<div class="col" style="padding: 0"><span class="im" style="height: 100%; min-height: 380px"><img src="{{ im.store.src }}" alt="{{ im.store.alt }}"></span></div>
+<div class="col" style="display: flex; flex-direction: column; justify-content: flex-end">
+<div class="bl">store</div>
+<div class="sf" style="margin-top: 8px; font-size: calc(15px * var(--fs, 1))">{{ s.place_name }}</div>
+<div class="mu" style="white-space: pre-line">{{ s.address }}
+{{ s.hours }}{{ s.phoneLine }}</div>
+<a href="{{ s.mapHref }}" target="_blank" rel="noopener" class="ln" style="display: {{ s.mapShow }}; align-self: flex-start; margin-top: 16px; font-size: calc(11px * var(--fs, 1))">오시는 길</a>
+</div>
+</section>
+
+<footer class="mu" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding: 22px 4% 40px; font-size: calc(10.5px * var(--fs, 1))">
+<div>{{ s.bizLine }}</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 20px"><a href="{{ s.instagram_url }}" target="_blank" rel="noopener" class="mu" style="padding: 12px 0; display: {{ s.igShow }}">instagram</a><a href="/terms" class="mu" style="padding: 12px 0">이용약관</a><a href="/terms#privacy" class="mu" style="padding: 12px 0">개인정보처리방침</a><a href="/admin" class="mu" style="padding: 12px 0">관리</a></nav>
+</footer>
+
+</div>
+</script>
+<script src="/tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, si = st.si || 0, d = st.d || { settings: {}, categories: [], products: [], stories: [], projects: [] };
+const S = d.settings, J = tovJSON, P = (o) => ({ src: tovImg(o), alt: (o && o.alt) || '' });
+const caps = J(S.hero_captions, []);
+const im = { hero: P(J(S.hero_image, {})), archive: P(J(S.img_archive, {})), object: P(J(S.img_object, {})), project: P(J(S.img_project, {})), store: P(J(S.img_store, {})) };
+const s = Object.assign({}, S, {
+  phoneLine: S.phone ? '\n' + S.phone : '', mapHref: S.map_url || '#store', mapShow: S.map_url ? 'inline-block' : 'none', igShow: S.instagram_url ? 'inline' : 'none',
+  bizLine: [S.brand, S.biz_name, '대표 ' + (S.biz_owner || ''), '사업자등록번호 ' + (S.biz_no || ''), '통신판매업 ' + (S.biz_mailorder || ''), S.address].filter(Boolean).join(' · ') });
+const catName = {}; d.categories.forEach((c) => { catName[c.id] = c.name; });
+const priceOf = (p) => p.status === 'soldout' ? '품절' : (p.price == null ? '가격 문의' : tovWon(p.price));
+const fsrc = d.stories.find((x) => x.featured && x.steps && x.steps.length) || d.stories.find((x) => x.steps && x.steps.length);
+const lay = [['row', 'left', '56%', '4 / 5'], ['row-reverse', 'right', '44%', '1'], ['row', 'left', '50%', '4 / 5']];
+const fs = fsrc ? { show: 'flex', title: fsrc.title, href: '/story?id=' + fsrc.id, steps: fsrc.steps.slice(0, 3).map((x, i) => ({ no: String(i + 1).padStart(2, '0'), title: x.title, src: tovImg(x), alt: x.alt || x.title, dir: lay[i][0], ta: lay[i][1], w: lay[i][2], ar: lay[i][3] })) } : { show: 'none', steps: [] };
+const fprod = fsrc && d.products.find((p) => p.id === fsrc.product_id);
+const fp = fprod ? Object.assign({ name: fprod.name, price: priceOf(fprod), href: '/object?id=' + fprod.id }, P((fprod.images || [])[0])) : { name: '', price: '', href: '/objects', src: '', alt: '' };
+const cats = [{ id: 0, name: '전체' }].concat(d.categories);
+const oc = st.oc || 0;
+const goods = d.products.filter((p) => !oc || p.category_id === oc).map((p) => Object.assign({ name: p.name, catName: catName[p.category_id] || '', price: priceOf(p), href: '/object?id=' + p.id }, P((p.images || [])[0])));
+const ocats = cats.map((c) => ({ name: c.name, on: c.id === oc ? 'true' : 'false', fg: c.id === oc ? '#ffffff' : '#8d919b', line: c.id === oc ? '#ffffff' : 'transparent', pick: () => { this.setState({ oc: c.id }); if (this.scEl) this.scEl.scrollLeft = 0; } }));
+const PT = [['exhibit', '전시'], ['edu', '교육'], ['plan', '기획']];
+const groups = PT.map(([t, n]) => { const list = d.projects.filter((x) => x.type === t); const first = list[0]; return Object.assign({ name: n, note: S['note_' + t] || '', href: '/project#' + t, more: n + ' 전체 보기', count: list.length + '건', items: list.slice(0, 2).map((x) => ({ title: x.title, meta: x.period })) }, P(first && first.image)); });
+const cap = caps[si] || ['', ''];
+if (!this._sr) { this._sr = (e) => { if (e) this.root = e; }; this._ss = (e) => { if (e) this.scEl = e; }; this._gp = () => this.glide(this.scEl, -1); this._gn = () => this.glide(this.scEl, 1); }
+return { setRoot: this._sr, setSc: this._ss, gPrev: this._gp, gNext: this._gn, setCv: this._setCv, shapeName: cap[0], shapeSub: cap[1], goods, ocats, groups, s, im, fs, fp };
+}
+componentDidMount() {
+tovLoad().then((d) => this.setState({ d })).catch(() => {});
+this.enhance();
+const hero = (this.root || document).querySelector('.hero');
+if (hero) requestAnimationFrame(() => hero.classList.add('in'));
+this.grain();
+}
+componentWillUnmount() { if (this._raf) cancelAnimationFrame(this._raf); if (this._off) this._off(); if (this._enhOff) this._enhOff(); }
+grain() {
+const cv = this.cv; if (!cv || !cv.getContext) return;
+const ctx = cv.getContext('2d'), host = cv.parentElement, dpr = Math.min(window.devicePixelRatio || 1, 2);
+const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lp = '158,200,02000400060008000a000c000e00100012001400160018001a001c001e00200022002400260028002a002c002e00300032003400360038003a003c003e00400042004400460048004a004c004e00500052005400560058005a005c005e0002020402060208020a020c020e02100212021402160218021a021c021e02200222022402260228022a022c022e02300232023402360238023a023c023e02400242024402460248024a024c024e02500252025402560258025a025c025e0202040404060408040a040c040e04100412041404160418041a041c041e04200422042404260428042a042c042e04300432043404360438043a043c043e04400442044404460448044a044c044e04500452045404560458045a045c045e0402060406060608060a060c0628062a062c062e0630063206340636064e06500652065406560658065a065c065e0602080408060808082a082c082e0830083208340836085408560858085a085c085e08020a040a2a0a2c0a2e0a300a320a340a360a580a5a0a5c0a5e0a000c020c2a0c2c0c2e0c300c320c340c360c5a0c5c0c5e0c000e2a0e2c0e2e0e300e320e340e360e5c0e5e0e2a102c102e1030103210341036105e102a122c122e1230123212341236122a142c142e1430143214341436142a162c162e1630163216341636162a182c182e1830183218341836182a1a2c1a2e1a301a321a341a361a2a1c2c1c2e1c301c321c341c361c2a1e2c1e2e1e301e321e341e361e5c1e5e1e601e621e641e661e681e6a1e2a202c202e203020322034203620502052205420562058205a205c205e20602062206420662068206a206c206e2070207220742076202a222c222e2230223222342236224c224e22502252225422562258225a225c225e22602262226422662268226a226c226e22702272227422762278227a222a242c242e24302432243424362448244a244c244e24502452245424562458245a246a246c246e24702472247424762478247a247c247e242a262c262e2630263226342636264426462648264a264c264e265026522654265626702672267426762678267a267c267e26802682262a282c282e28302832283428362842284428462848284a284c284e285028762878287a287c287e288028822884282a2a2c2a2e2a302a322a342a362a402a422a442a462a482a4a2a4c2a7a2a7c2a7e2a802a822a842a862a882a2a2c2c2c2e2c302c322c342c362c3e2c402c422c442c462c482c7e2c802c822c842c862c882c2a2e2c2e2e2e302e322e342e362e3c2e3e2e402e422e442e462e802e822e842e862e882e8a2e8c2e2a302c302e3030303230343036303c303e3040304230443082308430863088308a308c308e302a322c322e3230323232343236323c323e324032423244328432863288328a328c328e322a342c342e3430343234343436343c343e3440344234863488348a348c348e34903492342a362c362e3630363236343636363c363e364036863688368a368c368e36903692362a382c382e3830383238343836383c383e38403888388a388c388e389038923894382a3a2c3a2e3a303a323a343a363a3c3a3e3a8a3a8c3a8e3a903a923a943a2a3c2c3c2e3c303c323c343c363c3c3c8a3c8c3c8e3c903c923c943c963c2a3e2c3e2e3e303e323e343e363e3c3e8a3e8c3e8e3e903e923e943e963e2a402c402e4030403240344036403c408c408e40904092409440964098402a422c422e4230423242344236428e42904292429442964298422a442c442e4430443244344436448e449044924494449644984428462a462c462e4630463246344636468e46904692469446964698469a4628482a482c482e4830483248344836488e48904892489448964898489a48284a2a4a2c4a2e4a304a324a344a364a8e4a904a924a944a964a984a9a4a2a4c2c4c2e4c304c324c344c364c904c924c944c964c984c9a4c9c4c2a4e2c4e2e4e304e324e344e364e904e924e944e964e984e9a4e9c4e28502a502c502e503050325034503650905092509450965098509a509c502a522c522e523052325234523652905292529452965298529a529c522a542c542e543054325434543654905492549454965498549a549c542a562c562e563056325634563656905692569456965698569a569c562a582c582e583058325834583658905892589458965898589a589c582a5a2c5a2e5a305a325a345a365a905a925a945a965a985a9a5a9c5a2a5c2c5c2e5c305c325c345c365c905c925c945c965c985c9a5c9c5c2a5e2c5e2e5e305e325e345e365e905e925e945e965e985e9a5e9c5e2a602c602e603060326034603660906092609460966098609a609c602a622c622e6230623262346236624c624e62506252625462566258625a625c62906292629462966298629a629c622a642c642e6430643264346436644c644e64506452645464566458645a645c64906492649464966498649a642a662c662e6630663266346636664c664e66506652665466566658665a668e66906692669466966698669a662a682c682e6830683268346836684e68506852685468566858685a688e68906892689468966898689a682c6a2e6a306a326a346a366a386a4e6a506a526a546a566a586a5a6a5c6a8e6a906a926a946a966a986a2c6c2e6c306c326c346c366c386c4e6c506c526c546c566c586c5a6c5c6c8c6c8e6c906c926c946c966c986c2e6e306e326e346e366e386e3a6e506e526e546e566e586e5a6e5c6e5e6e8e6e906e926e946e966e986e2e70307032703470367038703a7052705470567058705a705c705e708c708e70907092709470967098702e72307232723472367238723a7252725472567258725a725c725e728c728e729072927294729672307432743474367438743a743c7452745474567458745a745c745e748a748c748e749074927494749674307632763476367638763a763c765476567658765a765c765e7660768a768c768e76907692769476967632783478367838783a783c783e785478567858785a785c785e78607888788a788c788e78907892789478347a367a387a3a7a3c7a3e7a407a567a587a5a7a5c7a5e7a607a627a887a8a7a8c7a8e7a907a927a347c367c387c3a7c3c7c3e7c407c567c587c5a7c5c7c5e7c607c627c867c887c8a7c8c7c8e7c907c367e387e3a7e3c7e3e7e407e427e567e587e5a7e5c7e5e7e607e627e647e867e887e8a7e8c7e8e7e907e38803a803c803e8040804280448058805a805c805e806080628064808480868088808a808c808e803a823c823e82408242824482468258825a825c825e82608262826482808282828482868288828a828c823c843e844084428444844684488458845a845c845e846084628464846684808482848484868488848a848c843e86408642864486468648864a865a865c865e8660866286648666867c867e8680868286848686868886408842884488468848884a884c884e885a885c885e88608862886488668868887a887c887e888088828884888688448a468a488a4a8a4c8a4e8a508a528a5c8a5e8a608a628a648a668a688a768a788a7a8a7c8a7e8a808a828a488c4a8c4c8c4e8c508c528c548c5c8c5e8c608c628c648c668c688c728c748c768c788c7a8c7c8c7e8c8a8c8c8c4c8e4e8e508e528e548e568e5c8e5e8e608e628e648e668e688e6a8e728e748e768e788e7a8e888e8a8e8c8e5290549056905e90609062906490669068906a9072907490869088908a90609262926492669268926a926c92869288928a92609462946494669468946a946c9486948894609662966496669668966a966c966e968696889662986498669868986a986c986e98849886988898629a649a669a689a6a9a6c9a6e9a849a869a889a649c669c689c6a9c6c9c6e9c709c849c869c649e669e689e6a9e6c9e6e9e709e849e869e66a068a06aa06ca06ea070a072a082a084a066a268a26aa26ca26ea270a272a282a284a266a468a46aa46ca46ea470a472a480a482a484a468a66aa66ca66ea670a672a674a680a682a668a86aa86ca86ea870a872a874a880a882a868aa6aaa6caa6eaa70aa72aa74aa7eaa80aa82aa6aac6cac6eac70ac72ac74ac76ac7eac80ac82ac6aae6cae6eae70ae72ae74ae76ae7cae7eae80ae6cb06eb070b072b074b076b078b07cb07eb080b06cb26eb270b272b274b276b278b27cb27eb26eb470b472b474b476b478b47ab47cb47eb46eb670b672b674b676b678b67ab67cb67eb670b872b874b876b878b87ab87cb870ba72ba74ba76ba78ba7aba7cba70bc72bc74bc76bc78bc7abc72be74be76be78be7abe7cbe72c074c076c078c07ac072c274c276c278c27ac274c476c478c474c676c678c6'.split(','), LW = +lp[0], LH = +lp[1], LS = lp[2], LN = LS.length / 4, LX = new Float32Array(LN), LY = new Float32Array(LN);
+for (let i = 0; i < LN; i++) { LX[i] = (parseInt(LS.substr(i * 4, 2), 16) - LW / 2) / LH; LY[i] = (parseInt(LS.substr(i * 4 + 2, 2), 16) - LH / 2) / LH; }
+const NEAR = 0xe8ffffff, MID = 0x90ffffff, DIM = 0x40ffffff, CYC = 15;
+const prof = [
+(u) => (u > 0.97 ? 0.27 : u < 0.5 ? 0.52 - 0.17 * Math.pow(u / 0.5, 0.85) : 0.35 - 0.05 * ((u - 0.5) / 0.5)),
+(u) => (u < 0.03 ? 0.265 : u < 0.09 ? 0.225 : 0.468 * Math.sqrt(Math.max(0.04, 1 - Math.pow((u - 0.5) / 0.56, 2)))),
+(u) => (u < 0.46 ? 0.15 + 0.29 * (u / 0.46) : u < 0.5 ? 0.2 : 0.27 * Math.sqrt(Math.max(0.04, 1 - Math.pow((u - 0.66) / 0.42, 2))))
+];
+const ht = [1.1, 1, 0.95], band = [[0.505, 0.034], [0.525, 0.06], null], cT = Math.cos(0.13), sT = Math.sin(0.13);
+let si = 0;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+let seen = true;
+let W = 0, H = 0, CW = 0, CH = 0, img = null, buf = null, P = [], N = 0, px = -999, py = -999, nx = 0, prev = 0, avg = 16, m = 0, t0 = null, bang = 0, bcx = 0, bcy = 0, R = null;
+const size = () => {
+const r = cv.getBoundingClientRect(); W = Math.max(240, r.width); H = Math.max(240, r.height);
+CW = Math.round(W * dpr); CH = Math.round(H * dpr); cv.width = CW; cv.height = CH;
+img = ctx.createImageData(CW, CH); buf = new Uint32Array(img.data.buffer);
+const k = Math.max(W / 1536, H / 1024), iw = 1536 * k, ih = 1024 * k, ox = (W - iw) / 2, oy = (H - ih) / 2;
+R = { ax: ox + 0.526 * iw, ay: oy + 0.375 * ih, ar: 0.15 * iw, bx: ox + 0.395 * iw, by: oy + 0.7 * ih, br: 0.165 * iw, sg: 2 * Math.pow(0.03 * iw, 2) };
+P = []; N = Math.min(15000, Math.round(W * H / 55));
+for (let i = 0; i < N; i++) P.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random(), ox: 0, oy: 0, u: Math.random(), a: Math.random() * 6.2832, j: (Math.random() + Math.random() + Math.random() - 1.5) * 0.1, q: Math.random(), s: Math.random(), vx: 3 + Math.random() * 9, ph: Math.random() * 6.28, amb: i % 5 === 0, lx: -1, ly: 0 });
+};
+const dot = (x, y, col) => { const X = (x * dpr) | 0, Y = (y * dpr) | 0; if (X >= 0 && X < CW - 1 && Y >= 0 && Y < CH - 1) { const o = Y * CW + X; if (col !== DIM || !buf[o]) buf[o] = col; if (dpr > 1.4 && col === NEAR) { if (!buf[o + 1]) buf[o + 1] = DIM; if (!buf[o + CW]) buf[o + CW] = DIM; } } };
+const draw = (ms) => {
+if (!seen && !still) { prev = 0; this._raf = requestAnimationFrame(draw); return; }
+const dt = prev ? Math.min(50, ms - prev) / 1000 : 0.016;
+if (prev) { avg = avg * 0.9 + (ms - prev) * 0.1; if (avg > 21 && N > 5000) { N = Math.round(N * 0.82); avg = 16; } }
+prev = ms; if (t0 == null) t0 = ms;
+const t = ms / 1000, tl = (ms - t0) / 1000, ph = tl % CYC, k = Math.floor(tl / CYC) % 4;
+let md = ph < 3 ? 0 : ph < 7 ? (ph - 3) / 4 : ph < 11.5 ? 1 : 1 - (ph - 11.5) / 3.5;
+if (k !== si && m < 0.15) { si = k; this.setState({ si }); }
+if (k !== si || still) md = 0;
+m += (md - m) * 0.11; if (m < 0.003) m = 0; if (m > 0.997) m = 1;
+const E = eio(m), R1 = 1 - E, hot = px > -900;
+nx += ((hot ? (px / W - 0.5) * 2 : 0) - nx) * 0.03;
+const logo = si === 3, base = Math.min(H * 0.5, W * 0.6), hs = base * (ht[si] || 1), bd = logo ? null : band[si], f = prof[si] || prof[0];
+const cx = W * 0.46, cy = H * 0.52, LSZ = Math.min(H * 0.6, W * 0.8), spin = logo ? R1 * R1 * R1 * 3.2 + 0.26 * Math.sin(t * 0.3) * E + nx * 0.35 : t * 0.13 + R1 * R1 * R1 * 2.2 + nx * 0.45, cA = Math.cos(spin), sA = Math.sin(spin), D = LSZ * 3.2;
+const sw = R1 * E * 1.8, cS = Math.cos(sw), sS = Math.sin(sw);
+bang *= 0.96;
+buf.fill(0);
+for (let i = 0; i < N; i++) {
+const p = P[i];
+p.x += p.vx * dt; if (p.x > W + 4) p.x = -4;
+const hy = p.y + Math.sin(t * 0.4 + p.ph) * 6;
+const g = m * 1.7 - p.s * 0.7, mi = p.amb || g <= 0 ? 0 : g >= 1 ? 1 : eio(g);
+let dx, dy, d, v = 0, bx = p.x, by = hy, vis;
+if (mi < 1) {
+dx = p.x - R.ax; dy = hy - R.ay; d = Math.sqrt(dx * dx + dy * dy) - R.ar; v = 0.035 + 0.8 * Math.exp(-d * d / R.sg);
+dx = p.x - R.bx; dy = hy - R.by; d = Math.sqrt(dx * dx + dy * dy) - R.br; v += 0.8 * Math.exp(-d * d / R.sg);
+}
+if (mi > 0) {
+let X, Y, Z, vv = 1.25;
+if (logo) {
+const ix = (p.q * LN) | 0, X0 = LX[ix] * LSZ + (p.u - 0.5) * 2.4, Z0 = p.j * LSZ * 0.3;
+X = X0 * cA + Z0 * sA; Z = -X0 * sA + Z0 * cA; Y = LY[ix] * LSZ + (p.r - 0.5) * 2.4;
+} else {
+const th = p.a + spin, c = Math.cos(th), rr = f(p.u) * base * (1 + p.j);
+if (bd && mi > 0.5) { const e = (p.u - bd[0] - 0.006 * Math.sin(p.a * 3)) / (bd[1] * (1 + 0.22 * Math.sin(p.a * 2 + 1))); if (p.q < 0.9 * Math.exp(-e * e * e * e)) { p.lx = -1; continue; } }
+const Y0 = (p.u - 0.5) * hs, Z0 = Math.sin(th) * rr;
+X = c * rr; Y = Y0 * cT + Z0 * sT; Z = -Y0 * sT + Z0 * cT; vv = (0.8 + 0.4 * (c < 0 ? -c : c)) * (Z >= 0 ? 1 : 0.45);
+}
+const sc = D / (D - Z);
+const lx = p.x + (cx + X * sc - p.x) * mi - cx, ly = hy + (cy + Y * sc - hy) * mi - cy;
+bx = cx + lx * cS - ly * sS; by = cy + lx * sS + ly * cS;
+vis = v * (1 - mi) + mi * vv;
+} else vis = v * (1 - 0.5 * E);
+if (hot) { dx = bx - px; dy = by - py; d = Math.sqrt(dx * dx + dy * dy) || 1; if (d < 90) { const f = (90 - d) * 0.4; p.ox += (dx / d * f - p.ox) * 0.07; p.oy += (dy / d * f - p.oy) * 0.07; } else if (p.ox || p.oy) { p.ox *= 0.96; p.oy *= 0.96; } }
+else if (p.ox || p.oy) { p.ox *= 0.96; p.oy *= 0.96; if (p.ox < 0.05 && p.ox > -0.05) p.ox = 0; if (p.oy < 0.05 && p.oy > -0.05) p.oy = 0; }
+if (bang > 0.02) { dx = bx - bcx; dy = by - bcy; d = Math.sqrt(dx * dx + dy * dy) || 1; const f = bang * 55 * Math.exp(-d / 200); bx += dx / d * f; by += dy / d * f; }
+if (vis > p.r * 1.05) {
+const fx = bx + p.ox, fy = by + p.oy;
+dot(fx, fy, mi > 0.5 ? NEAR : MID);
+if (p.lx > -1) { const ex = fx - p.lx, ey = fy - p.ly, a = (ex < 0 ? -ex : ex) + (ey < 0 ? -ey : ey); if (a > 3 && a < 90) dot(fx - ex * 0.5, fy - ey * 0.5, DIM); }
+p.lx = fx; p.ly = fy;
+} else p.lx = -1;
+}
+ctx.putImageData(img, 0, 0);
+if (!still) this._raf = requestAnimationFrame(draw);
+};
+const pos = (e) => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };
+const move = (e) => { pos(e); if (still) draw(performance.now()); };
+const leave = () => { px = -999; py = -999; };
+const click = (e) => { if (e.target && e.target.closest && e.target.closest('a')) return; pos(e); bang = 1; bcx = px; bcy = py; if (t0 != null) { const ph = ((performance.now() - t0) / 1000) % CYC; t0 -= ((ph < 3 ? 3 : ph < 11.5 ? 11.5 : CYC) - ph) * 1000; } };
+const onSize = () => { size(); if (still) draw(0); };
+host.addEventListener('pointermove', move); host.addEventListener('pointerleave', leave); host.addEventListener('click', click); window.addEventListener('resize', onSize);
+this._off = () => { host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', leave); host.removeEventListener('click', click); window.removeEventListener('resize', onSize); };
+if ('IntersectionObserver' in window) { const vo = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }); vo.observe(host); const off = this._off; this._off = () => { vo.disconnect(); off(); }; }
+size(); if (still) draw(0); else this._raf = requestAnimationFrame(draw);
+}
+enhance() {
+const root = this.root || document.body, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, offs = [];
+if (!still && 'IntersectionObserver' in window) {
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+root.querySelectorAll('section:not(#top) > *:not(.cl):not(.dg):not(.sc), .sc > *').forEach((el) => { el.classList.add('rv'); if (el.parentElement.classList.contains('sc')) el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentElement.children, el) % 7) * 80 + 'ms'; io.observe(el); });
+offs.push(() => io.disconnect());
+}
+root.querySelectorAll('.sc').forEach((el) => {
+let on = false, sx = 0, sl = 0, lx = 0, v = 0, mv = 0, raf = 0;
+const dn = (e) => { if (e.pointerType !== 'mouse') return; on = true; sx = lx = e.clientX; sl = el.scrollLeft; v = 0; mv = 0; cancelAnimationFrame(raf); cancelAnimationFrame(el._g); };
+const mo = (e) => { if (!on) return; const dx = e.clientX - sx; mv = Math.max(mv, Math.abs(dx)); el.scrollLeft = sl - dx; v = e.clientX - lx; lx = e.clientX; };
+const up = () => { if (!on) return; on = false; const st = () => { v *= 0.95; el.scrollLeft -= v; if (Math.abs(v) > 0.3) raf = requestAnimationFrame(st); }; raf = requestAnimationFrame(st); };
+const ck = (e) => { if (mv > 6) { e.preventDefault(); e.stopPropagation(); mv = 0; } };
+const ds = (e) => e.preventDefault();
+el.addEventListener('pointerdown', dn); window.addEventListener('pointermove', mo); window.addEventListener('pointerup', up); el.addEventListener('click', ck, true); el.addEventListener('dragstart', ds);
+offs.push(() => { window.removeEventListener('pointermove', mo); window.removeEventListener('pointerup', up); cancelAnimationFrame(raf); });
+});
+this._enhOff = () => offs.forEach((f) => f());
+}
+glide(el, dir) {
+if (!el) return; const c = el.firstElementChild, gap = parseFloat(getComputedStyle(el).columnGap) || 24, step = (c ? c.getBoundingClientRect().width + gap : el.clientWidth) * 2 * dir;
+const from = el.scrollLeft, to = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, from + step)), t0 = performance.now();
+cancelAnimationFrame(el._g);
+const st = (n) => { const k = Math.min(1, (n - t0) / 1100), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; el.scrollLeft = from + (to - from) * e; if (k < 1) el._g = requestAnimationFrame(st); };
+el._g = requestAnimationFrame(st);
+}
+
+}
+tovBoot(Component, {});
+</script>
+</body>
+</html>

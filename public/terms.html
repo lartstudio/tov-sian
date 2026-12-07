@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용약관 · 개인정보처리방침 — 토브 tov</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;color:#e4e6ea;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size: calc(12px * var(--fs, 1));line-height:1.9;letter-spacing:.01em}
+a{color:#e4e6ea;text-decoration:none}a:hover{color:#8d919b}
+button{font:inherit;color:inherit;cursor:pointer}
+.sf{font-family:'Noto Serif KR',serif;font-weight:300}
+.mu{color:#8d919b}
+.ln{border-bottom:1px solid #e4e6ea;padding-bottom:3px}
+.im{display:block;overflow:hidden}
+.im img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(.97);transition:transform 1.6s cubic-bezier(.2,.6,.2,1),filter 1s}
+a:hover .im img{transform:scale(1.03);filter:none}
+.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid #e4e6ea;background:#e4e6ea;color:#101112;font-size: calc(11px * var(--fs, 1));letter-spacing:.14em;transition:background .5s,color .5s}
+.bt:hover{background:none;color:#e4e6ea}
+.tb{min-width:44px;min-height:44px;border:0;background:none;font-size: calc(11px * var(--fs, 1))}
+
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:1000px){:root{--fs:1.2}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="tpl">
+<div class="pg" style="width: 100%; overflow-x: clip; background: {{ bg }}">
+
+<header style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px 4%; background: {{ bg }}">
+<a href="/" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(/logo.png) center / contain no-repeat; mask: url(/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 4vw, 64px); font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">
+<a href="/objects" style="padding: 12px 0">shop</a>
+<a href="/#object" style="padding: 12px 0">stories</a>
+<a href="/#about" style="padding: 12px 0">about</a>
+<a href="/project" style="padding: 12px 0">project</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px; font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.08em">
+<a href="/#store" style="padding: 12px 0">visit</a>
+</div>
+</header>
+
+<section id="top" style="padding: 56px 4% 40px; max-width: 760px">
+<div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">guide</div>
+<h1 class="sf" style="margin: 8px 0 24px; font-size: calc(20px * var(--fs, 1)); font-weight: 300">이용약관</h1>
+<div style="white-space: pre-line; font-size: calc(12px * var(--fs, 1)); line-height: 2">{{ s.terms_text }}</div>
+<h1 id="privacy" class="sf" style="margin: 80px 0 24px; font-size: calc(20px * var(--fs, 1)); font-weight: 300">개인정보처리방침</h1>
+<div style="white-space: pre-line; font-size: calc(12px * var(--fs, 1)); line-height: 2">{{ s.privacy_text }}</div>
+<div style="margin-top: 24px; font-size: calc(12px * var(--fs, 1)); color: #8d919b">개인정보관리책임자 · {{ s.privacy_officer }}</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 28px 6%; padding: 48px 4% 64px; border-top: 1px solid rgba(255,255,255,.2); font-size: calc(10.5px * var(--fs, 1)); line-height: 2; color: #8d919b">
+<div style="flex: 2 1 320px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">{{ s.brand }}</div>{{ s.bizLine }}<br>{{ s.address }}</div>
+<div style="flex: 1 1 160px; white-space: pre-line"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">CONTACT</div>{{ s.phone }}
+{{ s.hours }}</div>
+<div style="flex: 1 1 160px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">GUIDE</div><a href="/terms">이용약관</a><br><a href="/terms#privacy">개인정보처리방침</a><br><a href="{{ s.instagram_url }}" target="_blank" rel="noopener" style="display: {{ s.igShow }}">instagram</a></div>
+</footer>
+
+</div>
+</script>
+<script src="/tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const d = (this.state || {}).d || tovEmpty;
+return { bg: this.props.bg ?? '#101112', s: tovSettings(d.settings) };
+}
+componentDidMount() { tovLoad().then((d) => this.setState({ d })).catch(() => {}); }
+}
+tovBoot(Component, {"bg": "#101112"});
+</script>
+</body>
+</html>

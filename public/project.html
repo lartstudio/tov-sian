@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 — 토브 tov</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;color:#e4e6ea;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size: calc(12px * var(--fs, 1));line-height:1.9;letter-spacing:.01em}
+a{color:#e4e6ea;text-decoration:none}a:hover{color:#8d919b}
+button{font:inherit;color:inherit;cursor:pointer}
+.rw{font-family:'Noto Serif KR',serif;font-weight:300}
+img{filter:grayscale(.45) contrast(.96) brightness(.86);transition:filter 1.2s}img:hover{filter:none}
+.acc{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:44px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.2);background:none;font-size: calc(11px * var(--fs, 1));letter-spacing:.08em;text-align:left}
+.ck{width:16px;height:16px;border:1px solid #e4e6ea;display:inline-flex;align-items:center;justify-content:center;font-size: calc(11px * var(--fs, 1));background:#101112}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.3s cubic-bezier(.2,.6,.2,1),transform 1.5s cubic-bezier(.2,.6,.2,1)}.rv.in{opacity:1;transform:none}
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (min-width:1000px){:root{--fs:1.2}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="tpl">
+<div class="pg" ref="{{ setRoot }}" style="width: 100%; overflow-x: clip; background: {{ bg }}">
+
+<header style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px 4%; background: {{ bg }}">
+<a href="/" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(/logo.png) center / contain no-repeat; mask: url(/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 4vw, 64px); font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">
+<a href="/objects" style="padding: 12px 0">shop</a>
+<a href="/#object" style="padding: 12px 0">stories</a>
+<a href="/#about" style="padding: 12px 0">about</a>
+<a href="/project" style="padding: 12px 0">project</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px; font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.08em">
+<a href="/#store" style="padding: 12px 0">visit</a>
+</div>
+</header>
+
+<section id="top" style="padding: 56px 4% 0">
+<div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">project — 토브프로젝트</div>
+<h1 class="rw" style="margin: 8px 0 0; font-size: calc(22px * var(--fs, 1)); font-weight: 300; line-height: 1.7; letter-spacing: 0.06em">전시 · 교육 · 기획</h1>
+<p style="margin: 6px 0 0; max-width: 460px; color: #8d919b">{{ s.project_intro }}</p>
+<div role="group" aria-label="프로젝트 종류" style="display: flex; flex-wrap: wrap; gap: 0 24px; margin: 34px 0 0 -10px; border-bottom: 1px solid rgba(255,255,255,.2)">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 48px; padding: 0 10px; border: 0; background: none; font: inherit; font-size: calc(13px * var(--fs, 1)); cursor: pointer; color: {{ t.fg }}; transition: color .5s"><span style="padding-bottom: 4px; border-bottom: 1px solid {{ t.line }}">{{ t.name }}</span> <span style="font-size: calc(10.5px * var(--fs, 1)); color: #8d919b">{{ t.count }}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: {{ one.show }}; padding: 40px 4% 0">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 6%; padding: 32px 0 48px; border-top: 1px solid #e4e6ea; border-bottom: 1px solid rgba(255,255,255,.2)">
+<img src="{{ one.src }}" alt="{{ one.alt }}" style="display: {{ one.imgShow }}; flex: 1 1 320px; min-width: 0; max-width: 620px; object-fit: cover">
+<div style="flex: 1 1 280px; min-width: 0">
+<div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">{{ one.typeName }}</div>
+<h2 class="rw" style="margin: 6px 0 6px; font-size: calc(20px * var(--fs, 1)); font-weight: 300">{{ one.title }}</h2>
+<div style="font-size: calc(11px * var(--fs, 1)); color: #8d919b">{{ one.meta }}</div>
+<p style="margin: 22px 0 0; max-width: 460px; white-space: pre-line">{{ one.body }}</p>
+<a href="/project" style="display: inline-block; margin-top: 22px; padding-bottom: 3px; border-bottom: 1px solid currentColor; font-size: calc(11px * var(--fs, 1))">목록 전체 보기</a>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 4% 140px">
+<sc-for list="{{ shown }}" as="g" hint-placeholder-count="3">
+<div id="{{ g.id }}" style="padding-top: 56px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px"><h2 class="rw" style="margin: 0; font-size: calc(17px * var(--fs, 1)); font-weight: 300">{{ g.name }}</h2><span style="font-size: calc(11px * var(--fs, 1)); color: #8d919b">{{ g.note }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 40px 3%">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+<a href="{{ it.href }}"><img src="{{ it.src }}" alt="{{ it.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><div style="margin-top: 12px; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">{{ g.name }} · {{ it.meta }}</div><div class="rw" style="font-size: calc(14px * var(--fs, 1))">{{ it.title }}</div><div style="font-size: calc(11px * var(--fs, 1)); color: #8d919b">{{ it.place }}</div></a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 28px 6%; padding: 48px 4% 64px; border-top: 1px solid rgba(255,255,255,.2); font-size: calc(10.5px * var(--fs, 1)); line-height: 2; color: #8d919b">
+<div style="flex: 2 1 320px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">{{ s.brand }}</div>{{ s.bizLine }}<br>{{ s.address }}</div>
+<div style="flex: 1 1 160px; white-space: pre-line"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">CONTACT</div>{{ s.phone }}
+{{ s.hours }}</div>
+<div style="flex: 1 1 160px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">GUIDE</div><a href="/terms">이용약관</a><br><a href="/terms#privacy">개인정보처리방침</a><br><a href="{{ s.instagram_url }}" target="_blank" rel="noopener" style="display: {{ s.igShow }}">instagram</a></div>
+</footer>
+
+</div>
+</script>
+<script src="/tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, tab = st.tab || 0, d = st.d || tovEmpty, S = tovSettings(d.settings);
+if (!this._sr) this._sr = (e) => { if (e) this.root = e; };
+const PT = [['exhibit', '전시'], ['edu', '교육'], ['plan', '기획']];
+const groups = PT.map(([t, n]) => ({ id: t, name: n, note: S['note_' + t] || '', items: d.projects.filter((x) => x.type === t).map((x) => ({ title: x.title, meta: x.period, place: x.place, href: '/project?id=' + x.id, src: tovImg(x.image), alt: (x.image && x.image.alt) || x.title })) }));
+const names = ['전체'].concat(PT.map((x) => x[1]));
+const tabs = names.map((n, i) => ({ name: n, count: i ? groups[i - 1].items.length : d.projects.length, on: i === tab ? 'true' : 'false', fg: i === tab ? '#e4e6ea' : '#8d919b', line: i === tab ? '#e4e6ea' : 'transparent', pick: () => { this.setState({ tab: i }); history.replaceState(null, '', i ? '#' + PT[i - 1][0] : location.pathname); } }));
+const pid = Number(tovQ('id')), x = d.projects.find((y) => y.id === pid);
+const typeName = {}; PT.forEach(([t, n]) => { typeName[t] = n; });
+const one = x ? { show: 'block', title: x.title, meta: [x.period, x.place].filter(Boolean).join(' · '), body: x.body, typeName: typeName[x.type], src: tovImg(x.image), alt: (x.image && x.image.alt) || x.title, imgShow: x.image && x.image.key ? 'block' : 'none' } : { show: 'none' };
+return { setRoot: this._sr, bg: this.props.bg ?? '#101112', s: S, tabs, one, shown: tab ? [groups[tab - 1]] : groups.filter((g) => g.items.length) };
+}
+componentDidMount() {
+tovLoad().then((d) => this.setState({ d })).catch(() => this.setState({ d: tovEmpty }));
+const i = ['', '#exhibit', '#edu', '#plan'].indexOf(location.hash);
+if (i > 0) this.setState({ tab: i });
+}
+}
+tovBoot(Component, {"bg": "#101112"});
+</script>
+</body>
+</html>

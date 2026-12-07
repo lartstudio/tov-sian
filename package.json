@@ -1,0 +1,1 @@
+{ "name": "tov-site", "private": true, "scripts": { "dev": "wrangler pages dev public --d1 DB --r2 IMG --compatibility-date 2026-11-01" }, "devDependencies": { "wrangler": "^4.171.0" } }
