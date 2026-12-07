@@ -35,6 +35,7 @@ export const SEED = {
     biz_no: '[사업자등록번호]',
     biz_mailorder: '[통신판매업신고번호]',
     privacy_officer: '[개인정보관리책임자]',
+    hero_mark: 'tovarchive',
     terms_text: '[이용약관 — 관리자 화면 기본정보에서 입력]',
     privacy_text: '[개인정보처리방침 — 수집 항목, 이용 목적, 보관 기간, 위탁(호스팅: Cloudflare), 책임자 연락처를 관리자 화면에서 입력]',
   },
