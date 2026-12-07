@@ -323,8 +323,12 @@
       if (e.pointerType === 'mouse') return;
       blot.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (blot.length > 6) blot.shift();
     }, { passive: true });
+    // 배터리 아끼기: 움직임이 있으면 초당 30번, 3초 가만히 있으면 10번, 첫 화면 아래에서 가만히 있으면 5번
+    var act = performance.now();
+    ['pointermove', 'pointerdown', 'scroll', 'touchmove', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { act = performance.now(); }, { passive: true }); });
+    function gap(now) { if (now - act < 3000) return 33; return scrollY > innerHeight ? 200 : 100; }
     function frame(now) {
-      if (!document.hidden && now - last > 33) {
+      if (!document.hidden && now - last > gap(now)) {
         last = now; sy += (scrollY - sy) * 0.08;
         var m = new Float32Array(18);
         for (var i = 0; i < blot.length; i++) { var k = blot[i], age = (now - k.t) / 2600; m[i * 3] = k.x * SC; m[i * 3 + 1] = (innerHeight - k.y) * SC; m[i * 3 + 2] = age < 1 ? Math.sin(Math.min(age * 6, 1) * 1.5708) * (1 - age) : 0; }
