@@ -49,8 +49,10 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
 .im img{display:block;width:104px;height:104px;object-fit:cover;background:var(--card)}
 .im input{width:100%;min-height:32px;margin-top:4px;padding:4px 6px;border:1px solid var(--line);background:var(--card);font-size:11px}
 .im .x{position:absolute;top:2px;right:2px;width:28px;height:28px;border:0;background:rgba(0,0,0,.7);color:#fff}
-.im .mv{display:flex;gap:2px}
-.im .mv button{flex:1;min-height:28px;border:1px solid var(--line);background:none;font-size:11px}
+.grab,.grip{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.grip{display:flex;align-items:center;min-height:44px;margin:-12px -12px 10px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--mu);font-size:12px;background:var(--card)}
+.drag{position:relative;z-index:6;opacity:.9;box-shadow:0 10px 28px rgba(0,0,0,.6);cursor:grabbing}
+.over{outline:2px solid var(--fg);outline-offset:3px}
 .add{width:104px;height:104px;border:1px dashed var(--line);background:none;color:var(--mu);font-size:12px}
 .step{border:1px solid var(--line);padding:12px;margin:0 0 10px}
 .actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;background:var(--bg);border-top:1px solid var(--line)}
@@ -139,6 +141,43 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
     document.body.appendChild(inp); inp.click();
   }
 
+  // 끌어서 순서 바꾸기 — 손잡이를 잡고 움직이면 가장 가까운 자리로 들어간다
+  function sortable(box, itemSel, handleSel, list, rerender) {
+    Array.prototype.forEach.call(box.querySelectorAll(itemSel), function (el, i) {
+      var hd = el.querySelector(handleSel);
+      if (!hd) return;
+      hd.addEventListener('pointerdown', function (e) {
+        if (e.button > 0) return;
+        e.preventDefault();
+        var items = Array.prototype.slice.call(box.querySelectorAll(itemSel));
+        var rects = items.map(function (x) { return x.getBoundingClientRect(); });
+        var sx = e.clientX, sy = e.clientY, sy0 = scrollY, moved = false, to = i, lx = sx, ly = sy, timer = null;
+        try { hd.setPointerCapture(e.pointerId); } catch (x) {}
+        function place() {
+          var s = scrollY - sy0, dx = lx - sx, dy = ly - sy;
+          el.style.transform = 'translate(' + dx + 'px,' + (dy + s) + 'px)';
+          var cx = rects[i].left + rects[i].width / 2 + dx, cy = rects[i].top + rects[i].height / 2 + dy, bd = Infinity;
+          rects.forEach(function (r, j) { var d = Math.hypot(r.left + r.width / 2 - cx, r.top - s + r.height / 2 - cy); if (d < bd) { bd = d; to = j; } });
+          items.forEach(function (x, j) { x.classList.toggle('over', j === to && j !== i); });
+        }
+        function edge() { var v = ly < 70 ? -14 : ly > innerHeight - 70 ? 14 : 0; if (v) { scrollBy(0, v); place(); } }
+        function move(ev) {
+          lx = ev.clientX; ly = ev.clientY;
+          if (!moved && Math.hypot(lx - sx, ly - sy) < 6) return;
+          if (!moved) { moved = true; el.classList.add('drag'); timer = setInterval(edge, 30); }
+          place();
+        }
+        function up() {
+          hd.removeEventListener('pointermove', move); hd.removeEventListener('pointerup', up); hd.removeEventListener('pointercancel', up);
+          clearInterval(timer); el.classList.remove('drag'); el.style.transform = '';
+          items.forEach(function (x) { x.classList.remove('over'); });
+          if (moved && to !== i) { list.splice(to, 0, list.splice(i, 1)[0]); rerender(); }
+        }
+        hd.addEventListener('pointermove', move); hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
+      });
+    });
+  }
+
   // ---------- 입력칸 ----------
   function text(label, obj, key, opts) {
     opts = opts || {};
@@ -173,17 +212,14 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
       var alt = h('input', { type: 'text', value: m.alt || '', placeholder: '사진 설명' });
       alt.addEventListener('input', function () { m.alt = alt.value; });
       box.appendChild(h('div', { class: 'im' }, [
-        h('img', { src: src(m), alt: '' }),
+        h('img', { src: src(m), alt: '', draggable: 'false', class: 'grab' }),
         h('button', { type: 'button', class: 'x', 'aria-label': '사진 빼기', text: '×', onclick: function () { list.splice(i, 1); rerender(); } }),
-        alt,
-        h('div', { class: 'mv' }, [
-          h('button', { type: 'button', text: '←', 'aria-label': '앞으로', onclick: function () { if (i) { list.splice(i - 1, 0, list.splice(i, 1)[0]); rerender(); } } }),
-          h('button', { type: 'button', text: '→', 'aria-label': '뒤로', onclick: function () { if (i < list.length - 1) { list.splice(i + 1, 0, list.splice(i, 1)[0]); rerender(); } } })
-        ])
+        alt
       ]));
     });
     box.appendChild(h('button', { type: 'button', class: 'add', text: '+ 사진', onclick: function () { pickFiles(true, function (keys) { keys.forEach(function (k) { list.push({ key: k, alt: '' }); }); rerender(); }); } }));
-    return h('div', { class: 'f' }, [h('span', { text: label }), box, h('small', { text: '첫 사진이 대표 사진입니다. 설명은 화면을 못 보는 분을 위한 글입니다.' })]);
+    sortable(box, '.im', 'img', list, rerender);
+    return h('div', { class: 'f' }, [h('span', { text: label }), box, h('small', { text: '사진을 끌어서 순서를 바꿉니다. 첫 사진이 대표 사진입니다. 설명은 화면을 못 보는 분을 위한 글입니다.' })]);
   }
   // 사진 한 장 (obj[key]는 {key, alt})
   function oneImage(label, obj, key, rerender) {
@@ -293,11 +329,11 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
       var steps = h('fieldset', null, [h('legend', { text: '단계 (제작 과정을 순서대로)' })]);
       e.steps.forEach(function (st, i) {
         steps.appendChild(h('div', { class: 'step' }, [
+          h('div', { class: 'grip', text: '≡  ' + String(i + 1).padStart(2, '0') + ' 단계 — 끌어서 순서 바꾸기' }),
           text(String(i + 1).padStart(2, '0') + ' 제목', st, 'title'),
           text('내용', st, 'text', { long: true, rows: 3 }),
           oneImage('사진', { v: st.key ? st : {} }, 'v', re),
           h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, [
-            h('button', { type: 'button', class: 'btn ghost', text: '위로', onclick: function () { if (i) { e.steps.splice(i - 1, 0, e.steps.splice(i, 1)[0]); re(); } } }),
             h('button', { type: 'button', class: 'btn warn', text: '이 단계 빼기', onclick: function () { e.steps.splice(i, 1); re(); } })
           ])
         ]));
@@ -309,6 +345,7 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
         if (x) x.onclick = function () { delete e.steps[i].key; re(); };
         if (alt) alt.oninput = function () { e.steps[i].alt = alt.value; };
       });
+      sortable(steps, '.step', '.grip', e.steps, re);
       steps.appendChild(h('button', { type: 'button', class: 'btn ghost', text: '+ 단계 더하기', style: 'margin-bottom:12px', onclick: function () { e.steps.push({ title: '', text: '' }); re(); } }));
       f.appendChild(steps);
       f.appendChild(select('이 이야기의 물건', e, 'product_id', [['', '연결 안 함']].concat(D.products.map(function (p) { return [p.id, p.name]; })), true));
