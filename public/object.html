@@ -44,7 +44,7 @@ html{scroll-behavior:smooth}
 <section id="top" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 4%; padding: 28px 4% 40px">
 <div style="flex: 1.35 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px 6%">
 <sc-for list="{{ p.imgs }}" as="m" hint-placeholder-count="3">
-<img src="{{ m.src }}" alt="{{ m.alt }}" style="flex: {{ m.flex }}; width: 100%; min-width: 0; aspect-ratio: {{ m.ar }}; object-fit: cover; background: #16181c">
+<img data-zoom="1" src="{{ m.src }}" alt="{{ m.alt }}" style="flex: {{ m.flex }}; width: 100%; min-width: 0; aspect-ratio: {{ m.ar }}; object-fit: cover; background: #16181c">
 </sc-for>
 </div>
 

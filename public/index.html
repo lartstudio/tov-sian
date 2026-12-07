@@ -180,7 +180,7 @@ const ocats = cats.map((c) => ({ name: c.name, on: c.id === oc ? 'true' : 'false
 const PT = [['exhibit', '전시'], ['edu', '교육'], ['plan', '기획']];
 const groups = PT.map(([t, n]) => { const list = d.projects.filter((x) => x.type === t); const first = list[0]; return Object.assign({ name: n, note: S['note_' + t] || '', href: '/project#' + t, more: n + ' 전체 보기', count: list.length + '건', items: list.slice(0, 2).map((x) => ({ title: x.title, meta: x.period })) }, P(first && first.image)); });
 const cap = caps[si] || ['', ''];
-if (!this._sr) { this._sr = (e) => { if (e) this.root = e; }; this._ss = (e) => { if (e) this.scEl = e; }; this._gp = () => this.glide(this.scEl, -1); this._gn = () => this.glide(this.scEl, 1); }
+if (!this._sr) { this._sr = (e) => { if (e) this.root = e; }; this._ss = (e) => { if (e) this.scEl = e; }; this._gp = () => this.glide(this.scEl, -1); this._gn = () => this.glide(this.scEl, 1); this._setCv = (e) => { if (e) this.cv = e; }; }
 return { setRoot: this._sr, setSc: this._ss, gPrev: this._gp, gNext: this._gn, setCv: this._setCv, shapeName: cap[0], shapeSub: cap[1], goods, ocats, groups, s, im, fs, fp };
 }
 componentDidMount() {
