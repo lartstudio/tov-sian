@@ -336,7 +336,7 @@
     var dpr = Math.min(devicePixelRatio || 1, 2), W = 0, H = 0, dust = [], run = false, lx = 0, ly = 0, lt = 0;
     function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener('resize', size);
-    var LIFE = 1100, BR = [[-1.6, .45], [-.7, .8], [0, 1], [.8, .7], [1.7, .4]]; // 붓털 5가닥 (옆 간격, 진하기)
+    var LIFE = 1400, BR = [[-1.6, .45], [-.7, .8], [0, 1], [.8, .7], [1.7, .4]]; // 붓털 5가닥 (옆 간격, 진하기)
     function wake() { if (!run) { run = true; requestAnimationFrame(draw); } }
     function grain(x, y, k) {
       for (var i = 0; i < k; i++) dust.push({ x: x + (Math.random() - .5) * 6, y: y + (Math.random() - .5) * 6, vx: (Math.random() - .5) * .6, vy: Math.random() * .4, r: .5 + Math.random() * .9, t: performance.now(), l: 900 + Math.random() * 900 });
@@ -347,8 +347,8 @@
       var now = performance.now(), x = e.clientX, y = e.clientY;
       if (lt && now - lt < 80) {
         var d = Math.hypot(x - lx, y - ly), sp = d / Math.max(1, now - lt);
-        if (d > 1.5) { trail.push({ x: x, y: y, t: now, w: Math.max(.6, Math.min(3.2, 3.4 - sp * 1.6)) }); if (sp > .9 && Math.random() < .5) grain(x, y, 1 + (sp > 2 ? 2 : 0)); }
-      } else trail.push({ x: x, y: y, t: now, w: 2.4, s: 1 });
+        if (d > 1.5) { trail.push({ x: x, y: y, t: now, w: Math.max(1.1, Math.min(5, 5.2 - sp * 1.8)) }); if (sp > .9 && Math.random() < .5) grain(x, y, 1 + (sp > 2 ? 2 : 0)); }
+      } else trail.push({ x: x, y: y, t: now, w: 4, s: 1 });
       lx = x; ly = y; lt = now; wake();
     }, { passive: true });
     addEventListener('pointerdown', function (e) { grain(e.clientX, e.clientY, e.pointerType === 'mouse' ? 6 : 12); wake(); }, { passive: true });
@@ -361,8 +361,8 @@
         var f = 1 - (now - b.t) / LIFE, nx = -(b.y - a.y), ny = b.x - a.x, nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
         for (var k = 0; k < BR.length; k++) {
           var off = BR[k][0] * b.w * .55, dry = (k === 0 || k === 4) && f < .6 ? 0 : 1; // 끝 붓털은 먼저 마른다
-          c.strokeStyle = 'rgba(214,212,206,' + (f * f * .32 * BR[k][1] * dry).toFixed(3) + ')';
-          c.lineWidth = Math.max(.35, b.w * .42 * (.5 + .5 * f));
+          c.strokeStyle = 'rgba(214,212,206,' + (f * f * .5 * BR[k][1] * dry).toFixed(3) + ')';
+          c.lineWidth = Math.max(.5, b.w * .5 * (.5 + .5 * f));
           c.beginPath(); c.moveTo(a.x + nx * off, a.y + ny * off); c.lineTo(b.x + nx * off, b.y + ny * off); c.stroke();
         }
       }

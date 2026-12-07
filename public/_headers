@@ -1,0 +1,17 @@
+# 화면과 공용 스크립트는 매번 새 버전인지 확인한다 (바뀐 게 없으면 다시 받지 않음)
+/
+  Cache-Control: no-cache
+/objects
+  Cache-Control: no-cache
+/object
+  Cache-Control: no-cache
+/story
+  Cache-Control: no-cache
+/project
+  Cache-Control: no-cache
+/terms
+  Cache-Control: no-cache
+/admin
+  Cache-Control: no-cache
+/tov.js
+  Cache-Control: no-cache
