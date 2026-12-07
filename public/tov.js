@@ -262,9 +262,9 @@
   var INK = 0.11; // 먹 진하기: 바탕보다 어둡게 가라앉는 정도          // 배경 먹 진하기 (0~1). 글 읽기에 방해되지 않게 5% 안팎
   var css = document.createElement('style');
   css.textContent = [
-    'html,body{background:#101112}',
+    'html,body{background:#16171a}',
     '.pg{background:transparent!important;position:relative;z-index:1}',
-    'header[style*="sticky"]{background:rgba(16,17,18,.35)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
+    'header[style*="sticky"]{background:rgba(22,23,26,.35)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
     '.tv-ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}',
     '.tv-brush{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}'
   ].join('\n');
@@ -292,9 +292,9 @@
       ' vec2 w=vec2(fb(q+vec2(t,-t*.6)),fb(q+vec2(5.2-t*.4,1.3+t)));',
       ' float v=fb(q+1.8*w+vec2(0.,t*.3));',
       ' float m=0.;',
-      ' for(int i=0;i<6;i++){vec3 k=M[i];if(k.z>0.){vec2 d=(gl_FragCoord.xy-k.xy)/R.y;m+=k.z*exp(-dot(d,d)*152.);}}',
+      ' for(int i=0;i<6;i++){vec3 k=M[i];if(k.z>0.){vec2 d=(gl_FragCoord.xy-k.xy)/R.y;m+=k.z*exp(-dot(d,d)*60.);}}',
       ' v=v+m*.9*(0.6+0.4*fb(q*3.+t));',
-      ' vec3 base=vec3(.0627,.0667,.0706);',
+      ' vec3 base=vec3(.0863,.0902,.098);',
       ' float ink=smoothstep(.5,.92,v);',
       ' float edge=smoothstep(.42,.52,v)*(1.-smoothstep(.52,.66,v));',
       ' float g=(h(gl_FragCoord.xy+T)-.5)*.012;',
