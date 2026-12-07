@@ -60,6 +60,15 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
 .toast.on{opacity:1}.toast.bad{background:var(--bad)}
 .login{max-width:340px;margin:18vh auto 0;padding:0 16px}
 .empty{color:var(--mu);padding:24px 0}
+.f.todo input,.f.todo textarea{border-color:#c9a15a}
+small.need{color:#c9a15a!important}
+.where{display:block;color:var(--mu);font-size:11px;margin:-2px 0 6px;line-height:1.5}
+.pill.todo{border-color:#c9a15a;color:#c9a15a}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.jump button{min-height:36px;padding:0 12px;border:1px solid var(--line);background:none;color:var(--mu);font-size:12px}
+.sumbox{border:1px solid #c9a15a;color:#c9a15a;padding:10px 12px;margin:0 0 16px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sumbox button{min-height:36px;border:1px solid #c9a15a;background:none;color:#c9a15a;padding:0 12px}
+.siteln{font-size:12px;color:var(--mu);margin-left:10px}
 </style>
 </head>
 <body>
@@ -178,20 +187,28 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
     });
   }
 
+  // 견본 글: 처음 넣어 둔 [대괄호] 문구가 남아 있으면 아직 채우지 않은 칸으로 본다
+  function UNF(v) { return typeof v === 'string' && /\[[^\]]{2,}\]/.test(v); }
+  function countUnf(o, keys) { var n = 0; (keys || Object.keys(o)).forEach(function (k) { if (UNF(o[k])) n++; }); return n; }
+
   // ---------- 입력칸 ----------
   function text(label, obj, key, opts) {
     opts = opts || {};
     var input = opts.long ? h('textarea', { rows: opts.rows || 5 }) : h('input', { type: opts.type || 'text', inputmode: opts.inputmode || null, placeholder: opts.ph || null });
     input.value = obj[key] == null ? '' : obj[key];
     var note = opts.note ? h('small', { text: opts.note }) : null;
+    var need = h('small', { class: 'need', text: '아직 견본 글입니다. [ ] 안의 안내를 지우고 실제 내용으로 바꿔 주세요.' });
+    var lab = h('label', { class: 'f' }, [h('span', { text: label }), opts.where ? h('span', { class: 'where', text: opts.where }) : null, input, need, note]);
+    function mark() { var on = UNF(input.value); lab.classList.toggle('todo', on); need.style.display = on ? '' : 'none'; }
     input.addEventListener('input', function () {
       var v = input.value;
       if (opts.type === 'number') v = v === '' ? null : Number(v);
-      obj[key] = v;
+      obj[key] = v; mark();
       if (opts.onInput) opts.onInput(v, note);
     });
     if (opts.onInput) opts.onInput(obj[key], note);
-    return h('label', { class: 'f' }, [h('span', { text: label }), input, note]);
+    mark();
+    return lab;
   }
   function select(label, obj, key, options, asNumber) {
     var s = h('select');
@@ -286,6 +303,7 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
       list.appendChild(h('button', { class: 'row', onclick: function () { editing = clone(r); render(); scrollTo(0, 0); } }, [
         tab === 'categories' ? null : (pic && pic.key ? h('img', { src: src(pic), alt: '' }) : h('span', { class: 'ph' })),
         h('span', { class: 't' }, [h('b', { text: r.name || r.title }), h('span', { text: sub })]),
+        countUnf(r) ? h('span', { class: 'pill todo', text: '채울 곳 ' + countUnf(r) }) : null,
         tag ? h('span', { class: 'pill', text: tag }) : null
       ]));
     });
@@ -301,7 +319,10 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
 
   function renderForm(wrap) {
     var e = editing, re = function () { var y = scrollY; render(); scrollTo(0, y); };
-    wrap.appendChild(h('h1', { text: (e.id ? '고치기 · ' : '새로 만들기 · ') + TABS.filter(function (t) { return t[0] === tab; })[0][1] }));
+    var page = { products: '/object?id=', stories: '/story?id=', projects: '/project?id=' }[tab];
+    wrap.appendChild(h('h1', null, [(e.id ? '고치기 · ' : '새로 만들기 · ') + TABS.filter(function (t) { return t[0] === tab; })[0][1],
+      e.id && page ? h('a', { class: 'siteln', href: page + e.id, target: '_blank', text: '사이트에서 보기' }) : null]));
+    if (e.id && countUnf(e)) wrap.appendChild(h('div', { class: 'sumbox' }, [h('span', { text: '아직 견본 글이 남은 칸 ' + countUnf(e) + '개 (노란 테두리)' })]));
     var f = h('div');
     if (tab === 'products') {
       f.appendChild(text('이름', e, 'name'));
@@ -312,11 +333,12 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
         text('재고 수량', e, 'stock', { type: 'number', inputmode: 'numeric', note: '비워 두면 세지 않습니다' })
       ]));
       f.appendChild(images('사진', e.images, re));
-      f.appendChild(text('짧은 소개 (목록·이야기 화면용, 1~2줄)', e, 'summary', { long: true, rows: 2 }));
-      f.appendChild(text('자세한 소개', e, 'description', { long: true }));
+      f.appendChild(text('짧은 소개', e, 'summary', { long: true, rows: 2, where: '물건 화면 제목 아래와 이야기 화면 「이 이야기의 물건」에 1~2줄로 나옵니다.' }));
+      f.appendChild(text('자세한 소개', e, 'description', { long: true, where: '물건 화면 본문입니다. 줄을 바꾸면 그대로 줄이 바뀝니다.' }));
       f.appendChild(h('fieldset', null, [h('legend', { text: '접어 두는 안내 (비우면 안 보임)' }),
         text('크기', e, 'size', { long: true, rows: 2 }), text('관리', e, 'care', { long: true, rows: 2 }),
         text('배송', e, 'shipping', { long: true, rows: 2 }), text('교환 · 반품', e, 'exchange', { long: true, rows: 2 })]));
+      f.appendChild(h('span', { class: 'where', text: '연결하면 물건 화면 아래에 그 이야기의 제작 단계가 함께 나오고, 목록에 「제작 이야기」 같은 표시가 붙습니다.' }));
       f.appendChild(select('연결할 이야기', e, 'story_id', [['', '연결 안 함']].concat(D.stories.map(function (s) { return [s.id, s.kind + ' · ' + s.title]; })), true));
       f.appendChild(text('순서 (작을수록 앞)', e, 'sort', { type: 'number', inputmode: 'numeric' }));
     } else if (tab === 'stories') {
@@ -324,8 +346,8 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
       f.appendChild(text('제목', e, 'title'));
       f.appendChild(h('div', { class: 'grid2' }, [text('날짜', e, 'date', { ph: '2026. 12.' }), text('글쓴이', e, 'author'), text('사진 찍은 이', e, 'photographer')]));
       f.appendChild(oneImage('큰 사진', e, 'cover', re));
-      f.appendChild(text('첫 문단', e, 'intro', { long: true }));
-      f.appendChild(text('인용 한 문장 (인터뷰일 때)', e, 'quote', { long: true, rows: 2 }));
+      f.appendChild(text('첫 문단', e, 'intro', { long: true, where: '큰 사진 바로 아래 나오는 글입니다.' }));
+      f.appendChild(text('인용 한 문장', e, 'quote', { long: true, rows: 2, where: '인터뷰일 때 크게 띄우는 한 문장입니다. 비우면 나오지 않습니다.' }));
       var steps = h('fieldset', null, [h('legend', { text: '단계 (제작 과정을 순서대로)' })]);
       e.steps.forEach(function (st, i) {
         steps.appendChild(h('div', { class: 'step' }, [
@@ -350,6 +372,7 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
       f.appendChild(steps);
       f.appendChild(select('이 이야기의 물건', e, 'product_id', [['', '연결 안 함']].concat(D.products.map(function (p) { return [p.id, p.name]; })), true));
       f.appendChild(check('첫 화면 "만드는 시간"에 대표로 보이기', e, 'featured'));
+      f.appendChild(h('span', { class: 'where', text: '여러 개를 켜면 순서가 가장 앞인 이야기 하나가 나옵니다.' }));
       f.appendChild(check('공개', e, 'published'));
       f.appendChild(text('순서 (작을수록 앞)', e, 'sort', { type: 'number', inputmode: 'numeric' }));
     } else if (tab === 'projects') {
@@ -357,7 +380,7 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
       f.appendChild(text('제목', e, 'title'));
       f.appendChild(h('div', { class: 'grid2' }, [text('기간 · 일자', e, 'period'), text('장소 · 모집 상태', e, 'place')]));
       f.appendChild(oneImage('사진', e, 'image', re));
-      f.appendChild(text('설명', e, 'body', { long: true }));
+      f.appendChild(text('설명', e, 'body', { long: true, where: '프로젝트 상세 화면 본문입니다.' }));
       f.appendChild(check('공개', e, 'published'));
       f.appendChild(text('순서 (작을수록 앞)', e, 'sort', { type: 'number', inputmode: 'numeric' }));
     } else {
@@ -397,19 +420,40 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
     ['사업자 정보 · 약관', [['biz_name', '상호'], ['biz_owner', '대표'], ['biz_no', '사업자등록번호'], ['biz_mailorder', '통신판매업신고번호'], ['privacy_officer', '개인정보관리책임자'], ['terms_text', '이용약관', 1], ['privacy_text', '개인정보처리방침', 1]]]
   ];
   var CAP_LABEL = ['잔', '항아리', '조명', '토브 로고'];
+  // 각 칸이 사이트 어디에 나오는지
+  var WHERE = {
+    brand: '머리글·바닥글·창 제목에 쓰입니다.', place_name: '첫 화면 왼쪽 위와 오시는 길에 나옵니다.', address: '첫 화면 아래, 오시는 길, 바닥글에 나옵니다.',
+    hours: '첫 화면 아래와 오시는 길에 나옵니다. 줄을 바꾸면 그대로 줄이 바뀝니다.', phone: '오시는 길·바닥글, 물건 화면 「문의하기」(문의 링크가 없을 때)에 쓰입니다.',
+    instagram_url: '바닥글 인스타그램 링크. 비우면 숨겨집니다.', contact_url: '물건 화면 「문의하기」 버튼이 여는 주소 (예: 카카오톡 채널). 비우면 전화로 연결됩니다.',
+    map_url: '오시는 길의 「지도 보기」. 비우면 숨겨집니다.', hero_image: '첫 화면 가루 뒤에 깔리는 그림입니다.',
+    hero_mark: '첫 화면 오른쪽 아래, 아주 작게 띄어 쓴 글씨입니다.', about_text: '첫 화면 about 칸의 큰 글입니다.',
+    line_archive: '소개 칸 「토브아카이브」 옆 한 줄.', line_object: '소개 칸 「토브오브젝트」 옆 한 줄.', line_project: '소개 칸 「토브프로젝트」 옆 한 줄.',
+    maker_text: '물건 화면 아래 「만드는 사람」에 나옵니다.', objects_title: '오브젝트 목록 맨 위 제목입니다.', project_intro: '프로젝트 화면 맨 위 설명입니다.',
+    note_exhibit: '프로젝트 화면 「전시」 묶음 설명.', note_edu: '「교육」 묶음 설명.', note_plan: '「기획」 묶음 설명.',
+    naverpay_note: '구매 버튼을 눌렀을 때 아래에 뜨는 안내입니다.', biz_name: '바닥글 사업자 정보 줄에 나옵니다 (전자상거래법상 표시 의무).',
+    biz_owner: '바닥글 사업자 정보.', biz_no: '바닥글 사업자 정보.', biz_mailorder: '바닥글 사업자 정보. 신고 후 받은 번호.',
+    privacy_officer: '개인정보처리방침 아래에 나옵니다.', terms_text: '바닥글 「이용약관」 화면 내용입니다.', privacy_text: '바닥글 「개인정보처리방침」 화면 내용입니다.'
+  };
   function renderSettings(wrap) {
     var v = editing || (editing = clone(D.settings));
     var re = function () { var y = scrollY; render(); scrollTo(0, y); };
     wrap.appendChild(h('h1', { text: '기본정보' }));
-    wrap.appendChild(h('p', { class: 'hint', text: '사이트 곳곳에 들어가는 글과 사진입니다.' }));
-    GROUPS.forEach(function (g) {
-      var fs = h('fieldset', null, [h('legend', { text: g[0] })]);
+    wrap.appendChild(h('p', { class: 'hint', text: '사이트 곳곳에 들어가는 글과 사진입니다. 칸마다 사이트 어디에 나오는지 적어 두었습니다.' }));
+    var left = countUnf(v);
+    if (left) wrap.appendChild(h('div', { class: 'sumbox' }, [h('span', { text: '아직 견본 글이 남은 칸 ' + left + '개' }),
+      h('button', { type: 'button', text: '첫 칸으로', onclick: function () { var t = document.querySelector('.f.todo'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = t.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true }); } } })]));
+    wrap.appendChild(h('div', { class: 'jump' }, GROUPS.map(function (g, gi) {
+      return h('button', { type: 'button', text: g[0], onclick: function () { var el = document.getElementById('grp' + gi); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); } });
+    })));
+    GROUPS.forEach(function (g, gi) {
+      var fs = h('fieldset', { id: 'grp' + gi }, [h('legend', { text: g[0] })]);
       g[1].forEach(function (it) {
         var key = it[0], kind = it[2];
         if (!(key in v)) return;
         if (kind === 'img') {
           var holder = { o: J(v[key], {}) };
           var box = oneImage(it[1], holder, 'o', re);
+          if (WHERE[key]) box.insertBefore(h('span', { class: 'where', text: WHERE[key] }), box.children[1]);
           // 사진 칸은 고칠 때마다 문자열로 되돌려 둔다
           box.addEventListener('input', function () { v[key] = JSON.stringify(holder.o); });
           box.querySelectorAll('.add').forEach(function (b) { b.onclick = function () { pickFiles(false, function (keys) { holder.o = { key: keys[0], alt: holder.o.alt || '' }; v[key] = JSON.stringify(holder.o); re(); }); }; });
@@ -419,7 +463,7 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
           var caps = J(v[key], []);
           for (var i = 0; i < 4; i++) caps[i] = caps[i] || ['', ''];
           var sync = function () { v[key] = JSON.stringify(caps); };
-          fs.appendChild(h('div', { class: 'f' }, [h('span', { text: it[1] + ' — "가루가 모여, ___" / 아래 작은 글' })]));
+          fs.appendChild(h('div', { class: 'f' }, [h('span', { text: it[1] }), h('span', { class: 'where', text: '첫 화면 가루가 잔·항아리·조명·로고 모양으로 모일 때마다 바뀌는 문구입니다. 큰 글은 "가루가 모여, ___" 의 빈칸, 작은 글은 그 아래 물건 이름입니다.' })]));
           caps.forEach(function (c, i) {
             var o = { a: c[0], b: c[1] };
             fs.appendChild(h('div', { class: 'grid2' }, [
@@ -429,10 +473,11 @@ legend{padding:0 6px;color:var(--mu);font-size:12px}
           });
         } else if (kind === 'bool') {
           var o2 = { x: v[key] === '1' ? 1 : 0 };
-          var c2 = check(it[1] + ' (심사 통과 후 켜기)', o2, 'x');
+          var c2 = check(it[1], o2, 'x');
           c2.querySelector('input').addEventListener('change', function (e2) { v[key] = e2.target.checked ? '1' : '0'; });
           fs.appendChild(c2);
-        } else fs.appendChild(text(it[1], v, key, { long: kind === 1 }));
+          fs.appendChild(h('span', { class: 'where', text: '네이버페이 가맹 심사를 통과하고 결제 연동 작업이 끝난 뒤에 켜 주세요. 그 전에 켜면 구매 버튼을 눌러도 아무 일도 일어나지 않습니다. 꺼 두면 아래 안내 문구가 뜹니다.' }));
+        } else fs.appendChild(text(it[1], v, key, { long: kind === 1, where: WHERE[key] }));
       });
       wrap.appendChild(fs);
     });
