@@ -259,12 +259,12 @@
   if (window.__tovInk) return; window.__tovInk = true;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
-  var INK = 0.11;           // 배경 먹 진하기 (0~1). 글 읽기에 방해되지 않게 5% 안팎
+  var INK = 0.11; // 먹 진하기: 바탕보다 어둡게 가라앉는 정도          // 배경 먹 진하기 (0~1). 글 읽기에 방해되지 않게 5% 안팎
   var css = document.createElement('style');
   css.textContent = [
     'html,body{background:#101112}',
     '.pg{background:transparent!important;position:relative;z-index:1}',
-    'header[style*="sticky"]{background:rgba(16,17,18,.78)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
+    'header[style*="sticky"]{background:rgba(16,17,18,.35)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
     '.tv-ink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}',
     '.tv-brush{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}'
   ].join('\n');
@@ -276,7 +276,7 @@
   /* ---------- 1) 먹 번짐 배경 (WebGL) ---------- */
   function ink() {
     var cv = document.createElement('canvas'); cv.className = 'tv-ink'; cv.setAttribute('aria-hidden', 'true');
-    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false, powerPreference: 'low-power' });
+    var gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
     if (!gl) return;
     document.body.insertBefore(cv, document.body.firstChild);
     var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -294,9 +294,12 @@
       ' float m=0.;',
       ' for(int i=0;i<6;i++){vec3 k=M[i];if(k.z>0.){vec2 d=(gl_FragCoord.xy-k.xy)/R.y;m+=k.z*exp(-dot(d,d)*38.);}}',
       ' v=v+m*.9*(0.6+0.4*fb(q*3.+t));',
-      ' float a=smoothstep(.42,.9,v);',
-      ' float g=h(gl_FragCoord.xy+T)*.06;',
-      ' gl_FragColor=vec4(vec3(.86,.85,.82),clamp(a*A+g*A,0.,1.));',
+      ' vec3 base=vec3(.0627,.0667,.0706);',
+      ' float ink=smoothstep(.5,.92,v);',
+      ' float edge=smoothstep(.42,.52,v)*(1.-smoothstep(.52,.66,v));',
+      ' float g=(h(gl_FragCoord.xy+T)-.5)*.012;',
+      ' vec3 col=base*(1.-ink*A*5.5)+vec3(.86,.85,.82)*edge*A*.22+g;',
+      ' gl_FragColor=vec4(col,1.);',
       '}'
     ].join('\n');
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
