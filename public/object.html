@@ -44,7 +44,7 @@ html{scroll-behavior:smooth}
 <section id="top" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 4%; padding: 28px 4% 40px">
 <div style="flex: 1.35 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px 6%">
 <sc-for list="{{ p.imgs }}" as="m" hint-placeholder-count="3">
-<img data-zoom="1" src="{{ m.src }}" alt="{{ m.alt }}" style="flex: {{ m.flex }}; width: 100%; min-width: 0; aspect-ratio: {{ m.ar }}; object-fit: cover; background: #16181c">
+<img decoding="async" data-zoom="1" src="{{ m.src }}" alt="{{ m.alt }}" style="flex: {{ m.flex }}; width: 100%; min-width: 0; aspect-ratio: {{ m.ar }}; object-fit: cover; background: #16181c">
 </sc-for>
 </div>
 
@@ -74,7 +74,7 @@ html{scroll-behavior:smooth}
 
 <section style="padding: 150px 4% 120px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px 6%">
-<img src="{{ maker.src }}" alt="{{ maker.alt }}" style="flex: 1 1 320px; min-width: 0; max-width: 520px; aspect-ratio: 3 / 4; object-fit: cover; background: #16181c">
+<img loading="lazy" decoding="async" src="{{ maker.src }}" alt="{{ maker.alt }}" style="flex: 1 1 320px; min-width: 0; max-width: 520px; aspect-ratio: 3 / 4; object-fit: cover; background: #16181c">
 <div style="flex: 1 1 340px; min-width: 0">
 <h2 class="rw" style="margin: 0; font-size: calc(12px * var(--fs, 1)); font-weight: 300; letter-spacing: 0.06em; color: #e4e6ea">만드는 사람</h2>
 <div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">meet the maker</div>
@@ -83,7 +83,7 @@ html{scroll-behavior:smooth}
 <div style="margin-top: 36px; font-size: calc(12px * var(--fs, 1))">{{ story.kind }} · {{ story.title }}</div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px">
 <sc-for list="{{ story.steps }}" as="x" hint-placeholder-count="3">
-<a href="{{ story.href }}"><img src="{{ x.src }}" alt="{{ x.alt }}" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover"><div style="margin-top: 6px; font-size: calc(12px * var(--fs, 1))">{{ x.no }} {{ x.title }}</div></a>
+<a href="{{ story.href }}"><img loading="lazy" decoding="async" src="{{ x.src }}" alt="{{ x.alt }}" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover"><div style="margin-top: 6px; font-size: calc(12px * var(--fs, 1))">{{ x.no }} {{ x.title }}</div></a>
 </sc-for>
 </div>
 <a href="{{ story.href }}" style="display: inline-block; margin-top: 18px; font-size: calc(12px * var(--fs, 1)); text-decoration: underline">이야기 전체 읽기</a>
@@ -96,7 +96,7 @@ html{scroll-behavior:smooth}
 <h2 class="rw" style="margin: 0 0 24px; font-size: calc(12px * var(--fs, 1)); font-weight: 300; letter-spacing: 0.06em; color: #e4e6ea">함께 보면 좋은 것</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 18px">
 <sc-for list="{{ rel }}" as="r" hint-placeholder-count="4">
-<a href="{{ r.href }}"><img src="{{ r.src }}" alt="{{ r.alt }}" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover"><div style="margin-top: 10px; font-size: calc(12px * var(--fs, 1))">{{ r.name }}</div><div style="font-size: calc(11px * var(--fs, 1)); color: #8d919b">{{ r.price }}</div></a>
+<a href="{{ r.href }}"><img loading="lazy" decoding="async" src="{{ r.src }}" alt="{{ r.alt }}" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover"><div style="margin-top: 10px; font-size: calc(12px * var(--fs, 1))">{{ r.name }}</div><div style="font-size: calc(11px * var(--fs, 1)); color: #8d919b">{{ r.price }}</div></a>
 </sc-for>
 </div>
 </section>

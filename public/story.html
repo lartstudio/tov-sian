@@ -45,12 +45,12 @@ html{scroll-behavior:smooth}
 <div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">stories — {{ t.kind }}</div>
 <h1 class="rw" style="margin: 8px 0 0; font-size: calc(22px * var(--fs, 1)); font-weight: 300; line-height: 1.7; letter-spacing: 0.06em">{{ t.title }}</h1>
 <div style="margin-top: 6px; font-size: calc(11px * var(--fs, 1)); color: #8d919b">{{ t.byline }}</div>
-<img src="{{ t.cover.src }}" alt="{{ t.cover.alt }}" style="display: {{ t.coverShow }}; width: 100%; height: clamp(300px, 46vw, 620px); margin-top: 36px; object-fit: cover; background: #16181c">
+<img loading="lazy" decoding="async" src="{{ t.cover.src }}" alt="{{ t.cover.alt }}" style="display: {{ t.coverShow }}; width: 100%; height: clamp(300px, 46vw, 620px); margin-top: 36px; object-fit: cover; background: #16181c">
 <p class="rw" style="margin: 56px 0 0; max-width: 520px; font-size: calc(14px * var(--fs, 1)); line-height: 2.3; white-space: pre-line">{{ t.intro }}</p>
 <p class="rw" style="display: {{ t.quoteShow }}; margin: 70px 0 0; max-width: 560px; font-size: calc(18px * var(--fs, 1)); line-height: 2">“{{ t.quote }}”</p>
 <sc-for list="{{ t.steps }}" as="x" hint-placeholder-count="3">
 <div style="display: flex; flex-wrap: wrap; flex-direction: {{ x.dir }}; align-items: flex-end; gap: 28px 8%; margin-top: 110px">
-<img src="{{ x.src }}" alt="{{ x.alt }}" style="display: {{ x.imgShow }}; flex: 1.3 1 320px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover">
+<img loading="lazy" decoding="async" src="{{ x.src }}" alt="{{ x.alt }}" style="display: {{ x.imgShow }}; flex: 1.3 1 320px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover">
 <div style="flex: 1 1 240px; min-width: 0; padding-bottom: 6px"><div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">{{ x.no }}</div><h2 class="rw" style="margin: 6px 0 12px; font-size: calc(16px * var(--fs, 1)); font-weight: 300">{{ x.title }}</h2><p style="margin: 0; max-width: 340px; white-space: pre-line">{{ x.text }}</p></div>
 </div>
 </sc-for>
@@ -58,7 +58,7 @@ html{scroll-behavior:smooth}
 
 <section id="buy" style="display: {{ p.show }}; margin-top: 140px; padding: 0 4%">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 6%; padding: 40px 0; border-top: 1px solid #e4e6ea; border-bottom: 1px solid rgba(255,255,255,.2)">
-<a href="{{ p.href }}" style="flex: 1 1 300px; min-width: 0; max-width: 460px"><img src="{{ p.src }}" alt="{{ p.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></a>
+<a href="{{ p.href }}" style="flex: 1 1 300px; min-width: 0; max-width: 460px"><img loading="lazy" decoding="async" src="{{ p.src }}" alt="{{ p.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></a>
 <div style="flex: 1 1 280px; min-width: 0">
 <div style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">이 이야기의 물건</div>
 <h2 class="rw" style="margin: 6px 0 2px; font-size: calc(16px * var(--fs, 1)); font-weight: 300">{{ p.name }}</h2>
@@ -75,7 +75,7 @@ html{scroll-behavior:smooth}
 <h2 class="rw" style="margin: 0 0 24px; font-size: calc(12px * var(--fs, 1)); font-weight: 300; letter-spacing: 0.06em">다른 이야기</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 40px 3%">
 <sc-for list="{{ more }}" as="m" hint-placeholder-count="3">
-<a href="{{ m.href }}"><img src="{{ m.src }}" alt="{{ m.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><div style="margin-top: 12px; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">{{ m.label }}</div><div class="rw" style="font-size: calc(14px * var(--fs, 1))">{{ m.title }}</div></a>
+<a href="{{ m.href }}"><img loading="lazy" decoding="async" src="{{ m.src }}" alt="{{ m.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><div style="margin-top: 12px; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em; color: #8d919b">{{ m.label }}</div><div class="rw" style="font-size: calc(14px * var(--fs, 1))">{{ m.title }}</div></a>
 </sc-for>
 </div>
 </section>

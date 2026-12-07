@@ -381,6 +381,6 @@
     }
   }
 
-  function go() { if (calm) return; ink(); brush(); }
+  function go() { if (calm) return; if (fine) ink(); brush(); } // 먹 배경은 마우스 쓰는 화면에서만
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

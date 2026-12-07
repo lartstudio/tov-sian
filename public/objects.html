@@ -61,7 +61,7 @@ a:hover .im img{transform:scale(1.03);filter:none}
 <section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 22%, 300px), 1fr)); gap: 56px 24px; padding: 40px 4% 110px">
 <sc-for list="{{ items }}" as="g" hint-placeholder-count="9">
 <a href="{{ g.href }}" style="display: block; min-width: 0">
-<span class="im" style="position: relative; aspect-ratio: 4 / 5"><img src="{{ g.src }}" alt="{{ g.name }}" style="opacity: {{ g.dim }}"><span style="position: absolute; left: 10px; top: 8px; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.1em; color: #101112; display: {{ g.soldShow }}">품절</span></span>
+<span class="im" style="position: relative; aspect-ratio: 4 / 5"><img loading="lazy" decoding="async" src="{{ g.src }}" alt="{{ g.name }}" style="opacity: {{ g.dim }}"><span style="position: absolute; left: 10px; top: 8px; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.1em; color: #101112; display: {{ g.soldShow }}">품절</span></span>
 <span class="mu" style="display: block; margin-top: 12px; font-size: calc(10.5px * var(--fs, 1))">{{ g.tale }}</span>
 <span style="display: block; font-size: calc(12px * var(--fs, 1))">{{ g.name }}</span>
 <span class="mu" style="display: block; font-size: calc(11px * var(--fs, 1))">{{ g.price }}</span>
