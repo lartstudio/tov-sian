@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
 <style>
-body{margin:0;background:#101112;color:#e4e6ea;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size:12px;line-height:1.9;letter-spacing:.01em}
+body{margin:0;background:#101112;color:#e4e6ea;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size: calc(12px * var(--fs, 1));line-height:1.9;letter-spacing:.01em}
 a{color:inherit;text-decoration:none;transition:color .5s}a:hover{color:#ffffff}
 button{font:inherit;color:inherit;cursor:pointer}
 .sf{font-family:'Noto Serif KR',serif;font-weight:300}
-.mu{color:#8d919b}.bl{color:#b9bdc8;font-size:10.5px;letter-spacing:.14em}.bl:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border:1px solid currentColor;border-radius:50%}
+.mu{color:#8d919b}.bl{color:#b9bdc8;font-size: calc(10.5px * var(--fs, 1));letter-spacing:.14em}.bl:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border:1px solid currentColor;border-radius:50%}
 .row{position:relative;display:flex;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.2)}
 .col{position:relative;flex:1 1 360px;min-width:0;box-sizing:border-box;padding:64px 4%}
 .cl{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.2);pointer-events:none;z-index:2}
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hero>img{transform:none}.hero .t{opacity:1;transform:none}}
+@media (min-width:1000px){:root{--fs:1.2}}
 </style>
 </head>
 <body>
@@ -48,32 +49,32 @@ html{scroll-behavior:smooth}
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(rgba(16,17,18,0), #101112); pointer-events: none"></div>
 <header style="position: absolute; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 10px 4%">
 <a href="#top" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 40px); font-size: 11px; letter-spacing: 0.14em">
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 40px); font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">
 <a href="#about" style="padding: 14px 0">archive</a>
-<a href="#object" style="padding: 14px 0">object</a>
+<a href="#objects" style="padding: 14px 0">object</a>
 <a href="#project" style="padding: 14px 0">project</a>
 <a href="#store" style="padding: 14px 0">오시는 길</a>
 </nav>
 </header>
 <p class="t" style="position: absolute; left: 4%; top: 84px; margin: 0; pointer-events: none">토브아카이브<br>토브오브젝트<br>토브프로젝트</p>
 <div class="t" style="position: absolute; right: 4%; top: 50%; padding-bottom: 10px; transform: translateY(-100%); text-align: right; pointer-events: none">
-<h1 class="sf" style="margin: 0; font-size: 22px; font-weight: 300; letter-spacing: 0.08em">가루가 모여, {{ shapeName }}</h1>
+<h1 class="sf" style="margin: 0; font-size: calc(22px * var(--fs, 1)); font-weight: 300; letter-spacing: 0.08em">가루가 모여, {{ shapeName }}</h1>
 </div>
-<p class="t" style="position: absolute; right: 4%; top: 50%; margin: 0; padding-top: 12px; text-align: right; font-size: 11px; color: #c9ccd4">{{ shapeSub }}<br><a href="#object" class="ln" style="display: inline-block; margin-top: 14px; color: #ffffff">이야기와 함께 보기</a></p>
-<p class="t" style="position: absolute; left: 4%; bottom: 26px; margin: 0; font-size: 11px; color: #c9ccd4; pointer-events: none">[운영 시간]<br>토브아카이브 진주시 진양호로 443</p>
-<p class="t" style="position: absolute; right: 4%; bottom: 26px; margin: 0; font-size: 10.5px; color: #c9ccd4; pointer-events: none">누르면 가루가 모입니다</p>
+<p class="t" style="position: absolute; right: 4%; top: 50%; margin: 0; padding-top: 12px; text-align: right; font-size: calc(11px * var(--fs, 1)); color: #c9ccd4">{{ shapeSub }}<br><a href="#object" class="ln" style="display: inline-block; margin-top: 14px; color: #ffffff">이야기와 함께 보기</a></p>
+<p class="t" style="position: absolute; left: 4%; bottom: 26px; margin: 0; font-size: calc(11px * var(--fs, 1)); color: #c9ccd4; pointer-events: none">[운영 시간]<br>토브아카이브 진주시 진양호로 443</p>
+<p class="t" style="position: absolute; right: 4%; bottom: 26px; margin: 0; font-size: calc(10.5px * var(--fs, 1)); color: #c9ccd4; pointer-events: none">누르면 가루가 모입니다</p>
 </section>
 
 <section id="about" class="row">
 <div class="cl"></div>
 <div class="col">
 <div class="bl">about</div>
-<p class="sf" style="margin: 14px 0 0; max-width: 420px; font-size: 15px; line-height: 2.2">토브는 모든 활동을 아우르는 이름입니다. 공간에서는 카페·전시·워크숍을 직접 경험하고, 생활 속에서는 토브의 물건을 사용합니다.</p>
+<p class="sf" style="margin: 14px 0 0; max-width: 420px; font-size: calc(15px * var(--fs, 1)); line-height: 2.2">토브는 모든 활동을 아우르는 이름입니다. 공간에서는 카페·전시·워크숍을 직접 경험하고, 생활 속에서는 토브의 물건을 사용합니다.</p>
 </div>
 <div class="col" style="display: flex; flex-direction: column">
-<a href="#store" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="img/window.jpg" alt="토브아카이브 내부"></span><span><span class="sf" style="display: block; font-size: 14px">토브아카이브</span><span class="mu">모든 활동을 아우르는 브랜드, 그리고 공간</span></span></a>
-<a href="#object" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="img/rack.jpg" alt="선반 위의 잔"></span><span><span class="sf" style="display: block; font-size: 14px">토브오브젝트</span><span class="mu">생활 속에서 사용하는 제품 라인</span></span></a>
-<a href="#project" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="img/workshop.jpg" alt="워크숍 장면"></span><span><span class="sf" style="display: block; font-size: 14px">토브프로젝트</span><span class="mu">워크숍 / 기록과 기획, 밖에서도 이어지는 활동</span></span></a>
+<a href="#store" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="img/window.jpg" alt="토브아카이브 내부"></span><span><span class="sf" style="display: block; font-size: calc(14px * var(--fs, 1))">토브아카이브</span><span class="mu">모든 활동을 아우르는 브랜드, 그리고 공간</span></span></a>
+<a href="#object" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="img/rack.jpg" alt="선반 위의 잔"></span><span><span class="sf" style="display: block; font-size: calc(14px * var(--fs, 1))">토브오브젝트</span><span class="mu">생활 속에서 사용하는 제품 라인</span></span></a>
+<a href="#project" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16)"><span class="im" style="flex: 0 0 84px; height: 84px"><img src="img/workshop.jpg" alt="워크숍 장면"></span><span><span class="sf" style="display: block; font-size: calc(14px * var(--fs, 1))">토브프로젝트</span><span class="mu">워크숍 / 기록과 기획, 온라인과 외부에서도 이어지는 활동</span></span></a>
 </div>
 </section>
 
@@ -81,53 +82,58 @@ html{scroll-behavior:smooth}
 <div class="cl"></div>
 <div class="col">
 <div class="bl">making — 만드는 시간</div>
-<h2 class="sf" style="margin: 10px 0 28px; font-size: 17px; font-weight: 300; line-height: 1.9">[이야기 제목 — 잔에 띠를 두르기까지]</h2>
+<h2 class="sf" style="margin: 10px 0 28px; font-size: calc(17px * var(--fs, 1)); font-weight: 300; line-height: 1.9">[이야기 제목 — 잔에 띠를 두르기까지]</h2>
 <div style="display: flex; flex-direction: column; gap: 22px">
 <a href="f3-story.html" style="display: flex; gap: 18px; align-items: flex-end"><span class="im" style="flex: 0 1 56%; aspect-ratio: 4 / 5"><img src="img/potter.jpg" alt="물레 위에서 기물을 올리는 작가"></span><span><span class="mu">01</span><br>물레 성형</span></a>
 <a href="f3-story.html" style="display: flex; flex-direction: row-reverse; gap: 18px; align-items: flex-end; text-align: right"><span class="im" style="flex: 0 1 44%; aspect-ratio: 1"><img src="img/rack.jpg" alt="선반 위에 줄지어 마르고 있는 잔"></span><span><span class="mu">02</span><br>건조</span></a>
 <a href="f3-story.html" style="display: flex; gap: 18px; align-items: flex-end"><span class="im" style="flex: 0 1 50%; aspect-ratio: 4 / 5"><img src="img/band.jpg" alt="잔에 붓으로 검은 띠를 두르는 모습"></span><span><span class="mu">03</span><br>띠 그리기</span></a>
 </div>
-<a href="f3-story.html" class="ln" style="display: inline-block; margin-top: 26px; font-size: 11px">이야기 전체 읽기</a>
+<a href="f3-story.html" class="ln" style="display: inline-block; margin-top: 26px; font-size: calc(11px * var(--fs, 1))">이야기 전체 읽기</a>
 </div>
 <div class="col" style="display: flex; flex-direction: column; justify-content: flex-end">
 <div class="bl">object — 그렇게 만든 물건</div>
 <span class="im" style="margin-top: 14px; aspect-ratio: 4 / 5"><img src="img/cup.jpg" alt="검은 띠가 둘린 흰 잔"></span>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-top: 16px">
-<div><span class="sf" style="font-size: 15px">[제품명]</span> <span class="mu" style="margin-left: 8px">[가격]</span></div>
-<a href="f3-product.html" class="ln" style="font-size: 11px; padding-top: 14px">구매하기</a>
+<div><span class="sf" style="font-size: calc(15px * var(--fs, 1))">[제품명]</span> <span class="mu" style="margin-left: 8px">[가격]</span></div>
+<a href="f3-product.html" class="ln" style="font-size: calc(11px * var(--fs, 1)); padding-top: 14px">구매하기</a>
 </div>
 </div>
 </section>
 
-<section class="row" style="display: block; padding: 56px 4% 64px">
-<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px"><div class="bl">objects — 물건들</div><div style="margin-right: -14px"><button onClick="{{ gPrev }}" aria-label="이전 물건" style="min-width: 44px; height: 44px; border: 0; background: none">←</button><button onClick="{{ gNext }}" aria-label="다음 물건" style="min-width: 44px; height: 44px; border: 0; background: none">→</button></div></div>
+<section id="objects" class="row" style="display: block; padding: 56px 4% 64px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px"><div class="bl">object — 토브오브젝트</div><a href="f3-shop.html" class="ln" style="font-size: calc(11px * var(--fs, 1))">전체 보기</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; margin: 14px 0 12px; border-top: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16)">
+<div role="group" aria-label="오브젝트 종류" style="display: flex; flex-wrap: wrap; gap: 0 20px; margin-left: -10px">
+<sc-for list="{{ ocats }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 10px; border: 0; background: none; font-size: calc(11px * var(--fs, 1)); color: {{ c.fg }}; transition: color .5s"><span style="padding-bottom: 3px; border-bottom: 1px solid {{ c.line }}">{{ c.name }}</span></button>
+</sc-for>
+</div>
+<div style="margin-right: -14px"><button onClick="{{ gPrev }}" aria-label="이전 물건" style="min-width: 44px; height: 44px; border: 0; background: none">←</button><button onClick="{{ gNext }}" aria-label="다음 물건" style="min-width: 44px; height: 44px; border: 0; background: none">→</button></div>
+</div>
 <div class="sc" ref="{{ setSc }}">
 <sc-for list="{{ goods }}" as="g" hint-placeholder-count="7">
-<a href="f3-story.html" style="padding-top: {{ g.drop }}"><span class="im" style="aspect-ratio: 3 / 4"><img src="{{ g.src }}" alt="{{ g.alt }}"></span><span style="display: block; margin-top: 10px; font-size: 11px">{{ g.name }}</span><span class="mu" style="display: block; font-size: 11px">[가격]</span></a>
+<a href="f3-product.html"><span class="im" style="aspect-ratio: 3 / 4"><img src="{{ g.src }}" alt="{{ g.alt }}"></span><span class="mu" style="display: block; margin-top: 10px; font-size: calc(10.5px * var(--fs, 1))">{{ g.catName }}</span><span style="display: block; font-size: calc(11px * var(--fs, 1))">{{ g.name }}</span><span class="mu" style="display: block; font-size: calc(11px * var(--fs, 1))">[가격]</span></a>
 </sc-for>
 </div>
 </section>
 
-<section id="project" class="row">
-<div class="cl"></div>
-<div class="col">
-<div class="bl">project · archive — 전시, 교육, 기획</div>
-<div style="margin-top: 18px">
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
-<button onClick="{{ r.pick }}" onMouseEnter="{{ r.pick }}" aria-pressed="{{ r.on }}" style="display: flex; width: 100%; align-items: baseline; gap: 16px; min-height: 56px; padding: 10px 0; border: 0; border-top: 1px solid rgba(255,255,255,.16); background: none; text-align: left; color: {{ r.fg }}; transition: color .6s ease">
-<span style="flex: 0 0 34px; font-size: 10.5px">{{ r.kind }}</span>
-<span class="sf" style="flex: 1; font-size: 15px">{{ r.title }}</span>
-<span style="font-size: 10.5px">{{ r.meta }}</span>
-</button>
+<section id="project" class="row" style="display: block; padding: 56px 4% 64px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px"><div class="bl">project — 토브프로젝트</div><a href="f3-project.html" class="ln" style="font-size: calc(11px * var(--fs, 1))">전체 보기</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 44px 4%; margin-top: 22px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div style="flex: 1 1 250px; min-width: 0">
+<a href="{{ g.href }}" style="display: block"><span class="im" style="aspect-ratio: 4 / 3"><img src="{{ g.src }}" alt="{{ g.alt }}"></span></a>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px"><h3 class="sf" style="margin: 0; font-size: calc(17px * var(--fs, 1)); font-weight: 300">{{ g.name }}</h3><span class="mu" style="font-size: calc(10.5px * var(--fs, 1))">{{ g.count }}</span></div>
+<div class="mu" style="font-size: calc(11px * var(--fs, 1))">{{ g.note }}</div>
+<div style="margin-top: 12px">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+<a href="{{ g.href }}" style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-height: 44px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.16)"><span class="sf" style="font-size: calc(14px * var(--fs, 1))">{{ it.title }}</span><span class="mu" style="font-size: calc(10.5px * var(--fs, 1))">{{ it.meta }}</span></a>
 </sc-for>
 <div style="border-top: 1px solid rgba(255,255,255,.16)"></div>
 </div>
+<a href="{{ g.href }}" class="ln" style="display: inline-block; margin-top: 14px; font-size: calc(11px * var(--fs, 1))">{{ g.more }}</a>
 </div>
-<div class="col">
-<span class="im" style="position: relative; aspect-ratio: 4 / 5; max-width: 440px; margin-left: auto">
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><img src="{{ r.src }}" alt="{{ r.alt }}" style="position: absolute; inset: 0; opacity: {{ r.op }}"></sc-for>
-</span>
-<div class="mu" style="margin-top: 10px; text-align: right; font-size: 11px">{{ cur.kind }} · {{ cur.title }}</div>
+</sc-for>
 </div>
 </section>
 
@@ -136,13 +142,13 @@ html{scroll-behavior:smooth}
 <div class="col" style="padding: 0"><span class="im" style="height: 100%; min-height: 380px"><img src="img/table.jpg" alt="햇빛이 드는 공간의 나무 탁자와 작은 화병"></span></div>
 <div class="col" style="display: flex; flex-direction: column; justify-content: flex-end">
 <div class="bl">store</div>
-<div class="sf" style="margin-top: 8px; font-size: 15px">토브아카이브</div>
+<div class="sf" style="margin-top: 8px; font-size: calc(15px * var(--fs, 1))">토브아카이브</div>
 <div class="mu">경상남도 진주시 진양호로 443<br>[운영 요일 · 시간]</div>
-<a href="#store" class="ln" style="align-self: flex-start; margin-top: 16px; font-size: 11px">오시는 길</a>
+<a href="#store" class="ln" style="align-self: flex-start; margin-top: 16px; font-size: calc(11px * var(--fs, 1))">오시는 길</a>
 </div>
 </section>
 
-<footer class="mu" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding: 22px 4% 40px; font-size: 10.5px">
+<footer class="mu" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding: 22px 4% 40px; font-size: calc(10.5px * var(--fs, 1))">
 <div>토브 tov · [상호] · [대표] · [사업자등록번호]</div>
 <nav style="display: flex; flex-wrap: wrap; gap: 0 20px"><a href="#top" class="mu" style="padding: 12px 0">instagram</a><a href="#top" class="mu" style="padding: 12px 0">이용약관</a><a href="#top" class="mu" style="padding: 12px 0">개인정보처리방침</a></nav>
 </footer>
@@ -153,22 +159,21 @@ html{scroll-behavior:smooth}
 <script>
 class Component extends DCLogic {
 renderVals() {
-const st = this.state || {}, sel = st.sel || 0, si = st.si || 0;
+const st = this.state || {}, si = st.si || 0;
 if (!this._setCv) this._setCv = (el) => { if (el) this.cv = el; };
-const drops = ['0px', '28px', '10px', '40px', '4px', '22px', '34px'];
+const oc = st.oc || 0, onames = ['전체', '잔 · 그릇', '항아리 · 화병', '조명', '오브제'];
 const goods = [
-['검은 띠 잔', 'af72be49433c1836f801737023e43ccb'], ['검은 띠 항아리', 'fe8b4ffeb4257d1f1ebb21c2a9f85384'], ['도자 조명', '1a65ea3f6eaa834371d6d2478d833fdf'],
-['검은 화병', '9cb1e1997ec30971b9f177181ce0535a'], ['난초 화병', '08c5445e1628cc9501db666ba7010c7e'], ['오브제', 'aa86e0f11c22a02a154aa345de7be196']
-].map((g, i) => ({ name: g[0], src: '/_blob/' + g[1], alt: g[0], drop: drops[i] }));
-const raw = [
-{ kind: '전시', title: '네 개의 파동', meta: '[기간]', src: 'img/poster.jpg', alt: '전시 네 개의 파동 포스터' },
-{ kind: '전시', title: '[전시 제목]', meta: '[기간]', src: 'img/exhibit.jpg', alt: '좁은 벽 사이에 걸린 검은 평면 작품' },
-{ kind: '교육', title: '[워크숍 제목]', meta: '[일자]', src: 'img/workshop.jpg', alt: '긴 탁자에 둘러앉아 진행 중인 워크숍' },
-{ kind: '기획', title: '[기획 제목]', meta: '[일자]', src: 'img/book.jpg', alt: '도시 풍경 표지의 책' }
+['검은 띠 잔', 'af72be49433c1836f801737023e43ccb', 1], ['검은 띠 항아리', 'fe8b4ffeb4257d1f1ebb21c2a9f85384', 2], ['도자 조명', '1a65ea3f6eaa834371d6d2478d833fdf', 3],
+['검은 화병', '9cb1e1997ec30971b9f177181ce0535a', 2], ['난초 화병', '08c5445e1628cc9501db666ba7010c7e', 2], ['조명 한 쌍', '87651ca279c5d9f21479af1a06df9698', 3], ['오브제', 'aa86e0f11c22a02a154aa345de7be196', 4]
+].filter((g) => !oc || g[2] === oc).map((g) => ({ name: g[0], src: '/_blob/' + g[1], alt: g[0], catName: onames[g[2]] }));
+const ocats = onames.map((n, i) => ({ name: n, on: i === oc ? 'true' : 'false', fg: i === oc ? '#ffffff' : '#8d919b', line: i === oc ? '#ffffff' : 'transparent', pick: () => { this.setState({ oc: i }); if (this.scEl) this.scEl.scrollLeft = 0; } }));
+const groups = [
+{ name: '전시', note: '토브아카이브와 바깥 공간에서 여는 전시', href: 'f3-project.html#exhibit', more: '전시 전체 보기', count: '[n]건', src: 'img/poster.jpg', alt: '전시 네 개의 파동 포스터', items: [{ title: '네 개의 파동', meta: '[기간]' }, { title: '[전시 제목]', meta: '[기간]' }] },
+{ name: '교육', note: '워크숍과 수업', href: 'f3-project.html#edu', more: '교육 전체 보기', count: '[n]건', src: 'img/workshop.jpg', alt: '긴 탁자에 둘러앉아 진행 중인 워크숍', items: [{ title: '[워크숍 제목]', meta: '[일자]' }, { title: '[수업 제목]', meta: '[일자]' }] },
+{ name: '기획', note: '기록과 기획, 책과 프로젝트', href: 'f3-project.html#plan', more: '기획 전체 보기', count: '[n]건', src: 'img/book.jpg', alt: '도시 풍경 표지의 책', items: [{ title: '[기획 제목]', meta: '[일자]' }, { title: '[기록 제목]', meta: '[일자]' }] }
 ];
-const rows = raw.map((r, i) => ({ ...r, on: i === sel ? 'true' : 'false', fg: i === sel ? '#ffffff' : '#8d919b', op: i === sel ? '1' : '0', pick: () => { if (((this.state || {}).sel || 0) !== i) this.setState({ sel: i }); } }));
 if (!this._sr) { this._sr = (e) => { if (e) this.root = e; }; this._ss = (e) => { if (e) this.scEl = e; }; this._gp = () => this.glide(this.scEl, -1); this._gn = () => this.glide(this.scEl, 1); }
-return { setRoot: this._sr, setSc: this._ss, gPrev: this._gp, gNext: this._gn, setCv: this._setCv, shapeName: ['잔이 됩니다', '항아리가 됩니다', '조명이 됩니다', '토브가 됩니다'][si], shapeSub: ['검은 띠 잔', '검은 띠 항아리', '도자 조명', '카페 · 전시 · 워크숍, 그리고 생활 속의 물건'][si], goods, rows, cur: raw[sel] };
+return { setRoot: this._sr, setSc: this._ss, gPrev: this._gp, gNext: this._gn, setCv: this._setCv, shapeName: ['잔이 됩니다', '항아리가 됩니다', '조명이 됩니다', '토브가 됩니다'][si], shapeSub: ['검은 띠 잔', '검은 띠 항아리', '도자 조명', '카페 · 전시 · 워크숍, 그리고 생활 속의 물건'][si], goods, ocats, groups };
 }
 componentDidMount() {
 this.enhance();
@@ -189,7 +194,7 @@ const prof = [
 (u) => (u < 0.03 ? 0.265 : u < 0.09 ? 0.225 : 0.468 * Math.sqrt(Math.max(0.04, 1 - Math.pow((u - 0.5) / 0.56, 2)))),
 (u) => (u < 0.46 ? 0.15 + 0.29 * (u / 0.46) : u < 0.5 ? 0.2 : 0.27 * Math.sqrt(Math.max(0.04, 1 - Math.pow((u - 0.66) / 0.42, 2))))
 ];
-const ht = [0.8, 1, 0.95], band = [[0.505, 0.034], [0.525, 0.06], null], cT = Math.cos(0.13), sT = Math.sin(0.13);
+const ht = [1.1, 1, 0.95], band = [[0.505, 0.034], [0.525, 0.06], null], cT = Math.cos(0.13), sT = Math.sin(0.13);
 let si = 0;
 const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 let seen = true;

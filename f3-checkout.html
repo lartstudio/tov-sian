@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="nav.js"></script>
+<title>토브 F3 — 주문 · 결제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+body{margin:0;color:#e4e6ea;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;font-size: calc(12px * var(--fs, 1));line-height:1.9;letter-spacing:.01em}
+a{color:#e4e6ea;text-decoration:none}a:hover{color:#8d919b}
+button{font:inherit;color:inherit;cursor:pointer}
+.sf{font-family:'Noto Serif KR',serif;font-weight:300}
+.mu{color:#8d919b}
+.ln{border-bottom:1px solid #e4e6ea;padding-bottom:3px}
+.im{display:block;overflow:hidden}
+.im img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(.97);transition:transform 1.6s cubic-bezier(.2,.6,.2,1),filter 1s}
+a:hover .im img{transform:scale(1.03);filter:none}
+.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid #e4e6ea;background:#e4e6ea;color:#101112;font-size: calc(11px * var(--fs, 1));letter-spacing:.14em;transition:background .5s,color .5s}
+.bt:hover{background:none;color:#e4e6ea}
+.tb{min-width:44px;min-height:44px;border:0;background:none;font-size: calc(11px * var(--fs, 1))}
+.in{display:block;width:100%;height:44px;box-sizing:border-box;padding:0;border:0;border-bottom:1px solid #e4e6ea;border-radius:0;background:none;font:inherit;color:inherit;outline-offset:4px}.in::placeholder{color:#6a6e78}
+@keyframes pg{from{opacity:0}to{opacity:1}}.pg{animation:pg 1.3s ease both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:1000px){:root{--fs:1.2}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="tpl">
+<div class="pg" style="width: 100%; overflow-x: clip; background: {{ bg }}">
+
+<header style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 10px 4%; background: {{ bg }}">
+<a href="f3.html" aria-label="토브 처음으로" style="display: block; width: 27px; height: 34px; margin: 4px 0; background: currentColor; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 4vw, 64px); font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">
+<a href="f3-shop.html" style="padding: 12px 0">shop</a>
+<a href="f3.html" style="padding: 12px 0">stories</a>
+<a href="f3.html" style="padding: 12px 0">about</a>
+<a href="f3-project.html" style="padding: 12px 0">project</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px; font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.08em">
+<a href="f3-shop.html" style="padding: 12px 0">search</a>
+<a href="f3-checkout.html" style="padding: 12px 0">login</a>
+<a href="f3-cart.html" style="padding: 12px 0">cart ({{ cart }})</a>
+</div>
+</header>
+
+<section id="top" style="padding: 56px 4% 0">
+<div class="mu" style="font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em">checkout</div>
+<h1 class="sf" style="margin: 6px 0 0; font-size: calc(20px * var(--fs, 1)); font-weight: 300; letter-spacing: 0.06em">{{ heading }}</h1>
+<ol aria-label="주문 단계" style="display: flex; flex-wrap: wrap; gap: 0 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.1em"><li style="color: #6a6e78">01 장바구니</li><li style="color: {{ s2 }}">02 주문 · 결제</li><li style="color: {{ s3 }}">03 완료</li></ol>
+</section>
+
+<section style="display: {{ formShow }}; flex-wrap: wrap; align-items: flex-start; gap: 48px 6%; padding: 36px 4% 110px">
+<div style="flex: 1.7 1 420px; min-width: 0">
+<div style="border-top: 1px solid #e4e6ea; padding: 20px 0 34px">
+<div style="font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">01 — 주문하는 분</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 5%; margin-top: 16px"><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">이름</span><input class="in" type="text" placeholder="이름" autocomplete="name"></label><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">연락처</span><input class="in" type="tel" placeholder="010-0000-0000" autocomplete="tel"></label><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">이메일</span><input class="in" type="email" placeholder="주문 확인 메일을 받을 주소" autocomplete="email"></label></div>
+<p class="mu" style="margin: 14px 0 0; font-size: calc(10.5px * var(--fs, 1))">회원이 아니어도 주문할 수 있습니다. <a href="#top" class="ln" style="border-color: #8d919b; color: #8d919b">로그인</a></p>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,.2); padding: 20px 0 34px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px"><div style="font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">02 — 받는 곳</div><button onClick="{{ toggleSame }}" aria-pressed="{{ sameOn }}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none"><span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 1px solid #e4e6ea; background: #101112; font-size: calc(11px * var(--fs, 1))">{{ sameMark }}</span>주문하는 분과 같음</button></div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 5%; margin-top: 16px"><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">받는 분</span><input class="in" type="text" placeholder="이름" autocomplete="name"></label><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">연락처</span><input class="in" type="tel" placeholder="010-0000-0000" autocomplete="tel"></label></div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 5%; margin-top: 18px"><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">주소</span><input class="in" type="text" placeholder="주소 찾기를 눌러 주세요" autocomplete="street-address"></label><button class="tb" style="flex: 0 0 auto; height: 44px; padding: 0 18px; border: 1px solid #e4e6ea">주소 찾기</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 5%; margin-top: 18px"><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">상세 주소</span><input class="in" type="text" placeholder="동 · 호수" autocomplete="address-line2"></label><label style="display: block; flex: 1 1 220px; min-width: 0"><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.08em">배송 메모</span><input class="in" type="text" placeholder="문 앞에 놓아 주세요" autocomplete=""></label></div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,.2); padding: 20px 0 34px">
+<div style="font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.14em">03 — 결제 수단</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px">
+<sc-for list="{{ pays }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="flex: 1 1 150px; min-height: 48px; border: 1px solid {{ p.line }}; background: {{ p.bgc }}; color: {{ p.fg }}; font-size: calc(11px * var(--fs, 1)); letter-spacing: 0.08em; transition: background .5s, color .5s, border-color .5s">{{ p.name }}</button>
+</sc-for>
+</div>
+</div>
+<button onClick="{{ toggleAgree }}" aria-pressed="{{ agreeOn }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; text-align: left"><span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 1px solid #e4e6ea; background: #101112; font-size: calc(11px * var(--fs, 1))">{{ agreeMark }}</span>주문 내용을 확인했고, 결제에 동의합니다 <span class="mu">[약관 보기]</span></button>
+</div>
+<aside style="flex: 1 1 280px; min-width: 0; position: sticky; top: 84px">
+<div style="border-top: 1px solid #e4e6ea; padding-top: 6px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+<div style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2)"><span class="im" style="flex: 0 0 56px; aspect-ratio: 4 / 5"><img src="{{ r.src }}" alt=""></span><span style="flex: 1; min-width: 0">{{ r.name }}<span class="mu" style="display: block; font-size: calc(11px * var(--fs, 1))">{{ r.opt }} · 1점</span></span><span>[가격]</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; padding: 12px 0 4px"><span class="mu">상품 금액</span><span>[상품 금액]</span></div>
+<div style="display: flex; justify-content: space-between; padding: 4px 0"><span class="mu">배송비</span><span>[배송비]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2)"><span>결제 금액</span><span class="sf" style="font-size: calc(16px * var(--fs, 1))">[합계]</span></div>
+</div>
+<button class="bt" onClick="{{ pay }}" style="margin-top: 26px">결제하기</button>
+<p class="mu" role="status" style="margin: 12px 0 0; min-height: 20px; font-size: calc(10.5px * var(--fs, 1))">{{ hint }}</p>
+<a href="f3-cart.html" class="ln" style="display: inline-block; margin-top: 6px; font-size: calc(11px * var(--fs, 1))">장바구니로 돌아가기</a>
+</aside>
+</section>
+
+<section style="display: {{ doneShow }}; padding: 64px 4% 150px">
+<div style="max-width: 520px">
+<p class="sf" style="margin: 0; font-size: calc(15px * var(--fs, 1)); line-height: 2.2">주문이 접수되었습니다.<br>잘 포장해서 보내드리겠습니다.</p>
+<div style="margin-top: 30px; border-top: 1px solid #e4e6ea">
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2)"><span class="mu">주문 번호</span><span>[주문 번호]</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2)"><span class="mu">결제 수단</span><span>{{ payName }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2)"><span class="mu">결제 금액</span><span>[합계]</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2)"><span class="mu">보내는 날</span><span>[출고 예정일]</span></div>
+</div>
+<p class="mu" style="margin: 16px 0 0; font-size: calc(11px * var(--fs, 1))">주문 확인 메일을 보냈습니다. 주문 번호로 배송 상태를 조회할 수 있습니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px">
+<a href="f3-shop.html" class="bt" style="flex: 1 1 180px; width: auto">계속 둘러보기</a>
+<a href="#top" class="bt" style="flex: 1 1 180px; width: auto; background: none; color: #e4e6ea">주문 조회</a>
+</div>
+<a href="f3.html" style="display: flex; gap: 18px; align-items: center; margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2)"><span class="im" style="flex: 0 0 84px; aspect-ratio: 1"><img src="img/band.jpg" alt="잔에 붓으로 검은 띠를 두르는 모습"></span><span><span class="mu" style="display: block; font-size: calc(10.5px * var(--fs, 1)); letter-spacing: 0.14em">stories — 기다리는 동안</span><span class="sf" style="font-size: calc(14px * var(--fs, 1))">잔에 띠를 두르기까지</span></span></a>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 28px 6%; padding: 48px 4% 64px; border-top: 1px solid rgba(255,255,255,.2); font-size: calc(10.5px * var(--fs, 1)); line-height: 2; color: #8d919b">
+<div style="flex: 2 1 320px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">TOV</div>상호: [상호] I 대표: [대표] I 사업자등록번호: [번호] I 통신판매업신고: [번호]<br>경상남도 진주시 진양호로 443</div>
+<div style="flex: 1 1 160px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">CONTACT</div>[전화]<br>[운영 시간]</div>
+<div style="flex: 1 1 160px"><div style="font-size: calc(12px * var(--fs, 1)); margin-bottom: 8px">GUIDE</div><a href="#top">이용약관</a><br><a href="#top">개인정보처리방침</a></div>
+</footer>
+
+</div>
+</script>
+<script src="tov.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}, pay = st.pay || 0, agree = !!st.agree, done = !!st.done;
+const names = ['카드', '계좌이체', '간편결제'];
+const pays = names.map((n, i) => ({ name: n, on: i === pay ? 'true' : 'false', line: i === pay ? '#e4e6ea' : 'rgba(255,255,255,.2)', bgc: i === pay ? '#e4e6ea' : 'transparent', fg: i === pay ? '#101112' : '#e4e6ea', pick: () => this.setState({ pay: i }) }));
+const rows = [['검은 띠 잔', 'af72be49433c1836f801737023e43ccb', '[옵션]'], ['도자 조명', '1a65ea3f6eaa834371d6d2478d833fdf', '[옵션]']].map((r) => ({ name: r[0], src: '/_blob/' + r[1], opt: r[2] }));
+return { bg: this.props.bg ?? '#101112', cart: done ? 0 : 2, pays, rows, payName: names[pay], heading: done ? '주문 완료' : '주문 · 결제',
+formShow: done ? 'none' : 'flex', doneShow: done ? 'block' : 'none', agreeOn: agree ? 'true' : 'false', agreeMark: agree ? '✓' : '',
+toggleAgree: () => this.setState({ agree: !agree, warn: false }), s2: done ? '#6a6e78' : '#e4e6ea', s3: done ? '#e4e6ea' : '#6a6e78', sameOn: st.same ? 'true' : 'false', sameMark: st.same ? '✓' : '', toggleSame: () => this.setState({ same: !st.same }), hint: st.warn ? '주문 내용 확인에 체크해 주세요.' : '',
+pay: () => { if (!agree) this.setState({ warn: true }); else { this.setState({ done: true }); if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' }); } } };
+}
+}
+tovBoot(Component, {"bg": "#101112"});
+</script>
+</body>
+</html>
