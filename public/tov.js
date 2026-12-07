@@ -331,7 +331,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- 2) 붓 커서 + 가루 (2D) ---------- */
+  /* ---------- 2) 가루 커서 (2D) — 붓 획은 쓰지 않고 가루만 ---------- */
   function brush() {
     var cv = document.createElement('canvas'); cv.className = 'tv-brush'; cv.setAttribute('aria-hidden', 'true');
     var c = cv.getContext('2d'); if (!c) return;
@@ -342,24 +342,25 @@
     var LIFE = 650, BR = [[-1.6, .45], [-.7, .8], [0, 1], [.8, .7], [1.7, .4]]; // 붓털 5가닥 (옆 간격, 진하기)
     function wake() { if (!run) { run = true; requestAnimationFrame(draw); } }
     function grain(x, y, k) {
-      for (var i = 0; i < k; i++) dust.push({ x: x + (Math.random() - .5) * 6, y: y + (Math.random() - .5) * 6, vx: (Math.random() - .5) * .6, vy: Math.random() * .4, r: .5 + Math.random() * .9, t: performance.now(), l: 900 + Math.random() * 900 });
+      for (var i = 0; i < k; i++) dust.push({ x: x + (Math.random() - .5) * 4, y: y + (Math.random() - .5) * 4, vx: (Math.random() - .5) * .6, vy: Math.random() * .4, r: .5 + Math.random() * .9, t: performance.now(), l: 900 + Math.random() * 900 });
       if (dust.length > 260) dust.splice(0, dust.length - 260);
     }
+    var acc = 0;
     addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       var now = performance.now(), x = e.clientX, y = e.clientY;
       if (lt && now - lt < 80) {
-        var d = Math.hypot(x - lx, y - ly), sp = d / Math.max(1, now - lt);
-        if (d > 1.5) { trail.push({ x: x, y: y, t: now, w: Math.max(1.1, Math.min(5, 5.2 - sp * 1.8)) }); if (sp > .9 && Math.random() < .5) grain(x, y, 1 + (sp > 2 ? 2 : 0)); }
-      } else trail.push({ x: x, y: y, t: now, w: 4, s: 1 });
+        var d = Math.hypot(x - lx, y - ly); acc += d;
+        // 9px 움직일 때마다 가루 한 톨 — 움직인 길을 따라 고르게 흘린다
+        while (acc > 9) { acc -= 9; var k = 1 - acc / Math.max(d, 1); grain(lx + (x - lx) * k, ly + (y - ly) * k, 1); }
+      }
       lx = x; ly = y; lt = now; wake();
     }, { passive: true });
     addEventListener('pointerdown', function (e) { grain(e.clientX, e.clientY, e.pointerType === 'mouse' ? 6 : 12); wake(); }, { passive: true });
     function draw(now) {
       c.clearRect(0, 0, W, H);
       while (trail.length && now - trail[0].t > LIFE) trail.shift();
-      c.lineCap = 'round';
-      for (var i = 1; i < trail.length; i++) {
+      for (var i = 1; i < 0; i++) { // 붓 획은 쓰지 않음 (가루만)
         var a = trail[i - 1], b = trail[i]; if (b.s) continue;
         var f = 1 - (now - b.t) / LIFE, nx = -(b.y - a.y), ny = b.x - a.x, nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
         for (var k = 0; k < BR.length; k++) {
